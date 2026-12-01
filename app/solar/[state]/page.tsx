@@ -4,7 +4,7 @@ import stateDetails from '@/public/data/state-details.json'
 import { getAllStateSlugs } from '@/lib/data'
 import StatePageClient from './StatePageClient'
 
-const SITE_URL = 'https://solaraltas.vercel.app'
+const SITE_URL = 'https://solaratlasusa.com'
 
 export async function generateStaticParams() {
   return getAllStateSlugs()

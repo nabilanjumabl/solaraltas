@@ -5,6 +5,7 @@ import { getTopCities } from '@/lib/data'
 export const metadata: Metadata = {
   title: 'Compare Solar Potential Between Cities | SolarAtlas',
   description: 'Side-by-side solar comparisons for the top US cities — savings, payback period, sun hours, and more.',
+  alternates: { canonical: '/compare' },
 }
 
 export default function CompareIndexPage() {

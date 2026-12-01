@@ -4,6 +4,7 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Terms of Service | SolarAtlas',
   description: 'The terms governing your use of SolarAtlas — what the site is, what it isn\'t, and the disclaimers that apply to the data and calculators.',
+  alternates: { canonical: '/terms' },
 }
 
 const LAST_UPDATED = 'June 21, 2026'

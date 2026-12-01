@@ -5,6 +5,7 @@ import { getTopStates } from '@/lib/data'
 export const metadata: Metadata = {
   title: 'Solar Potential by State | All 50 States Ranked | SolarAtlas',
   description: 'Compare solar potential across all 50 US states — ranked by solar score, average savings, and payback period.',
+  alternates: { canonical: '/states' },
 }
 
 export default function StatesIndexPage() {

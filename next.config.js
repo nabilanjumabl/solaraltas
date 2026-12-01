@@ -3,6 +3,17 @@ const nextConfig = {
   // NO workerThreads - causes DataCloneError with Recharts
   // NO experimental.cpus - not needed
 
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'solaraltas.vercel.app' }],
+        destination: 'https://solaratlasusa.com/:path*',
+        permanent: true,
+      },
+    ];
+  },
+
   async headers() {
     return [
       {

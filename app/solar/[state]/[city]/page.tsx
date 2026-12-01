@@ -4,7 +4,7 @@ import cityDetails from '@/public/data/city-details.json'
 import { getAllCitySlugs } from '@/lib/data'
 import CityPageClient from './CityPageClient'
 
-const SITE_URL = 'https://solaraltas.vercel.app'
+const SITE_URL = 'https://solaratlasusa.com'
 
 // ─── Static generation for all 228 real cities ─────────────────────────────
 export async function generateStaticParams() {

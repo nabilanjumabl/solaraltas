@@ -6,7 +6,7 @@ import { allCities } from '@/lib/data'
 
 const inter = Inter({ subsets: ['latin'], display: 'swap' })
 
-const SITE_URL = 'https://solaraltas.vercel.app'
+const SITE_URL = 'https://solaratlasusa.com'
 const CITY_COUNT = allCities.length
 
 export const metadata: Metadata = {

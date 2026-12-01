@@ -6,7 +6,7 @@ import fs from 'fs'
 import path from 'path'
 import { allCities, allStates, getAllCompareSlugs } from '@/lib/data'
 
-const BASE_URL = 'https://solaraltas.vercel.app'
+const BASE_URL = 'https://solaratlasusa.com'
 
 function getBlogSlugs(): string[] {
   const dir = path.join(process.cwd(), 'data', 'blog')

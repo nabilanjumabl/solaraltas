@@ -5,6 +5,7 @@ import { allCities, allStates } from '@/lib/data'
 export const metadata: Metadata = {
   title: 'Solar Potential by City | 228 US Cities Analyzed | SolarAtlas',
   description: 'Browse solar potential data for 228 US cities across all 50 states — savings, payback period, sun hours, and more.',
+  alternates: { canonical: '/cities' },
 }
 
 export default function CitiesIndexPage() {

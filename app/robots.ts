@@ -10,6 +10,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/api/', '/_next/'],
       },
     ],
-    sitemap: 'https://solaraltas.vercel.app/sitemap.xml',
+    sitemap: 'https://solaratlasusa.com/sitemap.xml',
   }
 }

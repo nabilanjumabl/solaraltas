@@ -6,6 +6,7 @@ import { allCities, allStates } from '@/lib/data'
 export const metadata: Metadata = {
   title: 'About SolarAtlas',
   description: 'SolarAtlas is an independent solar potential database covering US cities and states — how it works, where the data comes from, and who built it.',
+  alternates: { canonical: '/about' },
 }
 
 export default function AboutPage() {

@@ -4,7 +4,7 @@ import compareDetails from '@/public/data/compare-details.json'
 import { getAllCompareSlugs } from '@/lib/data'
 import ComparePageClient from './ComparePageClient'
 
-const SITE_URL = 'https://solaraltas.vercel.app'
+const SITE_URL = 'https://solaratlasusa.com'
 
 // ─── Static generation for all 190 real comparisons ────────────────────────
 export async function generateStaticParams() {
