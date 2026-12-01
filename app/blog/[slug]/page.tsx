@@ -16,7 +16,7 @@ interface BlogPost {
   published: boolean
 }
 
-const SITE_URL = 'https://solaraltas.vercel.app'
+const SITE_URL = 'https://solaratlasusa.com'
 
 function getAllPosts(): BlogPost[] {
   const dir = path.join(process.cwd(), 'data', 'blog')

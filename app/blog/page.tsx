@@ -6,6 +6,7 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Solar Energy Blog | SolarAtlas',
   description: 'Daily insights on solar savings, incentives, and installation across the US — auto-updated with fresh research.',
+  alternates: { canonical: '/blog' },
 }
 
 interface BlogPost {

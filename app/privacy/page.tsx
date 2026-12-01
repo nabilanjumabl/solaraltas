@@ -4,6 +4,7 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Privacy Policy | SolarAtlas',
   description: 'How SolarAtlas handles data — what we collect, what we don\'t, and how to contact us about privacy.',
+  alternates: { canonical: '/privacy' },
 }
 
 const LAST_UPDATED = 'June 21, 2026'

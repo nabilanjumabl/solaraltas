@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title: `SolarAtlas — America's Solar Potential Database | ${REAL_CITY_COUNT} Cities`,
   description:
     `Free solar potential analysis for ${REAL_CITY_COUNT} US cities across all 50 states. Interactive savings calculator, NREL-powered data, installer comparison — no signup required.`,
+  alternates: { canonical: '/' },
   openGraph: {
     title: "SolarAtlas — America's Solar Potential Database",
     description: `Solar analysis for ${REAL_CITY_COUNT} US cities. Free calculator, no signup.`,
@@ -45,7 +46,7 @@ const SCHEMA = {
   '@type': 'Dataset',
   name: 'SolarAtlas US Solar Potential Database',
   description: `Solar potential scores, savings estimates, and payback calculations for ${REAL_CITY_COUNT} US cities`,
-  url: 'https://solaraltas.vercel.app',
+  url: 'https://solaratlasusa.com',
   creator: { '@type': 'Organization', name: 'SolarAtlas' },
   temporalCoverage: '2026',
   spatialCoverage: { '@type': 'Place', name: 'United States of America' },
