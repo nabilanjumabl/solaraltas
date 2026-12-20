@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import cityDetails from '@/public/data/city-details.json'
 import { getAllCitySlugs } from '@/lib/data'
 import CityPageClient from './CityPageClient'
+import { pageMetadata, stripBrandSuffix } from '@/lib/seo'
 
 const SITE_URL = 'https://solaratlasusa.com'
 
@@ -21,16 +22,14 @@ export async function generateMetadata(
   const city = (cityDetails as Record<string, any>)[key]
 
   if (!city) {
-    return { title: 'City Not Found | SolarAtlas' }
+    return { title: 'City Not Found' }
   }
 
-  return {
-    title: city.metaTitle,
+  return pageMetadata({
+    title: stripBrandSuffix(city.metaTitle),
     description: city.metaDescription,
-    alternates: {
-      canonical: `${SITE_URL}/solar/${state}/${citySlug}`,
-    },
-  }
+    path: `/solar/${state}/${citySlug}`,
+  })
 }
 
 // Same FAQ logic the client component renders — computed once here so it can
@@ -50,8 +49,8 @@ function buildFaqItems(city: any) {
       a: `Based on current electricity rates ($0.${Math.round(city.avgElectricRate * 100)}/kWh) and ${city.peakSunHours} sun hours, a standard 4 kW system pays back in ${city.paybackYears} years.`,
     },
     {
-      q: `Who are the top solar installers in ${city.name}?`,
-      a: `${city.topInstallers.join(', ')} all operate in ${city.name}. We recommend getting 3+ quotes — local installers often beat national brands on price by 10–20%.`,
+      q: `How do I choose a solar installer in ${city.name}?`,
+      a: `Get at least three written quotes for the same system size and compare total price, equipment, warranty terms and who handles permits and interconnection. Check that the installer is licensed and insured in ${city.state}, and confirm the company is still operating before you sign. SolarAtlas does not rank or recommend installers.`,
     },
     {
       q: `Does ${city.name} have good net metering?`,

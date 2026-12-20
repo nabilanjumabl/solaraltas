@@ -80,8 +80,6 @@
     "annualSavings": 896
    }
   ],
-  "installerCount": 534,
-  "rating": 5,
   "pros": [
    "97/100 average solar score across 21 analyzed cities",
    "6.5 peak sun hours/day on average",
@@ -168,7 +166,7 @@
     "savings": 58
    }
   ],
-  "metaTitle": "Arizona Solar Potential | 21 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Arizona Solar Potential | 21 Cities Analyzed",
   "metaDescription": "Arizona solar: avg score 97/100. $891/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 21 analyzed cities."
  },
  "nevada": {
@@ -228,8 +226,6 @@
     "annualSavings": 773
    }
   ],
-  "installerCount": 192,
-  "rating": 5,
   "pros": [
    "93/100 average solar score across 6 analyzed cities",
    "6.1 peak sun hours/day on average",
@@ -316,7 +312,7 @@
     "savings": 50
    }
   ],
-  "metaTitle": "Nevada Solar Potential | 6 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Nevada Solar Potential | 6 Cities Analyzed",
   "metaDescription": "Nevada solar: avg score 93/100. $803/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 6 analyzed cities."
  },
  "new-mexico": {
@@ -382,8 +378,6 @@
     "annualSavings": 919
    }
   ],
-  "installerCount": 146,
-  "rating": 5,
   "pros": [
    "97/100 average solar score across 7 analyzed cities",
    "6.4 peak sun hours/day on average",
@@ -470,7 +464,7 @@
     "savings": 60
    }
   ],
-  "metaTitle": "New Mexico Solar Potential | 7 Cities Analyzed | SolarAtlas",
+  "metaTitle": "New Mexico Solar Potential | 7 Cities Analyzed",
   "metaDescription": "New Mexico solar: avg score 97/100. $937/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 7 analyzed cities."
  },
  "california": {
@@ -554,8 +548,6 @@
     "annualSavings": 1909
    }
   ],
-  "installerCount": 656,
-  "rating": 4,
   "pros": [
    "85/100 average solar score across 35 analyzed cities",
    "5.6 peak sun hours/day on average",
@@ -642,7 +634,7 @@
     "savings": 120
    }
   ],
-  "metaTitle": "California Solar Potential | 35 Cities Analyzed | SolarAtlas",
+  "metaTitle": "California Solar Potential | 35 Cities Analyzed",
   "metaDescription": "California solar: avg score 85/100. $1885/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 35 analyzed cities."
  },
  "colorado": {
@@ -726,8 +718,6 @@
     "annualSavings": 797
    }
   ],
-  "installerCount": 263,
-  "rating": 4,
   "pros": [
    "85/100 average solar score across 12 analyzed cities",
    "5.6 peak sun hours/day on average",
@@ -814,7 +804,7 @@
     "savings": 48
    }
   ],
-  "metaTitle": "Colorado Solar Potential | 12 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Colorado Solar Potential | 12 Cities Analyzed",
   "metaDescription": "Colorado solar: avg score 85/100. $801/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 12 analyzed cities."
  },
  "utah": {
@@ -892,8 +882,6 @@
     "annualSavings": 596
    }
   ],
-  "installerCount": 222,
-  "rating": 4,
   "pros": [
    "85/100 average solar score across 9 analyzed cities",
    "5.6 peak sun hours/day on average",
@@ -980,7 +968,7 @@
     "savings": 37
    }
   ],
-  "metaTitle": "Utah Solar Potential | 9 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Utah Solar Potential | 9 Cities Analyzed",
   "metaDescription": "Utah solar: avg score 85/100. $622/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 9 analyzed cities."
  },
  "texas": {
@@ -1064,8 +1052,6 @@
     "annualSavings": 819
    }
   ],
-  "installerCount": 865,
-  "rating": 4,
   "pros": [
    "83/100 average solar score across 38 analyzed cities",
    "5.5 peak sun hours/day on average",
@@ -1152,7 +1138,7 @@
     "savings": 52
    }
   ],
-  "metaTitle": "Texas Solar Potential | 38 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Texas Solar Potential | 38 Cities Analyzed",
   "metaDescription": "Texas solar: avg score 83/100. $778/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 38 analyzed cities."
  },
  "florida": {
@@ -1236,8 +1222,6 @@
     "annualSavings": 720
    }
   ],
-  "installerCount": 550,
-  "rating": 4,
   "pros": [
    "82/100 average solar score across 18 analyzed cities",
    "5.4 peak sun hours/day on average",
@@ -1324,7 +1308,7 @@
     "savings": 50
    }
   ],
-  "metaTitle": "Florida Solar Potential | 18 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Florida Solar Potential | 18 Cities Analyzed",
   "metaDescription": "Florida solar: avg score 82/100. $711/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 18 analyzed cities."
  },
  "hawaii": {
@@ -1366,8 +1350,6 @@
     "annualSavings": 2248
    }
   ],
-  "installerCount": 131,
-  "rating": 4,
   "pros": [
    "85/100 average solar score across 3 analyzed cities",
    "5.6 peak sun hours/day on average",
@@ -1454,7 +1436,7 @@
     "savings": 188
    }
   ],
-  "metaTitle": "Hawaii Solar Potential | 3 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Hawaii Solar Potential | 3 Cities Analyzed",
   "metaDescription": "Hawaii solar: avg score 85/100. $2468/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 3 analyzed cities."
  },
  "georgia": {
@@ -1526,8 +1508,6 @@
     "annualSavings": 666
    }
   ],
-  "installerCount": 199,
-  "rating": 4,
   "pros": [
    "75/100 average solar score across 8 analyzed cities",
    "5 peak sun hours/day on average",
@@ -1614,7 +1594,7 @@
     "savings": 44
    }
   ],
-  "metaTitle": "Georgia Solar Potential | 8 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Georgia Solar Potential | 8 Cities Analyzed",
   "metaDescription": "Georgia solar: avg score 75/100. $671/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 8 analyzed cities."
  },
  "north-carolina": {
@@ -1698,8 +1678,6 @@
     "annualSavings": 647
    }
   ],
-  "installerCount": 274,
-  "rating": 3,
   "pros": [
    "74/100 average solar score across 11 analyzed cities",
    "4.9 peak sun hours/day on average",
@@ -1786,7 +1764,7 @@
     "savings": 41
    }
   ],
-  "metaTitle": "North Carolina Solar Potential | 11 Cities Analyzed | SolarAtlas",
+  "metaTitle": "North Carolina Solar Potential | 11 Cities Analyzed",
   "metaDescription": "North Carolina solar: avg score 74/100. $651/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 11 analyzed cities."
  },
  "south-carolina": {
@@ -1834,8 +1812,6 @@
     "annualSavings": 735
    }
   ],
-  "installerCount": 160,
-  "rating": 3,
   "pros": [
    "76/100 average solar score across 4 analyzed cities",
    "5.1 peak sun hours/day on average",
@@ -1922,7 +1898,7 @@
     "savings": 49
    }
   ],
-  "metaTitle": "South Carolina Solar Potential | 4 Cities Analyzed | SolarAtlas",
+  "metaTitle": "South Carolina Solar Potential | 4 Cities Analyzed",
   "metaDescription": "South Carolina solar: avg score 76/100. $753/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 4 analyzed cities."
  },
  "oklahoma": {
@@ -1964,8 +1940,6 @@
     "annualSavings": 615
    }
   ],
-  "installerCount": 122,
-  "rating": 4,
   "pros": [
    "78/100 average solar score across 3 analyzed cities",
    "5.1 peak sun hours/day on average",
@@ -2052,7 +2026,7 @@
     "savings": 40
    }
   ],
-  "metaTitle": "Oklahoma Solar Potential | 3 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Oklahoma Solar Potential | 3 Cities Analyzed",
   "metaDescription": "Oklahoma solar: avg score 78/100. $627/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 3 analyzed cities."
  },
  "kansas": {
@@ -2094,8 +2068,6 @@
     "annualSavings": 655
    }
   ],
-  "installerCount": 118,
-  "rating": 4,
   "pros": [
    "75/100 average solar score across 3 analyzed cities",
    "4.9 peak sun hours/day on average",
@@ -2182,7 +2154,7 @@
     "savings": 39
    }
   ],
-  "metaTitle": "Kansas Solar Potential | 3 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Kansas Solar Potential | 3 Cities Analyzed",
   "metaDescription": "Kansas solar: avg score 75/100. $642/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 3 analyzed cities."
  },
  "nebraska": {
@@ -2236,8 +2208,6 @@
     "annualSavings": 573
    }
   ],
-  "installerCount": 78,
-  "rating": 3,
   "pros": [
    "74/100 average solar score across 5 analyzed cities",
    "4.9 peak sun hours/day on average",
@@ -2324,7 +2294,7 @@
     "savings": 35
    }
   ],
-  "metaTitle": "Nebraska Solar Potential | 5 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Nebraska Solar Potential | 5 Cities Analyzed",
   "metaDescription": "Nebraska solar: avg score 74/100. $602/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 5 analyzed cities."
  },
  "iowa": {
@@ -2366,8 +2336,6 @@
     "annualSavings": 538
    }
   ],
-  "installerCount": 108,
-  "rating": 3,
   "pros": [
    "67/100 average solar score across 3 analyzed cities",
    "4.5 peak sun hours/day on average",
@@ -2454,7 +2422,7 @@
     "savings": 31
    }
   ],
-  "metaTitle": "Iowa Solar Potential | 3 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Iowa Solar Potential | 3 Cities Analyzed",
   "metaDescription": "Iowa solar: avg score 67/100. $542/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 3 analyzed cities."
  },
  "missouri": {
@@ -2502,8 +2470,6 @@
     "annualSavings": 594
    }
   ],
-  "installerCount": 153,
-  "rating": 3,
   "pros": [
    "72/100 average solar score across 4 analyzed cities",
    "4.9 peak sun hours/day on average",
@@ -2590,7 +2556,7 @@
     "savings": 37
    }
   ],
-  "metaTitle": "Missouri Solar Potential | 4 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Missouri Solar Potential | 4 Cities Analyzed",
   "metaDescription": "Missouri solar: avg score 72/100. $613/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 4 analyzed cities."
  },
  "tennessee": {
@@ -2644,8 +2610,6 @@
     "annualSavings": 533
    }
   ],
-  "installerCount": 186,
-  "rating": 3,
   "pros": [
    "70/100 average solar score across 5 analyzed cities",
    "4.7 peak sun hours/day on average",
@@ -2732,7 +2696,7 @@
     "savings": 35
    }
   ],
-  "metaTitle": "Tennessee Solar Potential | 5 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Tennessee Solar Potential | 5 Cities Analyzed",
   "metaDescription": "Tennessee solar: avg score 70/100. $555/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 5 analyzed cities."
  },
  "alabama": {
@@ -2786,8 +2750,6 @@
     "annualSavings": 665
    }
   ],
-  "installerCount": 192,
-  "rating": 3,
   "pros": [
    "72/100 average solar score across 5 analyzed cities",
    "4.8 peak sun hours/day on average",
@@ -2874,7 +2836,7 @@
     "savings": 46
    }
   ],
-  "metaTitle": "Alabama Solar Potential | 5 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Alabama Solar Potential | 5 Cities Analyzed",
   "metaDescription": "Alabama solar: avg score 72/100. $697/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 5 analyzed cities."
  },
  "mississippi": {
@@ -2910,8 +2872,6 @@
     "annualSavings": 644
    }
   ],
-  "installerCount": 79,
-  "rating": 3,
   "pros": [
    "75/100 average solar score across 2 analyzed cities",
    "5.1 peak sun hours/day on average",
@@ -2998,7 +2958,7 @@
     "savings": 44
    }
   ],
-  "metaTitle": "Mississippi Solar Potential | 2 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Mississippi Solar Potential | 2 Cities Analyzed",
   "metaDescription": "Mississippi solar: avg score 75/100. $650/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 2 analyzed cities."
  },
  "arkansas": {
@@ -3040,8 +3000,6 @@
     "annualSavings": 524
    }
   ],
-  "installerCount": 114,
-  "rating": 3,
   "pros": [
    "71/100 average solar score across 3 analyzed cities",
    "4.8 peak sun hours/day on average",
@@ -3128,7 +3086,7 @@
     "savings": 34
    }
   ],
-  "metaTitle": "Arkansas Solar Potential | 3 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Arkansas Solar Potential | 3 Cities Analyzed",
   "metaDescription": "Arkansas solar: avg score 71/100. $536/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 3 analyzed cities."
  },
  "louisiana": {
@@ -3176,8 +3134,6 @@
     "annualSavings": 519
    }
   ],
-  "installerCount": 157,
-  "rating": 3,
   "pros": [
    "74/100 average solar score across 4 analyzed cities",
    "4.9 peak sun hours/day on average",
@@ -3264,7 +3220,7 @@
     "savings": 37
    }
   ],
-  "metaTitle": "Louisiana Solar Potential | 4 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Louisiana Solar Potential | 4 Cities Analyzed",
   "metaDescription": "Louisiana solar: avg score 74/100. $547/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 4 analyzed cities."
  },
  "virginia": {
@@ -3336,8 +3292,6 @@
     "annualSavings": 627
    }
   ],
-  "installerCount": 255,
-  "rating": 3,
   "pros": [
    "68/100 average solar score across 8 analyzed cities",
    "4.6 peak sun hours/day on average",
@@ -3424,7 +3378,7 @@
     "savings": 41
    }
   ],
-  "metaTitle": "Virginia Solar Potential | 8 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Virginia Solar Potential | 8 Cities Analyzed",
   "metaDescription": "Virginia solar: avg score 68/100. $659/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 8 analyzed cities."
  },
  "maryland": {
@@ -3466,8 +3420,6 @@
     "annualSavings": 681
    }
   ],
-  "installerCount": 104,
-  "rating": 3,
   "pros": [
    "64/100 average solar score across 3 analyzed cities",
    "4.3 peak sun hours/day on average",
@@ -3554,7 +3506,7 @@
     "savings": 41
    }
   ],
-  "metaTitle": "Maryland Solar Potential | 3 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Maryland Solar Potential | 3 Cities Analyzed",
   "metaDescription": "Maryland solar: avg score 64/100. $681/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 3 analyzed cities."
  },
  "delaware": {
@@ -3596,8 +3548,6 @@
     "annualSavings": 579
    }
   ],
-  "installerCount": 34,
-  "rating": 3,
   "pros": [
    "61/100 average solar score across 3 analyzed cities",
    "4.2 peak sun hours/day on average",
@@ -3684,7 +3634,7 @@
     "savings": 35
    }
   ],
-  "metaTitle": "Delaware Solar Potential | 3 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Delaware Solar Potential | 3 Cities Analyzed",
   "metaDescription": "Delaware solar: avg score 61/100. $588/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 3 analyzed cities."
  },
  "new-jersey": {
@@ -3738,8 +3688,6 @@
     "annualSavings": 823
    }
   ],
-  "installerCount": 170,
-  "rating": 3,
   "pros": [
    "62/100 average solar score across 5 analyzed cities",
    "4.2 peak sun hours/day on average",
@@ -3826,7 +3774,7 @@
     "savings": 48
    }
   ],
-  "metaTitle": "New Jersey Solar Potential | 5 Cities Analyzed | SolarAtlas",
+  "metaTitle": "New Jersey Solar Potential | 5 Cities Analyzed",
   "metaDescription": "New Jersey solar: avg score 62/100. $823/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 5 analyzed cities."
  },
  "new-york": {
@@ -3886,8 +3834,6 @@
     "annualSavings": 931
    }
   ],
-  "installerCount": 193,
-  "rating": 3,
   "pros": [
    "57/100 average solar score across 6 analyzed cities",
    "3.9 peak sun hours/day on average",
@@ -3974,7 +3920,7 @@
     "savings": 55
    }
   ],
-  "metaTitle": "New York Solar Potential | 6 Cities Analyzed | SolarAtlas",
+  "metaTitle": "New York Solar Potential | 6 Cities Analyzed",
   "metaDescription": "New York solar: avg score 57/100. $959/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 6 analyzed cities."
  },
  "massachusetts": {
@@ -4016,8 +3962,6 @@
     "annualSavings": 1052
    }
   ],
-  "installerCount": 100,
-  "rating": 3,
   "pros": [
    "60/100 average solar score across 3 analyzed cities",
    "4.1 peak sun hours/day on average",
@@ -4104,7 +4048,7 @@
     "savings": 62
    }
   ],
-  "metaTitle": "Massachusetts Solar Potential | 3 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Massachusetts Solar Potential | 3 Cities Analyzed",
   "metaDescription": "Massachusetts solar: avg score 60/100. $1069/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 3 analyzed cities."
  },
  "connecticut": {
@@ -4152,8 +4096,6 @@
     "annualSavings": 1052
    }
   ],
-  "installerCount": 132,
-  "rating": 3,
   "pros": [
    "60/100 average solar score across 4 analyzed cities",
    "4.1 peak sun hours/day on average",
@@ -4240,7 +4182,7 @@
     "savings": 63
    }
   ],
-  "metaTitle": "Connecticut Solar Potential | 4 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Connecticut Solar Potential | 4 Cities Analyzed",
   "metaDescription": "Connecticut solar: avg score 60/100. $1072/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 4 analyzed cities."
  },
  "rhode-island": {
@@ -4282,8 +4224,6 @@
     "annualSavings": 1075
    }
   ],
-  "installerCount": 33,
-  "rating": 3,
   "pros": [
    "59/100 average solar score across 3 analyzed cities",
    "4 peak sun hours/day on average",
@@ -4370,7 +4310,7 @@
     "savings": 63
    }
   ],
-  "metaTitle": "Rhode Island Solar Potential | 3 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Rhode Island Solar Potential | 3 Cities Analyzed",
   "metaDescription": "Rhode Island solar: avg score 59/100. $1084/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 3 analyzed cities."
  },
  "pennsylvania": {
@@ -4418,8 +4358,6 @@
     "annualSavings": 619
    }
   ],
-  "installerCount": 129,
-  "rating": 2,
   "pros": [
    "58/100 average solar score across 4 analyzed cities",
    "3.9 peak sun hours/day on average",
@@ -4506,7 +4444,7 @@
     "savings": 38
    }
   ],
-  "metaTitle": "Pennsylvania Solar Potential | 4 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Pennsylvania Solar Potential | 4 Cities Analyzed",
   "metaDescription": "Pennsylvania solar: avg score 58/100. $639/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 4 analyzed cities."
  },
  "ohio": {
@@ -4566,8 +4504,6 @@
     "annualSavings": 505
    }
   ],
-  "installerCount": 196,
-  "rating": 2,
   "pros": [
    "59/100 average solar score across 6 analyzed cities",
    "4 peak sun hours/day on average",
@@ -4654,7 +4590,7 @@
     "savings": 32
    }
   ],
-  "metaTitle": "Ohio Solar Potential | 6 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Ohio Solar Potential | 6 Cities Analyzed",
   "metaDescription": "Ohio solar: avg score 59/100. $549/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 6 analyzed cities."
  },
  "indiana": {
@@ -4702,8 +4638,6 @@
     "annualSavings": 502
    }
   ],
-  "installerCount": 134,
-  "rating": 2,
   "pros": [
    "61/100 average solar score across 4 analyzed cities",
    "4.2 peak sun hours/day on average",
@@ -4790,7 +4724,7 @@
     "savings": 33
    }
   ],
-  "metaTitle": "Indiana Solar Potential | 4 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Indiana Solar Potential | 4 Cities Analyzed",
   "metaDescription": "Indiana solar: avg score 61/100. $548/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 4 analyzed cities."
  },
  "illinois": {
@@ -4850,8 +4784,6 @@
     "annualSavings": 550
    }
   ],
-  "installerCount": 203,
-  "rating": 2,
   "pros": [
    "62/100 average solar score across 6 analyzed cities",
    "4.2 peak sun hours/day on average",
@@ -4938,7 +4870,7 @@
     "savings": 35
    }
   ],
-  "metaTitle": "Illinois Solar Potential | 6 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Illinois Solar Potential | 6 Cities Analyzed",
   "metaDescription": "Illinois solar: avg score 62/100. $603/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 6 analyzed cities."
  },
  "michigan": {
@@ -4998,8 +4930,6 @@
     "annualSavings": 678
    }
   ],
-  "installerCount": 158,
-  "rating": 2,
   "pros": [
    "57/100 average solar score across 6 analyzed cities",
    "3.9 peak sun hours/day on average",
@@ -5086,7 +5016,7 @@
     "savings": 44
    }
   ],
-  "metaTitle": "Michigan Solar Potential | 6 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Michigan Solar Potential | 6 Cities Analyzed",
   "metaDescription": "Michigan solar: avg score 57/100. $777/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 6 analyzed cities."
  },
  "wisconsin": {
@@ -5140,8 +5070,6 @@
     "annualSavings": 607
    }
   ],
-  "installerCount": 166,
-  "rating": 2,
   "pros": [
    "60/100 average solar score across 5 analyzed cities",
    "4.1 peak sun hours/day on average",
@@ -5228,7 +5156,7 @@
     "savings": 39
    }
   ],
-  "metaTitle": "Wisconsin Solar Potential | 5 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Wisconsin Solar Potential | 5 Cities Analyzed",
   "metaDescription": "Wisconsin solar: avg score 60/100. $691/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 5 analyzed cities."
  },
  "minnesota": {
@@ -5270,8 +5198,6 @@
     "annualSavings": 552
    }
   ],
-  "installerCount": 102,
-  "rating": 2,
   "pros": [
    "62/100 average solar score across 3 analyzed cities",
    "4.2 peak sun hours/day on average",
@@ -5358,7 +5284,7 @@
     "savings": 35
    }
   ],
-  "metaTitle": "Minnesota Solar Potential | 3 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Minnesota Solar Potential | 3 Cities Analyzed",
   "metaDescription": "Minnesota solar: avg score 62/100. $631/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 3 analyzed cities."
  },
  "north-dakota": {
@@ -5394,8 +5320,6 @@
     "annualSavings": 508
    }
   ],
-  "installerCount": 74,
-  "rating": 2,
   "pros": [
    "70/100 average solar score across 2 analyzed cities",
    "4.7 peak sun hours/day on average",
@@ -5482,7 +5406,7 @@
     "savings": 28
    }
   ],
-  "metaTitle": "North Dakota Solar Potential | 2 Cities Analyzed | SolarAtlas",
+  "metaTitle": "North Dakota Solar Potential | 2 Cities Analyzed",
   "metaDescription": "North Dakota solar: avg score 70/100. $519/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 2 analyzed cities."
  },
  "south-dakota": {
@@ -5518,8 +5442,6 @@
     "annualSavings": 608
    }
   ],
-  "installerCount": 79,
-  "rating": 3,
   "pros": [
    "75/100 average solar score across 2 analyzed cities",
    "5.1 peak sun hours/day on average",
@@ -5606,7 +5528,7 @@
     "savings": 35
    }
   ],
-  "metaTitle": "South Dakota Solar Potential | 2 Cities Analyzed | SolarAtlas",
+  "metaTitle": "South Dakota Solar Potential | 2 Cities Analyzed",
   "metaDescription": "South Dakota solar: avg score 75/100. $627/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 2 analyzed cities."
  },
  "montana": {
@@ -5648,8 +5570,6 @@
     "annualSavings": 493
    }
   ],
-  "installerCount": 108,
-  "rating": 3,
   "pros": [
    "67/100 average solar score across 3 analyzed cities",
    "4.5 peak sun hours/day on average",
@@ -5736,7 +5656,7 @@
     "savings": 28
    }
   ],
-  "metaTitle": "Montana Solar Potential | 3 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Montana Solar Potential | 3 Cities Analyzed",
   "metaDescription": "Montana solar: avg score 67/100. $528/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 3 analyzed cities."
  },
  "idaho": {
@@ -5778,8 +5698,6 @@
     "annualSavings": 482
    }
   ],
-  "installerCount": 118,
-  "rating": 3,
   "pros": [
    "74/100 average solar score across 3 analyzed cities",
    "5 peak sun hours/day on average",
@@ -5866,7 +5784,7 @@
     "savings": 29
    }
   ],
-  "metaTitle": "Idaho Solar Potential | 3 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Idaho Solar Potential | 3 Cities Analyzed",
   "metaDescription": "Idaho solar: avg score 74/100. $509/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 3 analyzed cities."
  },
  "wyoming": {
@@ -5902,8 +5820,6 @@
     "annualSavings": 620
    }
   ],
-  "installerCount": 86,
-  "rating": 4,
   "pros": [
    "83/100 average solar score across 2 analyzed cities",
    "5.6 peak sun hours/day on average",
@@ -5990,7 +5906,7 @@
     "savings": 36
    }
   ],
-  "metaTitle": "Wyoming Solar Potential | 2 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Wyoming Solar Potential | 2 Cities Analyzed",
   "metaDescription": "Wyoming solar: avg score 83/100. $626/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 2 analyzed cities."
  },
  "washington": {
@@ -6068,8 +5984,6 @@
     "annualSavings": 386
    }
   ],
-  "installerCount": 182,
-  "rating": 1,
   "pros": [
    "54/100 average solar score across 9 analyzed cities",
    "3.7 peak sun hours/day on average",
@@ -6156,7 +6070,7 @@
     "savings": 24
    }
   ],
-  "metaTitle": "Washington Solar Potential | 9 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Washington Solar Potential | 9 Cities Analyzed",
   "metaDescription": "Washington solar: avg score 54/100. $449/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 9 analyzed cities."
  },
  "oregon": {
@@ -6204,8 +6118,6 @@
     "annualSavings": 438
    }
   ],
-  "installerCount": 132,
-  "rating": 2,
   "pros": [
    "60/100 average solar score across 4 analyzed cities",
    "4.1 peak sun hours/day on average",
@@ -6292,7 +6204,7 @@
     "savings": 29
    }
   ],
-  "metaTitle": "Oregon Solar Potential | 4 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Oregon Solar Potential | 4 Cities Analyzed",
   "metaDescription": "Oregon solar: avg score 60/100. $528/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 4 analyzed cities."
  },
  "kentucky": {
@@ -6334,8 +6246,6 @@
     "annualSavings": 490
    }
   ],
-  "installerCount": 106,
-  "rating": 3,
   "pros": [
    "65/100 average solar score across 3 analyzed cities",
    "4.4 peak sun hours/day on average",
@@ -6422,7 +6332,7 @@
     "savings": 32
    }
   ],
-  "metaTitle": "Kentucky Solar Potential | 3 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Kentucky Solar Potential | 3 Cities Analyzed",
   "metaDescription": "Kentucky solar: avg score 65/100. $526/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 3 analyzed cities."
  },
  "west-virginia": {
@@ -6458,8 +6368,6 @@
     "annualSavings": 445
    }
   ],
-  "installerCount": 68,
-  "rating": 2,
   "pros": [
    "62/100 average solar score across 2 analyzed cities",
    "4.2 peak sun hours/day on average",
@@ -6546,7 +6454,7 @@
     "savings": 27
    }
   ],
-  "metaTitle": "West Virginia Solar Potential | 2 Cities Analyzed | SolarAtlas",
+  "metaTitle": "West Virginia Solar Potential | 2 Cities Analyzed",
   "metaDescription": "West Virginia solar: avg score 62/100. $445/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 2 analyzed cities."
  },
  "vermont": {
@@ -6588,8 +6496,6 @@
     "annualSavings": 848
    }
   ],
-  "installerCount": 32,
-  "rating": 2,
   "pros": [
    "57/100 average solar score across 3 analyzed cities",
    "3.9 peak sun hours/day on average",
@@ -6676,7 +6582,7 @@
     "savings": 47
    }
   ],
-  "metaTitle": "Vermont Solar Potential | 3 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Vermont Solar Potential | 3 Cities Analyzed",
   "metaDescription": "Vermont solar: avg score 57/100. $848/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 3 analyzed cities."
  },
  "new-hampshire": {
@@ -6712,8 +6618,6 @@
     "annualSavings": 925
    }
   ],
-  "installerCount": 65,
-  "rating": 2,
   "pros": [
    "58/100 average solar score across 2 analyzed cities",
    "4 peak sun hours/day on average",
@@ -6800,7 +6704,7 @@
     "savings": 53
    }
   ],
-  "metaTitle": "New Hampshire Solar Potential | 2 Cities Analyzed | SolarAtlas",
+  "metaTitle": "New Hampshire Solar Potential | 2 Cities Analyzed",
   "metaDescription": "New Hampshire solar: avg score 58/100. $925/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 2 analyzed cities."
  },
  "maine": {
@@ -6836,8 +6740,6 @@
     "annualSavings": 777
    }
   ],
-  "installerCount": 64,
-  "rating": 2,
   "pros": [
    "58/100 average solar score across 2 analyzed cities",
    "4 peak sun hours/day on average",
@@ -6924,7 +6826,7 @@
     "savings": 44
    }
   ],
-  "metaTitle": "Maine Solar Potential | 2 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Maine Solar Potential | 2 Cities Analyzed",
   "metaDescription": "Maine solar: avg score 58/100. $787/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 2 analyzed cities."
  },
  "alaska": {
@@ -6966,8 +6868,6 @@
     "annualSavings": 701
    }
   ],
-  "installerCount": 76,
-  "rating": 1,
   "pros": [
    "41/100 average solar score across 3 analyzed cities",
    "2.9 peak sun hours/day on average",
@@ -7054,7 +6954,7 @@
     "savings": 38
    }
   ],
-  "metaTitle": "Alaska Solar Potential | 3 Cities Analyzed | SolarAtlas",
+  "metaTitle": "Alaska Solar Potential | 3 Cities Analyzed",
   "metaDescription": "Alaska solar: avg score 41/100. $753/yr average savings with a 4 kW system and no federal credit. Full breakdown for all 3 analyzed cities."
  }
 }

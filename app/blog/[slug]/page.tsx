@@ -4,6 +4,7 @@ import path from 'path'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import sanitizeHtml from 'sanitize-html'
+import { pageMetadata } from '@/lib/seo'
 
 interface BlogPost {
   slug: string
@@ -63,14 +64,14 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { slug } = await params
   const post = getPostBySlug(slug)
-  if (!post) return { title: 'Post Not Found | SolarAtlas' }
-  return {
-    title: `${post.title} | SolarAtlas Blog`,
+  if (!post) return { title: 'Post Not Found' }
+  return pageMetadata({
+    title: post.title,
     description: post.excerpt,
-    alternates: {
-      canonical: `${SITE_URL}/blog/${slug}`,
-    },
-  }
+    path: `/blog/${slug}`,
+    type: 'article',
+    publishedTime: post.date,
+  })
 }
 
 export default async function BlogPostPage(
@@ -141,12 +142,12 @@ export default async function BlogPostPage(
           <Link href="/blog" className="text-emerald-400 hover:text-emerald-300 transition text-sm font-semibold">
             ← Back to all posts
           </Link>
-          <a
-            href="#"
+          <Link
+            href="/cities"
             className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 rounded-lg text-sm font-bold transition"
           >
-            Get a Free Solar Quote
-          </a>
+            Check Your City&apos;s Solar Score
+          </Link>
         </div>
       </article>
     </div>

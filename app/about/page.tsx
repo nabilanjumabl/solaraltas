@@ -1,13 +1,15 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import Link from 'next/link'
 import { Sun, Database, Cpu, ShieldCheck } from 'lucide-react'
 import { allCities, allStates } from '@/lib/data'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'About SolarAtlas',
-  description: 'SolarAtlas is an independent solar potential database covering US cities and states — how it works, where the data comes from, and who built it.',
-  alternates: { canonical: '/about' },
-}
+  description: 'SolarAtlas is an independent solar potential database covering US cities and states. How it works, where the data comes from, and how the numbers are calculated.',
+  path: '/about',
+})
 
 export default function AboutPage() {
   const cityCount = allCities.length
@@ -15,6 +17,7 @@ export default function AboutPage() {
 
   return (
     <div className="min-h-screen bg-slate-900 text-white px-6 py-16">
+      <BreadcrumbSchema items={[{ name: 'SolarAtlas', path: '/' }, { name: 'About', path: '/about' }]} />
       <div className="max-w-3xl mx-auto">
         <div className="text-sm text-slate-400 mb-8">
           <Link href="/" className="hover:text-white transition">SolarAtlas</Link>
@@ -81,10 +84,9 @@ export default function AboutPage() {
         <h2 className="text-xl font-bold mb-3">Questions or corrections</h2>
         <p className="text-slate-300 leading-relaxed mb-6">
           If you spot a data error, an outdated incentive figure, or anything that looks wrong for
-          your city, we want to know. Reach us at{' '}
-          <a href="mailto:hello@solaratlas.com" className="text-emerald-400 hover:text-emerald-300 transition">
-            hello@solaratlas.com
-          </a>.
+          your city, check the methodology above first: every figure on this site is an estimate
+          from the stated assumptions, and incentive figures are included only where verified
+          against an official source.
         </p>
 
         <p className="text-slate-300 leading-relaxed">

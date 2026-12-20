@@ -12,13 +12,23 @@ const REAL_CITY_COUNT = allCities.length
 // ─── Metadata ────────────────────────────────────────────────────────────────
 
 export const metadata: Metadata = {
-  title: `SolarAtlas — America's Solar Potential Database | ${REAL_CITY_COUNT} Cities`,
+  title: { absolute: `SolarAtlas | US Solar Potential Database (${REAL_CITY_COUNT} Cities)` },
   description:
-    `Free solar potential analysis for ${REAL_CITY_COUNT} US cities across all 50 states. Interactive savings calculator, NREL-powered data, installer comparison — no signup required.`,
+    `Free solar potential analysis for ${REAL_CITY_COUNT} US cities across all 50 states. Interactive savings calculator and NREL-powered data, no signup required.`,
   alternates: { canonical: '/' },
   openGraph: {
-    title: "SolarAtlas — America's Solar Potential Database",
+    type: 'website',
+    siteName: 'SolarAtlas',
+    title: 'SolarAtlas | US Solar Potential Database',
     description: `Solar analysis for ${REAL_CITY_COUNT} US cities. Free calculator, no signup.`,
+    url: '/',
+    images: [{ url: '/og-default.png', width: 1200, height: 630, alt: 'SolarAtlas' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'SolarAtlas | US Solar Potential Database',
+    description: `Solar analysis for ${REAL_CITY_COUNT} US cities. Free calculator, no signup.`,
+    images: ['/og-default.png'],
   },
 }
 
@@ -83,8 +93,8 @@ export default function HomePage() {
           </h1>
 
           <p className="text-xl text-slate-300 max-w-2xl mx-auto mb-10">
-            Find out exactly how much solar can save you — free interactive calculator,
-            installer comparison, and NREL-backed data for every analyzed US city.
+            Estimate how much solar can save you with a free interactive calculator
+            and NREL-backed data for every analyzed US city.
             <span className="text-emerald-400 font-semibold"> No signup required.</span>
           </p>
 
@@ -470,11 +480,9 @@ export default function HomePage() {
 
             {/* Connect — Contact works, socials still pending real accounts */}
             <div>
-              <h3 className="font-bold text-white mb-3 text-sm">Connect</h3>
+              <h3 className="font-bold text-white mb-3 text-sm">Company</h3>
               <ul className="space-y-2">
-                <li><a href="mailto:hello@solaratlas.com" className="text-sm text-slate-400 hover:text-white transition">Contact</a></li>
-                <li><span className="text-sm text-slate-600 cursor-not-allowed" title="Coming soon">Twitter</span></li>
-                <li><span className="text-sm text-slate-600 cursor-not-allowed" title="Coming soon">LinkedIn</span></li>
+                <li><Link href="/about" className="text-sm text-slate-400 hover:text-white transition">About and methodology</Link></li>
               </ul>
             </div>
           </div>

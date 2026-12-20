@@ -1,18 +1,21 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import Link from 'next/link'
 import { allCities, allStates } from '@/lib/data'
 
-export const metadata: Metadata = {
-  title: 'Solar Potential by City | 318 US Cities Analyzed | SolarAtlas',
+export const metadata: Metadata = pageMetadata({
+  title: 'Solar Potential by City: 318 US Cities',
   description: 'Browse solar potential data for 318 US cities across all 50 states: savings, payback period, sun hours, and more.',
-  alternates: { canonical: '/cities' },
-}
+  path: '/cities',
+})
 
 export default function CitiesIndexPage() {
   const stateOrder = [...allStates].sort((a, b) => a.name.localeCompare(b.name))
 
   return (
     <div className="min-h-screen bg-slate-900 text-white px-6 py-16">
+      <BreadcrumbSchema items={[{ name: 'SolarAtlas', path: '/' }, { name: 'All Cities', path: '/cities' }]} />
       <div className="max-w-6xl mx-auto">
         <div className="text-sm text-slate-400 mb-8">
           <Link href="/" className="hover:text-white transition">SolarAtlas</Link>

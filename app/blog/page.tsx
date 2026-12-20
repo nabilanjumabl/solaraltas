@@ -1,13 +1,15 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import fs from 'fs'
 import path from 'path'
 import Link from 'next/link'
 
-export const metadata: Metadata = {
-  title: 'Solar Energy Blog | SolarAtlas',
-  description: 'Daily insights on solar savings, incentives, and installation across the US — auto-updated with fresh research.',
-  alternates: { canonical: '/blog' },
-}
+export const metadata: Metadata = pageMetadata({
+  title: 'Solar Energy Blog',
+  description: 'Guides on solar savings, incentives, costs and installation across the US, from the SolarAtlas dataset.',
+  path: '/blog',
+})
 
 interface BlogPost {
   slug: string
@@ -45,6 +47,7 @@ export default function BlogIndexPage() {
 
   return (
     <div className="min-h-screen bg-slate-900 text-white px-6 py-16">
+      <BreadcrumbSchema items={[{ name: 'SolarAtlas', path: '/' }, { name: 'Blog', path: '/blog' }]} />
       <div className="max-w-5xl mx-auto">
         <div className="text-sm text-slate-400 mb-8">
           <Link href="/" className="hover:text-white transition">SolarAtlas</Link>

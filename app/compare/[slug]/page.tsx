@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import compareDetails from '@/public/data/compare-details.json'
-import { getAllCompareSlugs } from '@/lib/data'
+import cityDetails from '@/public/data/city-details.json'
+import { getAllCompareSlugs, FEATURED_COMPARE_PAIRS } from '@/lib/data'
+import { pageMetadata } from '@/lib/seo'
 import ComparePageClient from './ComparePageClient'
 
 const SITE_URL = 'https://solaratlasusa.com'
@@ -13,24 +15,36 @@ export async function generateStaticParams() {
 
 type ComparePageParams = Promise<{ slug: string }>
 
+// Existing pairs come from compare-details.json. Featured homepage pairs
+// (Austin vs Dallas, Miami vs Orlando, Los Angeles vs San Diego) are built
+// from the same canonical city records, so their numbers match city pages.
+function getPair(slug: string) {
+  const existing = (compareDetails as Record<string, any>)[slug]
+  if (existing) return existing
+  const featured = FEATURED_COMPARE_PAIRS.find(f => f.slug === slug)
+  if (!featured) return undefined
+  const cityA = (cityDetails as Record<string, any>)[featured.aKey]
+  const cityB = (cityDetails as Record<string, any>)[featured.bKey]
+  if (!cityA || !cityB) return undefined
+  return { cityA, cityB }
+}
+
 export async function generateMetadata(
   { params }: { params: ComparePageParams }
 ): Promise<Metadata> {
   const { slug } = await params
-  const pair = (compareDetails as Record<string, any>)[slug]
+  const pair = getPair(slug)
 
   if (!pair) {
-    return { title: 'Comparison Not Found | SolarAtlas' }
+    return { title: 'Comparison Not Found' }
   }
 
   const { cityA, cityB } = pair
-  return {
-    title: `${cityA.name} vs ${cityB.name} Solar Comparison | SolarAtlas`,
-    description: `${cityA.name} (${cityA.solarScore}/100) vs ${cityB.name} (${cityB.solarScore}/100). Full savings, payback & incentives comparison.`,
-    alternates: {
-      canonical: `${SITE_URL}/compare/${slug}`,
-    },
-  }
+  return pageMetadata({
+    title: `${cityA.name} vs ${cityB.name} Solar Comparison`,
+    description: `${cityA.name} (${cityA.solarScore}/100) vs ${cityB.name} (${cityB.solarScore}/100). Full savings, payback and incentives comparison.`,
+    path: `/compare/${slug}`,
+  })
 }
 
 function computeWinner(a: any, b: any) {
@@ -70,7 +84,7 @@ export default async function ComparePage(
   { params }: { params: ComparePageParams }
 ) {
   const { slug } = await params
-  const pair = (compareDetails as Record<string, any>)[slug]
+  const pair = getPair(slug)
 
   // No silent fallback to Phoenix vs Austin — unknown pairs 404 properly
   if (!pair) {

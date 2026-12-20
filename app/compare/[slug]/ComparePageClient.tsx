@@ -21,7 +21,6 @@ interface CityCompareData {
   savings25Year: number
   netCost: number
   avgElectricRate: number
-  installerCount: number
   cloudyDaysPerYear: number
   humidity: number
   avgTemperature: number
@@ -35,7 +34,7 @@ function buildProsCons(city: CityCompareData, other: CityCompareData) {
     `${city.solarScore}/100 solar score`,
     `$${city.annualSavings.toLocaleString()}/yr average savings`,
     `${city.peakSunHours} peak sun hours/day`,
-    `${city.installerCount} installers for competitive pricing`,
+    `${city.peakSunHours} peak sun hours/day for production`,
   ]
   const cons: string[] = [
     city.solarScore < other.solarScore ? `Lower score (${city.solarScore}/100) vs ${other.name}` : `${city.cloudyDaysPerYear} cloudy days/year`,
@@ -188,7 +187,6 @@ export default function ComparePageClient({
                   { label: 'Cloudy Days/Yr', a: `${cityA.cloudyDaysPerYear}`, b: `${cityB.cloudyDaysPerYear}`, winA: cityA.cloudyDaysPerYear < cityB.cloudyDaysPerYear },
                   { label: 'Humidity', a: `${cityA.humidity}%`, b: `${cityB.humidity}%`, winA: cityA.humidity < cityB.humidity },
                   { label: 'Avg Temperature', a: `${cityA.avgTemperature}°F`, b: `${cityB.avgTemperature}°F`, winA: cityA.avgTemperature > cityB.avgTemperature },
-                  { label: 'Installer Count', a: `${cityA.installerCount}`, b: `${cityB.installerCount}`, winA: cityA.installerCount > cityB.installerCount },
                   { label: 'State Incentives', a: `$${cityA.stateIncentives.toLocaleString()}`, b: `$${cityB.stateIncentives.toLocaleString()}`, winA: cityA.stateIncentives > cityB.stateIncentives },
                 ].map((row, i) => (
                   <tr key={row.label} className={`border-b border-slate-600/50 last:border-0 ${i % 2 === 0 ? '' : 'bg-slate-600/10'}`}>
@@ -449,14 +447,14 @@ export default function ComparePageClient({
       <section className="px-6 py-14 bg-emerald-600 text-center">
         <div className="max-w-3xl mx-auto">
           <h2 className="text-3xl font-black mb-3">Ready to go solar in {winner.name}?</h2>
-          <p className="text-emerald-100 mb-8">Get your personalized analysis and compare installer quotes — free, no commitment.</p>
+          <p className="text-emerald-100 mb-8">Run the numbers for the winning city, then compare written installer quotes.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={`/solar/${winner.stateSlug}/${winner.slug}`} className="px-8 py-4 bg-white text-emerald-700 font-bold rounded-xl hover:bg-emerald-50 transition">
               Analyze {winner.name} →
             </a>
-            <button className="px-8 py-4 border-2 border-white text-white font-bold rounded-xl hover:bg-emerald-700 transition">
-              Get Free Installer Quotes
-            </button>
+            <a href="/compare" className="px-8 py-4 border-2 border-white text-white font-bold rounded-xl hover:bg-emerald-700 transition">
+              Compare More Cities
+            </a>
           </div>
         </div>
       </section>

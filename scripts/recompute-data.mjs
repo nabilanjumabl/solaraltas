@@ -20,7 +20,9 @@
 //                      every year, consistently.
 //
 // Inputs kept from the existing dataset: solarScore, peakSunHours,
-// annualKwhPerKw, avgElectricRate, climate fields, lat/lng, installer data.
+// annualKwhPerKw, avgElectricRate, climate fields, lat/lng.
+// Installer names, counts and ratings were removed in Batch 2 (unsourced,
+// included defunct companies) and must not be reintroduced by this script.
 // Everything derived is overwritten from the model above.
 //
 // Run: node scripts/recompute-data.mjs
@@ -89,10 +91,12 @@ const usaStats = read('usa-stats.json')
 // 1. City details are the canonical city records.
 const derivedBySlug = {}
 for (const city of Object.values(cityDetails)) {
+  delete city.installerCount
+  delete city.topInstallers
   Object.assign(city, derive(city))
   city.metaDescription =
     `${city.name} solar score: ${city.solarScore}/100. Save $${city.annualSavings.toLocaleString()}/year ` +
-    `with a 4 kW system. ${city.peakSunHours} peak sun hours. Free interactive calculator and installer comparison.`
+    `with a 4 kW system. ${city.peakSunHours} peak sun hours. Free interactive savings calculator.`
   derivedBySlug[city.slug] = city
 }
 for (const city of Object.values(cityDetails)) {
@@ -133,6 +137,8 @@ states.forEach((state, i) => { state.rank = i + 1 })
 for (const [slug, detail] of Object.entries(stateDetails)) {
   const members = citiesByState[slug] ?? []
   const summary = states.find(s => s.slug === slug)
+  delete detail.installerCount
+  delete detail.rating
   detail.cityCount = members.length
   detail.avgAnnualSavings = summary.annualSavings
   detail.avgPaybackYears = summary.paybackYears
@@ -161,7 +167,7 @@ for (const [slug, detail] of Object.entries(stateDetails)) {
     'Net metering varies by utility provider, so confirm terms before signing',
     "Panel degradation (~0.5%/year) gradually reduces output over the system's lifetime",
   ]
-  detail.metaTitle = `${detail.name} Solar Potential | ${members.length} Cities Analyzed | SolarAtlas`
+  detail.metaTitle = `${detail.name} Solar Potential | ${members.length} Cities Analyzed`
   detail.metaDescription =
     `${detail.name} solar: avg score ${detail.avgSolarScore}/100. $${detail.avgAnnualSavings}/yr average savings ` +
     `with a 4 kW system and no federal credit. Full breakdown for all ${members.length} analyzed cities.`

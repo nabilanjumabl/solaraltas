@@ -113,6 +113,14 @@ export function getAllCitySlugs(): { state: string; city: string }[] {
   return allCities.map(c => ({ state: c.stateSlug, city: c.slug }))
 }
 
+// Featured pairs linked from the homepage. Their city records exist in
+// city-details.json; the compare page builds them from those records.
+export const FEATURED_COMPARE_PAIRS = [
+  { slug: 'austin-vs-dallas', aKey: 'texas/austin', bKey: 'texas/dallas' },
+  { slug: 'miami-vs-orlando', aKey: 'florida/miami', bKey: 'florida/orlando' },
+  { slug: 'los-angeles-vs-san-diego', aKey: 'california/los-angeles', bKey: 'california/san-diego' },
+]
+
 export function getAllCompareSlugs(): { slug: string }[] {
   // Generate top-city pairings for static compare pages
   const top20 = getTopCities(20)
@@ -122,6 +130,9 @@ export function getAllCompareSlugs(): { slug: string }[] {
       pairs.push({ slug: `${top20[i].slug}-vs-${top20[j].slug}` })
     }
   }
+  for (const featured of FEATURED_COMPARE_PAIRS) {
+    if (!pairs.some(p => p.slug === featured.slug)) pairs.push({ slug: featured.slug })
+  }
   return pairs
 }
 
@@ -129,21 +140,21 @@ export function getAllCompareSlugs(): { slug: string }[] {
 
 export function getCityMeta(city: CityRecord) {
   return {
-    title: `Solar Potential in ${city.name}, ${city.abbr} | ${city.solarScore}/100 | SolarAtlas`,
-    description: `${city.name} solar score: ${city.solarScore}/100. Save $${city.annualSavings.toLocaleString()}/year. ${city.sunHours} peak sun hours. Free interactive calculator & installer comparison.`,
+    title: `Solar Potential in ${city.name}, ${city.abbr} | ${city.solarScore}/100`,
+    description: `${city.name} solar score: ${city.solarScore}/100. Save $${city.annualSavings.toLocaleString()}/year. ${city.sunHours} peak sun hours. Free interactive savings calculator.`,
   }
 }
 
 export function getStateMeta(state: StateRecord) {
   return {
-    title: `${state.name} Solar Potential | ${state.cityCount} Cities Analyzed | SolarAtlas`,
+    title: `${state.name} Solar Potential | ${state.cityCount} Cities Analyzed`,
     description: `${state.name} solar: avg score ${state.solarScore}/100. $${state.annualSavings}/yr savings. Ranked #${state.rank} in the US. Full breakdown for all ${state.cityCount} cities.`,
   }
 }
 
 export function getCompareMeta(cityA: CityRecord, cityB: CityRecord) {
   return {
-    title: `${cityA.name} vs ${cityB.name} Solar Comparison | SolarAtlas`,
+    title: `${cityA.name} vs ${cityB.name} Solar Comparison`,
     description: `${cityA.name} (${cityA.solarScore}/100) vs ${cityB.name} (${cityB.solarScore}/100). Which city is better for solar? Full savings, payback & incentives comparison.`,
   }
 }

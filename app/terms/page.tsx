@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import Link from 'next/link'
 
-export const metadata: Metadata = {
-  title: 'Terms of Service | SolarAtlas',
-  description: 'The terms governing your use of SolarAtlas — what the site is, what it isn\'t, and the disclaimers that apply to the data and calculators.',
-  alternates: { canonical: '/terms' },
-}
+export const metadata: Metadata = pageMetadata({
+  title: 'Terms of Service',
+  description: "The terms governing your use of SolarAtlas: what the site is, what it isn't, and the disclaimers that apply to the data and calculators.",
+  path: '/terms',
+})
 
 const LAST_UPDATED = 'June 21, 2026'
 
@@ -21,6 +23,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export default function TermsPage() {
   return (
     <div className="min-h-screen bg-slate-900 text-white px-6 py-16">
+      <BreadcrumbSchema items={[{ name: 'SolarAtlas', path: '/' }, { name: 'Terms of Service', path: '/terms' }]} />
       <div className="max-w-3xl mx-auto">
         <div className="text-sm text-slate-400 mb-8">
           <Link href="/" className="hover:text-white transition">SolarAtlas</Link>
