@@ -47,7 +47,7 @@ function getPostBySlug(slug: string): BlogPost | undefined {
 // against anything unexpected coming out of the AI generation pipeline.
 function sanitizeContent(html: string): string {
   return sanitizeHtml(html, {
-    allowedTags: ['h2', 'h3', 'p', 'ul', 'ol', 'li', 'strong', 'em', 'br', 'a'],
+    allowedTags: ['h2', 'h3', 'p', 'ul', 'ol', 'li', 'strong', 'em', 'br', 'a', 'table', 'thead', 'tbody', 'tr', 'th', 'td'],
     allowedAttributes: {
       a: ['href', 'rel', 'target'],
     },
@@ -193,7 +193,7 @@ export default async function BlogPostPage(
         </div>
 
         <div
-          className="prose prose-invert prose-emerald max-w-none text-slate-300 leading-relaxed [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-white [&_h2]:mt-8 [&_h2]:mb-4 [&_p]:mb-4"
+          className="prose prose-invert prose-emerald max-w-none text-slate-300 leading-relaxed [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-white [&_h2]:mt-8 [&_h2]:mb-4 [&_p]:mb-4 [&_a]:text-emerald-400 [&_a]:font-semibold [&_table]:w-full [&_table]:text-sm [&_table]:border-collapse [&_table]:my-6 [&_th]:text-left [&_th]:text-white [&_th]:border [&_th]:border-slate-700 [&_th]:bg-slate-800 [&_th]:px-3 [&_th]:py-2 [&_td]:border [&_td]:border-slate-700 [&_td]:px-3 [&_td]:py-2 [&_td]:align-top"
           dangerouslySetInnerHTML={{ __html: safeContent }}
         />
 

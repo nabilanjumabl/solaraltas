@@ -136,12 +136,47 @@ export function getAllCompareSlugs(): { slug: string }[] {
   return pairs
 }
 
+// Cities featured in "More cities to explore" sections. Visitor copy stays
+// natural; the selection is simply a spread of city guides worth surfacing.
+export const EXPLORE_CITY_KEYS = [
+  'new-hampshire/nashua',
+  'nebraska/grand-island',
+  'arkansas/fort-smith',
+  'mississippi/jackson',
+  'montana/great-falls',
+  'maine/lewiston',
+  'south-dakota/rapid-city',
+]
+
+export function getExploreCities(): CityRecord[] {
+  return EXPLORE_CITY_KEYS
+    .map(key => allCities.find(c => `${c.stateSlug}/${c.slug}` === key))
+    .filter((c): c is CityRecord => Boolean(c))
+}
+
+// Honest score standing from the actual 318-city dataset. A city is only
+// labelled "top X%" when the share of tracked cities scoring at or above it
+// is really within that band, so tied scores at a boundary never split into
+// a false top-20% claim. Below the top quintile the label is a score band.
+export function getCityScoreStanding(score: number): { topPercent: number | null; label: string } {
+  const atOrAbove = allCities.filter(c => c.solarScore >= score).length
+  const share = (atOrAbove / allCities.length) * 100
+  if (share <= 20) {
+    const topPercent = Math.ceil(share)
+    return { topPercent, label: `in the top ${topPercent}% of the ${allCities.length} cities we track` }
+  }
+  if (score >= 75) return { topPercent: null, label: `a good score among the ${allCities.length} cities we track` }
+  if (score >= 60) return { topPercent: null, label: `a moderate score among the ${allCities.length} cities we track` }
+  return { topPercent: null, label: `a lower score among the ${allCities.length} cities we track, so local electricity prices matter more here` }
+}
+
 // ─── SEO helpers ─────────────────────────────────────────────────────────────
 
 export function getCityMeta(city: CityRecord) {
+  const full = `Solar Panels in ${city.name}, ${city.abbr}: Cost, Savings & Payback`
   return {
-    title: `Solar Potential in ${city.name}, ${city.abbr} | ${city.solarScore}/100`,
-    description: `${city.name} solar score: ${city.solarScore}/100. Save $${city.annualSavings.toLocaleString()}/year. ${city.sunHours} peak sun hours. Free interactive savings calculator.`,
+    title: full.length <= 58 ? full : `Solar Panels in ${city.name}, ${city.abbr}: Cost & Savings`,
+    description: `Solar panels in ${city.name}, ${city.abbr} save about $${city.annualSavings.toLocaleString()}/year on a 4 kW system, with a ${city.paybackYears}-year payback and ${city.sunHours} peak sun hours a day. See cost and savings.`,
   }
 }
 

@@ -34,24 +34,43 @@ function buildProsCons(city: CityCompareData, other: CityCompareData) {
     `${city.solarScore}/100 solar score`,
     `$${city.annualSavings.toLocaleString()}/yr average savings`,
     `${city.peakSunHours} peak sun hours/day`,
-    `${city.peakSunHours} peak sun hours/day for production`,
+    `${city.paybackYears}-year payback on a $${city.netCost.toLocaleString()} net system cost`,
   ]
   const cons: string[] = [
-    city.solarScore < other.solarScore ? `Lower score (${city.solarScore}/100) vs ${other.name}` : `${city.cloudyDaysPerYear} cloudy days/year`,
-    city.paybackYears > other.paybackYears ? `${city.paybackYears}-year payback is longer than ${other.name}` : `Net cost of $${city.netCost.toLocaleString()} requires upfront or financed investment`,
-    city.humidity > 50 ? `Higher humidity (${city.humidity}%) may need more frequent cleaning` : `Desert dust can reduce output without cleaning`,
+    `${city.cloudyDaysPerYear} cloudy days/year`,
+    city.paybackYears >= 19.3
+      ? `${city.paybackYears}-year payback is among the slower quarter of cities we track, so quote price matters`
+      : `Net cost of $${city.netCost.toLocaleString()} requires upfront or financed investment`,
+    city.humidity > 50 ? `Higher humidity (${city.humidity}%) may need more frequent cleaning` : `Dust can reduce output without occasional cleaning`,
   ]
   return { pros, cons }
 }
 
+// Ties score for neither city. The overall result can itself be a tie.
 function computeWinner(a: CityCompareData, b: CityCompareData) {
   let aScore = 0, bScore = 0
-  if (a.solarScore > b.solarScore) aScore += 2; else bScore += 2
-  if (a.annualSavings > b.annualSavings) aScore += 2; else bScore += 2
-  if (a.paybackYears < b.paybackYears) aScore += 2; else bScore += 2
-  if (a.peakSunHours > b.peakSunHours) aScore += 1; else bScore += 1
-  if (a.cloudyDaysPerYear < b.cloudyDaysPerYear) aScore += 1; else bScore += 1
-  return aScore >= bScore ? a : b
+  const award = (points: number, aValue: number, bValue: number, lowerWins = false) => {
+    if (aValue === bValue) return
+    const aWins = lowerWins ? aValue < bValue : aValue > bValue
+    if (aWins) aScore += points; else bScore += points
+  }
+  award(2, a.solarScore, b.solarScore)
+  award(2, a.annualSavings, b.annualSavings)
+  award(2, a.paybackYears, b.paybackYears, true)
+  award(1, a.peakSunHours, b.peakSunHours)
+  award(1, a.cloudyDaysPerYear, b.cloudyDaysPerYear, true)
+  return { winner: aScore === bScore ? null : aScore > bScore ? a : b, aScore, bScore }
+}
+
+type RowResult = 'A' | 'B' | 'Tie'
+function rowResult(aValue: number, bValue: number, lowerWins = false): RowResult {
+  if (aValue === bValue) return 'Tie'
+  const aWins = lowerWins ? aValue < bValue : aValue > bValue
+  return aWins ? 'A' : 'B'
+}
+// Temperature winner is the milder city: average closer to 65F, not hotter.
+function temperatureResult(a: CityCompareData, b: CityCompareData): RowResult {
+  return rowResult(Math.abs(a.avgTemperature - 65), Math.abs(b.avgTemperature - 65), true)
 }
 
 function FAQItem({ q, a, open, onToggle }: { q: string; a: string; open: boolean; onToggle: () => void }) {
@@ -77,8 +96,10 @@ export default function ComparePageClient({
   faqItems: { q: string; a: string }[]
   relatedComparisons: { slug: string; nameA: string; nameB: string }[]
 }) {
-  const winner = computeWinner(cityA, cityB)
-  const loser = winner.name === cityA.name ? cityB : cityA
+  const { winner } = computeWinner(cityA, cityB)
+  const loser = winner ? (winner.name === cityA.name ? cityB : cityA) : null
+  const finWinner = cityA.savings25Year === cityB.savings25Year ? null : cityA.savings25Year > cityB.savings25Year ? cityA : cityB
+  const finLoser = finWinner ? (finWinner.name === cityA.name ? cityB : cityA) : null
   const { pros: prosA, cons: consA } = buildProsCons(cityA, cityB)
   const { pros: prosB, cons: consB } = buildProsCons(cityB, cityA)
 
@@ -128,7 +149,7 @@ export default function ComparePageClient({
 
           <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
             {[cityA, cityB].map((city, ci) => {
-              const isWinner = city.name === winner.name
+              const isWinner = winner !== null && city.name === winner.name
               return (
                 <div key={city.name} className={`rounded-2xl border-2 p-6 text-center ${
                   isWinner ? 'bg-emerald-950/60 border-emerald-600' : 'bg-slate-800 border-slate-700'
@@ -136,6 +157,11 @@ export default function ComparePageClient({
                   {isWinner && (
                     <div className="text-xs font-bold text-emerald-400 bg-emerald-900/60 rounded-full px-3 py-1 inline-block mb-3">
                       🏆 WINNER
+                    </div>
+                  )}
+                  {!winner && (
+                    <div className="text-xs font-bold text-slate-300 bg-slate-700 rounded-full px-3 py-1 inline-block mb-3">
+                      OVERALL TIE
                     </div>
                   )}
                   <div className="text-2xl font-black mb-1" style={{ color: ci === 0 ? '#34d399' : '#60a5fa' }}>
@@ -177,27 +203,27 @@ export default function ComparePageClient({
               </thead>
               <tbody>
                 {[
-                  { label: 'Solar Score', a: `${cityA.solarScore}/100`, b: `${cityB.solarScore}/100`, winA: cityA.solarScore > cityB.solarScore },
-                  { label: 'Peak Sun Hours', a: `${cityA.peakSunHours} hrs/day`, b: `${cityB.peakSunHours} hrs/day`, winA: cityA.peakSunHours > cityB.peakSunHours },
-                  { label: 'Annual Savings', a: `$${cityA.annualSavings.toLocaleString()}`, b: `$${cityB.annualSavings.toLocaleString()}`, winA: cityA.annualSavings > cityB.annualSavings },
-                  { label: 'Payback Period', a: `${cityA.paybackYears} years`, b: `${cityB.paybackYears} years`, winA: cityA.paybackYears < cityB.paybackYears },
-                  { label: '25-Year Savings', a: `$${cityA.savings25Year.toLocaleString()}`, b: `$${cityB.savings25Year.toLocaleString()}`, winA: cityA.savings25Year > cityB.savings25Year },
-                  { label: 'Net System Cost', a: `$${cityA.netCost.toLocaleString()}`, b: `$${cityB.netCost.toLocaleString()}`, winA: cityA.netCost < cityB.netCost },
-                  { label: 'Electricity Rate', a: `$${cityA.avgElectricRate.toFixed(3)}/kWh`, b: `$${cityB.avgElectricRate.toFixed(3)}/kWh`, winA: cityA.avgElectricRate > cityB.avgElectricRate },
-                  { label: 'Cloudy Days/Yr', a: `${cityA.cloudyDaysPerYear}`, b: `${cityB.cloudyDaysPerYear}`, winA: cityA.cloudyDaysPerYear < cityB.cloudyDaysPerYear },
-                  { label: 'Humidity', a: `${cityA.humidity}%`, b: `${cityB.humidity}%`, winA: cityA.humidity < cityB.humidity },
-                  { label: 'Avg Temperature', a: `${cityA.avgTemperature}°F`, b: `${cityB.avgTemperature}°F`, winA: cityA.avgTemperature > cityB.avgTemperature },
-                  { label: 'State Incentives', a: `$${cityA.stateIncentives.toLocaleString()}`, b: `$${cityB.stateIncentives.toLocaleString()}`, winA: cityA.stateIncentives > cityB.stateIncentives },
+                  { label: 'Solar Score', a: `${cityA.solarScore}/100`, b: `${cityB.solarScore}/100`, result: rowResult(cityA.solarScore, cityB.solarScore) },
+                  { label: 'Peak Sun Hours', a: `${cityA.peakSunHours} hrs/day`, b: `${cityB.peakSunHours} hrs/day`, result: rowResult(cityA.peakSunHours, cityB.peakSunHours) },
+                  { label: 'Annual Savings', a: `$${cityA.annualSavings.toLocaleString()}`, b: `$${cityB.annualSavings.toLocaleString()}`, result: rowResult(cityA.annualSavings, cityB.annualSavings) },
+                  { label: 'Payback Period', a: `${cityA.paybackYears} years`, b: `${cityB.paybackYears} years`, result: rowResult(cityA.paybackYears, cityB.paybackYears, true) },
+                  { label: '25-Year Savings', a: `$${cityA.savings25Year.toLocaleString()}`, b: `$${cityB.savings25Year.toLocaleString()}`, result: rowResult(cityA.savings25Year, cityB.savings25Year) },
+                  { label: 'Net System Cost', a: `$${cityA.netCost.toLocaleString()}`, b: `$${cityB.netCost.toLocaleString()}`, result: rowResult(cityA.netCost, cityB.netCost, true) },
+                  { label: 'Electricity Rate (higher savings potential)', a: `$${cityA.avgElectricRate.toFixed(3)}/kWh`, b: `$${cityB.avgElectricRate.toFixed(3)}/kWh`, result: rowResult(cityA.avgElectricRate, cityB.avgElectricRate) },
+                  { label: 'Cloudy Days/Yr', a: `${cityA.cloudyDaysPerYear}`, b: `${cityB.cloudyDaysPerYear}`, result: rowResult(cityA.cloudyDaysPerYear, cityB.cloudyDaysPerYear, true) },
+                  { label: 'Humidity (lower wins)', a: `${cityA.humidity}%`, b: `${cityB.humidity}%`, result: rowResult(cityA.humidity, cityB.humidity, true) },
+                  { label: 'Avg Temperature (milder wins)', a: `${cityA.avgTemperature}°F`, b: `${cityB.avgTemperature}°F`, result: temperatureResult(cityA, cityB) },
+                  { label: 'State Incentives', a: `$${cityA.stateIncentives.toLocaleString()}`, b: `$${cityB.stateIncentives.toLocaleString()}`, result: rowResult(cityA.stateIncentives, cityB.stateIncentives) },
                 ].map((row, i) => (
                   <tr key={row.label} className={`border-b border-slate-600/50 last:border-0 ${i % 2 === 0 ? '' : 'bg-slate-600/10'}`}>
                     <td className="px-6 py-3 text-slate-300">{row.label}</td>
-                    <td className={`px-6 py-3 text-center font-semibold ${row.winA ? 'text-emerald-400' : 'text-slate-300'}`}>{row.a}</td>
-                    <td className={`px-6 py-3 text-center font-semibold ${!row.winA ? 'text-emerald-400' : 'text-slate-300'}`}>{row.b}</td>
+                    <td className={`px-6 py-3 text-center font-semibold ${row.result === 'A' ? 'text-emerald-400' : 'text-slate-300'}`}>{row.a}</td>
+                    <td className={`px-6 py-3 text-center font-semibold ${row.result === 'B' ? 'text-emerald-400' : 'text-slate-300'}`}>{row.b}</td>
                     <td className="px-6 py-3 text-center">
                       <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${
-                        row.winA ? 'bg-emerald-900/60 text-emerald-400' : 'bg-blue-900/60 text-blue-400'
+                        row.result === 'Tie' ? 'bg-slate-600 text-slate-200' : row.result === 'A' ? 'bg-emerald-900/60 text-emerald-400' : 'bg-blue-900/60 text-blue-400'
                       }`}>
-                        {row.winA ? cityA.name : cityB.name}
+                        {row.result === 'Tie' ? 'Tie' : row.result === 'A' ? cityA.name : cityB.name}
                       </span>
                     </td>
                   </tr>
@@ -205,6 +231,7 @@ export default function ComparePageClient({
               </tbody>
             </table>
           </div>
+          <p className="text-xs text-slate-400 mt-3">Equal values are shown as a tie. The temperature winner is the milder city, with an average closer to 65°F, not the hotter city. A higher electricity rate wins its row because each solar kWh offsets a pricier grid kWh, so savings potential is higher.</p>
         </div>
       </section>
 
@@ -370,9 +397,16 @@ export default function ComparePageClient({
                 <span className="font-bold">Financial Verdict</span>
               </div>
               <p className="text-slate-300 text-sm leading-relaxed">
-                <span className="font-semibold text-emerald-400">{winner.name}</span> wins financially.
-                It produces ${(winner.savings25Year - loser.savings25Year).toLocaleString()} more over 25 years
-                and pays back {Math.abs(winner.paybackYears - loser.paybackYears).toFixed(1)} years faster.
+                {finWinner && finLoser ? (
+                  <>
+                    <span className="font-semibold text-emerald-400">{finWinner.name}</span> saves more over 25 years:
+                    {' '}${finWinner.savings25Year.toLocaleString()} against ${finLoser.savings25Year.toLocaleString()},
+                    a difference of ${(finWinner.savings25Year - finLoser.savings25Year).toLocaleString()}.
+                    Payback is {finWinner.paybackYears} years in {finWinner.name} and {finLoser.paybackYears} years in {finLoser.name}.
+                  </>
+                ) : (
+                  <>Both cities save the same estimated amount over 25 years, ${cityA.savings25Year.toLocaleString()}. Payback is {cityA.paybackYears} years in {cityA.name} and {cityB.paybackYears} years in {cityB.name}.</>
+                )}
               </p>
             </div>
             <div className="bg-slate-700 rounded-2xl p-6">
@@ -381,28 +415,28 @@ export default function ComparePageClient({
                 <span className="font-bold">Lifestyle Verdict</span>
               </div>
               <p className="text-slate-300 text-sm leading-relaxed">
-                <span className="font-semibold text-emerald-400">{winner.name}</span> has{' '}
-                {winner.cloudyDaysPerYear < loser.cloudyDaysPerYear ? `${loser.cloudyDaysPerYear - winner.cloudyDaysPerYear} fewer cloudy days` : 'a comparable climate'} and
-                {winner.humidity < loser.humidity ? ` lower humidity (${winner.humidity}% vs ${loser.humidity}%)` : ' a similar climate'}.
+                {cityA.name} averages {cityA.avgTemperature}°F with {cityA.cloudyDaysPerYear} cloudy days a year and {cityA.humidity}% humidity.
+                {' '}{cityB.name} averages {cityB.avgTemperature}°F with {cityB.cloudyDaysPerYear} cloudy days a year and {cityB.humidity}% humidity.
+                {' '}The milder average, closer to 65°F, wins the temperature row in the table above.
               </p>
             </div>
           </div>
 
           <div className="bg-gradient-to-r from-emerald-950 to-slate-800 border-2 border-emerald-600 rounded-2xl p-8 text-center">
-            <div className="text-4xl mb-3">🏆</div>
-            <div className="text-xs font-bold text-emerald-400 uppercase tracking-widest mb-2">Overall Winner</div>
-            <h3 className="text-4xl font-black text-emerald-400 mb-3">{winner.name}</h3>
+            <div className="text-4xl mb-3">{winner ? '🏆' : '🤝'}</div>
+            <div className="text-xs font-bold text-emerald-400 uppercase tracking-widest mb-2">{winner ? 'Overall Winner' : 'Overall Result'}</div>
+            <h3 className="text-4xl font-black text-emerald-400 mb-3">{winner ? winner.name : 'Tie'}</h3>
             <p className="text-slate-300 text-sm max-w-xl mx-auto">
-              {winner.name} beats {loser.name} on solar score ({winner.solarScore} vs {loser.solarScore}),
-              annual savings (${winner.annualSavings.toLocaleString()} vs ${loser.annualSavings.toLocaleString()}),
-              and payback period ({winner.paybackYears} vs {loser.paybackYears} years).
+              {winner && loser
+                ? `${winner.name} comes out ahead of ${loser.name} across solar score (${winner.solarScore} vs ${loser.solarScore}), annual savings ($${winner.annualSavings.toLocaleString()} vs $${loser.annualSavings.toLocaleString()}) and payback period (${winner.paybackYears} vs ${loser.paybackYears} years), with tied rows scoring for neither city.`
+                : `${cityA.name} and ${cityB.name} finish level across solar score (${cityA.solarScore} vs ${cityB.solarScore}), annual savings ($${cityA.annualSavings.toLocaleString()} vs $${cityB.annualSavings.toLocaleString()}) and payback period (${cityA.paybackYears} vs ${cityB.paybackYears} years). Tied rows score for neither city, so your roof and electricity rate decide it.`}
             </p>
             <div className="flex justify-center gap-4 mt-6">
-              <a href={`/solar/${winner.stateSlug}/${winner.slug}`} className="px-6 py-3 bg-emerald-600 hover:bg-emerald-500 rounded-xl font-bold transition flex items-center gap-2">
-                {winner.name} Full Analysis <ArrowRight size={16} />
+              <a href={`/solar/${cityA.stateSlug}/${cityA.slug}`} className="px-6 py-3 bg-emerald-600 hover:bg-emerald-500 rounded-xl font-bold transition flex items-center gap-2">
+                {cityA.name} Full Analysis <ArrowRight size={16} />
               </a>
-              <a href={`/solar/${loser.stateSlug}/${loser.slug}`} className="px-6 py-3 border border-slate-600 hover:border-slate-400 rounded-xl transition">
-                {loser.name} Full Analysis
+              <a href={`/solar/${cityB.stateSlug}/${cityB.slug}`} className="px-6 py-3 border border-slate-600 hover:border-slate-400 rounded-xl transition">
+                {cityB.name} Full Analysis
               </a>
             </div>
           </div>
@@ -446,11 +480,11 @@ export default function ComparePageClient({
       {/* ── CTA ──────────────────────────────────────────────────────────────── */}
       <section className="px-6 py-14 bg-emerald-600 text-center">
         <div className="max-w-3xl mx-auto">
-          <h2 className="text-3xl font-black mb-3">Ready to go solar in {winner.name}?</h2>
-          <p className="text-emerald-100 mb-8">Run the numbers for the winning city, then compare written installer quotes.</p>
+          <h2 className="text-3xl font-black mb-3">Ready to run your own numbers?</h2>
+          <p className="text-emerald-100 mb-8">Open a city guide, check the payback for your roof, then compare written installer quotes.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href={`/solar/${winner.stateSlug}/${winner.slug}`} className="px-8 py-4 bg-white text-emerald-700 font-bold rounded-xl hover:bg-emerald-50 transition">
-              Analyze {winner.name} →
+            <a href={`/solar/${cityA.stateSlug}/${cityA.slug}`} className="px-8 py-4 bg-white text-emerald-700 font-bold rounded-xl hover:bg-emerald-50 transition">
+              Analyze {cityA.name} →
             </a>
             <a href="/compare" className="px-8 py-4 border-2 border-white text-white font-bold rounded-xl hover:bg-emerald-700 transition">
               Compare More Cities

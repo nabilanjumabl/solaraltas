@@ -5,7 +5,7 @@ import fs from 'fs'
 import path from 'path'
 import Navbar from '@/components/Navbar'
 import SearchBox from '@/components/SearchBox'
-import { getTopCities, getTopStates, nationalStats, allCities } from '@/lib/data'
+import { getTopCities, getTopStates, nationalStats, allCities, getExploreCities } from '@/lib/data'
 
 // ─── Real city count, no more leftover placeholder "24,847" ────────────────
 
@@ -37,6 +37,7 @@ export const metadata: Metadata = {
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
 const TOP_CITIES  = getTopCities(12)
+const EXPLORE_CITIES = getExploreCities()
 const TOP_STATES  = getTopStates(10)
 
 // Real popular cities — actual stateSlug + slug pairs, not guessed from display name
@@ -53,12 +54,12 @@ const POPULAR_CITIES = [
 function getLatestGuides() {
   try {
     const dir = path.join(process.cwd(), 'data', 'blog')
-    const featured = ['solar-panel-recycling', 'solar-panel-cleaning-guide', 'solar-panel-cleaning-cost-and-frequency']
+    const featured = ['solar-panel-recycling', 'solar-panel-cleaning-guide', 'solar-panel-cleaning-cost-and-frequency', 'solar-ppa-vs-buying-solar']
     return fs.readdirSync(dir).filter(f => f.endsWith('.json'))
       .map(f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')))
       .filter((p: any) => p.published !== false && !featured.includes(p.slug))
       .sort((a: any, b: any) => String(b.modified || b.date).localeCompare(String(a.modified || a.date)))
-      .slice(0, 3)
+      .slice(0, 2)
   } catch { return [] }
 }
 const LATEST_GUIDES = getLatestGuides()
@@ -235,6 +236,44 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── MORE CITIES TO EXPLORE ───────────────────────────────────────── */}
+      <section className="px-6 py-16">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-end justify-between mb-8">
+            <div>
+              <h2 className="text-3xl font-black mb-2">More Cities to Explore</h2>
+              <p className="text-slate-400">City guides beyond the sunniest states, with cost, savings and payback for each.</p>
+            </div>
+            <Link href="/cities" className="text-sm text-emerald-400 hover:text-emerald-300 transition hidden md:flex items-center gap-1">
+              All {REAL_CITY_COUNT} cities <ArrowRight size={14} />
+            </Link>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {EXPLORE_CITIES.map(city => (
+              <Link
+                key={`${city.stateSlug}-${city.slug}`}
+                href={`/solar/${city.stateSlug}/${city.slug}`}
+                className="group bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-emerald-500 rounded-xl p-4 transition"
+              >
+                <div className="font-bold group-hover:text-emerald-400 transition">{city.name}, {city.abbr}</div>
+                <div className="text-xs text-slate-400 mt-1">{city.state} solar guide</div>
+                <div className="flex gap-4 mt-3 text-sm">
+                  <span><span className="font-black text-emerald-400">{city.solarScore}</span> <span className="text-slate-400">score</span></span>
+                  <span className="text-slate-300">${city.annualSavings.toLocaleString()}/yr</span>
+                  <span className="text-slate-300">{city.paybackYears} yr payback</span>
+                </div>
+              </Link>
+            ))}
+            <Link href="/states" className="group bg-slate-800 hover:bg-slate-700 border border-dashed border-slate-600 hover:border-emerald-500 rounded-xl p-4 transition flex items-center">
+              <div>
+                <div className="font-bold group-hover:text-emerald-400 transition">Browse by state</div>
+                <div className="text-xs text-slate-400 mt-1">State guides for all 50 states</div>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ── TOP STATES ────────────────────────────────────────────────────── */}
       <section id="states" className="px-6 py-20">
         <div className="max-w-6xl mx-auto">
@@ -368,6 +407,7 @@ export default function HomePage() {
               { slug: 'solar-panel-recycling', title: 'Solar Panel Recycling: Can Panels Be Recycled?', excerpt: 'The recycling process, what materials are recovered, and where to start near you.' },
               { slug: 'solar-panel-cleaning-guide', title: 'Solar Panel Cleaning: How to Clean Solar Panels', excerpt: 'Safe cleaning steps, how often to clean, and how much output dirt really costs.' },
               { slug: 'solar-panel-cleaning-cost-and-frequency', title: 'Solar Panel Cleaning Cost and Frequency', excerpt: 'What professional cleaning costs and when paying for it is worth it.' },
+              { slug: 'solar-ppa-vs-buying-solar', title: 'Solar Lease vs PPA: Which Is Better?', excerpt: 'Rent the system or buy its power per kWh? Ownership, payments, credit and contract risks compared.' },
               ...LATEST_GUIDES.map((g: any) => ({ slug: g.slug, title: g.title, excerpt: g.excerpt })),
             ].map(g => (
               <Link key={g.slug} href={`/blog/${g.slug}`} className="group bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-emerald-500 rounded-xl p-5 transition">
@@ -513,6 +553,7 @@ export default function HomePage() {
                 <li><Link href="/blog" className="text-sm text-slate-400 hover:text-white transition">Blog</Link></li>
                 <li><Link href="/blog/solar-panel-recycling" className="text-sm text-slate-400 hover:text-white transition">Solar Panel Recycling</Link></li>
                 <li><Link href="/blog/solar-panel-cleaning-guide" className="text-sm text-slate-400 hover:text-white transition">Solar Panel Cleaning</Link></li>
+                <li><Link href="/blog/solar-ppa-vs-buying-solar" className="text-sm text-slate-400 hover:text-white transition">Solar Lease vs PPA</Link></li>
               </ul>
             </div>
 

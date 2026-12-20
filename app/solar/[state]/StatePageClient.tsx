@@ -399,7 +399,7 @@ export default function StatePageClient({ state, faqItems }: { state: StateData;
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-emerald-950 border border-emerald-800 rounded-2xl p-6">
               <h3 className="text-emerald-400 font-bold mb-4 flex items-center gap-2">
-                <span className="text-xl">✅</span> Why {state.name} is great for solar
+                <span className="text-xl">✅</span> {state.avgSolarScore >= 85 ? `Why ${state.name} is great for solar` : state.avgSolarScore >= 75 ? `What works in ${state.name}'s favor` : state.avgSolarScore >= 60 ? `What helps solar in ${state.name}` : `What can still work in ${state.name}`}
               </h3>
               <ul className="space-y-3">
                 {state.pros.map(pro => (

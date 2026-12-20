@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/seo'
 import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import Link from 'next/link'
-import { allCities, allStates } from '@/lib/data'
+import { allCities, allStates, getExploreCities } from '@/lib/data'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Solar Potential by City: 318 US Cities',
@@ -24,7 +24,19 @@ export default function CitiesIndexPage() {
         </div>
 
         <h1 className="text-4xl font-black mb-3">Solar Potential by City</h1>
-        <p className="text-slate-400 mb-12">{allCities.length} cities analyzed across all 50 states.</p>
+        <p className="text-slate-400 mb-8">{allCities.length} cities analyzed across all 50 states.</p>
+
+        <section className="mb-12 bg-slate-800 border border-slate-700 rounded-2xl p-6">
+          <h2 className="text-xl font-bold mb-2">More Cities to Explore</h2>
+          <p className="text-sm text-slate-400 mb-4">Start with one of these city guides, then browse every city by state below.</p>
+          <div className="flex flex-wrap gap-2">
+            {getExploreCities().map(c => (
+              <Link key={`${c.stateSlug}-${c.slug}`} href={`/solar/${c.stateSlug}/${c.slug}`} className="text-sm bg-slate-700 hover:bg-slate-600 border border-slate-600 hover:border-emerald-500 rounded-lg px-3 py-1.5 transition hover:text-emerald-400">
+                Solar in {c.name}, {c.abbr} <span className="text-slate-400 text-xs">{c.solarScore}/100 · ${c.annualSavings.toLocaleString()}/yr</span>
+              </Link>
+            ))}
+          </div>
+        </section>
 
         <div className="space-y-10">
           {stateOrder.map(state => {

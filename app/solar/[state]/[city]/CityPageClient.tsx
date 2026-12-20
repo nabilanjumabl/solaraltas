@@ -50,16 +50,27 @@ interface CityData {
   metaTitle: string
   metaDescription: string
   localInsight?: string
+  intro: string
+  standingLabel: string
+  exploreCity: (NearbyCity & { abbr: string }) | null
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 // ─── Score verdict helper ─────────────────────────────────────────────────────
 
-function getVerdict(score: number) {
-  if (score >= 90) return { label: 'Excellent', color: 'emerald', emoji: '🌟', desc: 'Among the best solar cities in the US. Go solar now.' }
-  if (score >= 75) return { label: 'Good', color: 'yellow', emoji: '☀️', desc: 'Above average solar potential. ROI is solid.' }
-  return { label: 'Moderate', color: 'orange', emoji: '⛅', desc: 'Solar can still pay off, but shop carefully.' }
+function getVerdict(score: number, paybackYears: number) {
+  if (score >= 90) return { label: 'Excellent', color: 'emerald', emoji: '🌟', desc: 'Among the strongest solar cities we track. Compare quotes and check your roof.' }
+  if (score >= 75) return { label: 'Good', color: 'yellow', emoji: '☀️', desc: paybackYears >= 19.3 ? 'Good sun, but payback is long at current prices, so the quote price decides it.' : 'Above average solar potential with a workable payback at current prices.' }
+  if (score >= 60) return { label: 'Moderate', color: 'orange', emoji: '⛅', desc: 'Solar can still pay off, but shop carefully and check your electricity rate.' }
+  return { label: 'Lower sun, price sensitive', color: 'orange', emoji: '⛅', desc: 'Sun hours are limited here. Solar only works if your electricity price and quote are right.' }
+}
+
+function prosHeading(score: number, name: string) {
+  if (score >= 85) return `✅ Why ${name} is great for solar`
+  if (score >= 75) return `✅ What works in ${name}'s favor`
+  if (score >= 60) return `✅ What helps solar in ${name}`
+  return `✅ What can still work in ${name}`
 }
 
 // ─── FAQ helper ──────────────────────────────────────────────────────────────
@@ -82,7 +93,7 @@ function FAQItem({ q, a, open, onToggle }: { q: string; a: string; open: boolean
 // ─── Main component ───────────────────────────────────────────────────────────
 
 export default function CityPageClient({ city, faqItems }: { city: CityData; faqItems: { q: string; a: string }[] }) {
-  const verdict = getVerdict(city.solarScore)
+  const verdict = getVerdict(city.solarScore, city.paybackYears)
 
   // Calculator state
   const [systemKw, setSystemKw] = useState(4)
@@ -141,12 +152,15 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-10">
             <div className="flex-1">
               <h1 className="text-5xl font-black mb-3">
-                Solar Potential in<br />
+                Solar Panels in<br />
                 <span className="text-emerald-400">{city.name}, {city.stateAbbr}</span>
               </h1>
               <p className="text-lg text-slate-300 mb-6">
-                {city.climateType} climate · {city.peakSunHours} peak sun hours/day ·
-                {' '}${city.annualSavings.toLocaleString()}/yr estimated savings
+                Cost, savings and payback · {city.peakSunHours} peak sun hours/day ·
+                {' '}${city.annualSavings.toLocaleString()}/yr estimated savings · {city.paybackYears}-year payback
+              </p>
+              <p className="text-slate-300 text-base mb-6 max-w-2xl leading-relaxed">
+                {city.intro}
               </p>
               {city.localInsight && (
                 <p className="text-slate-400 text-sm mb-6 max-w-2xl leading-relaxed border-l-2 border-emerald-700 pl-4">
@@ -205,7 +219,7 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
                 verdict.color === 'emerald' ? 'text-emerald-400' :
                 verdict.color === 'yellow' ? 'text-yellow-400' : 'text-orange-400'
               }`}>{verdict.label} Solar City</span>
-              <p className="text-slate-300 text-sm mt-0.5">{verdict.desc} Score: {city.solarScore}/100 · Ranked in top {city.solarScore >= 90 ? '5%' : '20%'} of US cities.</p>
+              <p className="text-slate-300 text-sm mt-0.5">{verdict.desc} Score: {city.solarScore}/100, {city.standingLabel}.</p>
             </div>
           </div>
         </div>
@@ -547,16 +561,24 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
         </div>
       </section>
 
+      <section className="px-6 pb-14 -mt-6">
+        <div className="max-w-6xl mx-auto text-sm text-slate-400">
+          Choosing between renting the system and buying its power? Read our{' '}
+          <a href="/blog/solar-ppa-vs-buying-solar" className="text-emerald-400 hover:text-emerald-300 font-semibold">solar lease vs PPA guide</a>{' '}
+          before you sign a long contract.
+        </div>
+      </section>
+
       {/* ── PROS & CONS ──────────────────────────────────────────────────────── */}
       <section className="px-6 py-16 bg-slate-800">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-2xl font-bold mb-8">Solar in {city.name}: Pros & Cons</h2>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-emerald-950 border border-emerald-800 rounded-2xl p-6">
-              <h3 className="text-emerald-400 font-bold mb-4">✅ Why {city.name} is great for solar</h3>
+              <h3 className="text-emerald-400 font-bold mb-4">{prosHeading(city.solarScore, city.name)}</h3>
               <ul className="space-y-3 text-sm">
                 {[
-                  `${city.solarScore}/100 solar score — top ${city.solarScore >= 90 ? '5%' : '20%'} in the US`,
+                  `${city.solarScore}/100 solar score, ${city.standingLabel}`,
                   `${city.peakSunHours} peak sun hours/day — ${city.peakSunHours >= 6 ? 'exceptional' : 'good'} energy production`,
                   `$${city.annualSavings.toLocaleString()} average annual savings`,
                   'Compare at least three written quotes before signing',
@@ -591,6 +613,7 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
       </section>
 
       {/* ── NEARBY CITIES ────────────────────────────────────────────────────── */}
+      {city.nearByCities.length > 0 && (
       <section className="px-6 py-16">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-2xl font-bold mb-6">Compare with Nearby Cities</h2>
@@ -609,6 +632,26 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
           </div>
         </div>
       </section>
+      )}
+
+      {city.exploreCity && (
+        <section className="px-6 py-10">
+          <div className="max-w-6xl mx-auto bg-slate-800 border border-slate-700 rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-4 justify-between">
+            <div>
+              <h2 className="text-xl font-bold mb-1">More solar guides near you</h2>
+              <p className="text-sm text-slate-400">Compare {city.name} with another {city.state} city guide, or read how a lease differs from a PPA before you sign anything.</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <a href={`/solar/${city.exploreCity.stateSlug}/${city.exploreCity.slug}`} className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 rounded-lg font-bold transition text-sm">
+                Solar in {city.exploreCity.name}, {city.exploreCity.abbr} ({city.exploreCity.solarScore}/100)
+              </a>
+              <a href="/blog/solar-ppa-vs-buying-solar" className="px-5 py-2.5 border border-slate-600 hover:border-emerald-400 rounded-lg transition text-sm">
+                Solar Lease vs PPA
+              </a>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── FAQ ──────────────────────────────────────────────────────────────── */}
       <section className="px-6 py-16 bg-slate-800">
