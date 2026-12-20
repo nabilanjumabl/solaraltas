@@ -94,7 +94,10 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
   const calcAnnualOutput = Math.round(systemKw * city.annualKwhPerKw)
   const calcAnnualSavings = Math.round(calcAnnualOutput * city.avgElectricRate)
   const calcSystemCost = Math.round(systemKw * 3000)
-  const calcAfterCredit = Math.round(calcSystemCost * 0.7 - city.stateIncentives)
+  // Federal residential credit ended 31 Dec 2025: net cost is gross minus
+  // the verified state incentive only (scaled with system size where the
+  // state credit is a percentage of cost, capped in the data at 4 kW).
+  const calcAfterCredit = Math.round(calcSystemCost - city.stateIncentives)
   const calcPayback = calcAnnualSavings > 0 ? (calcAfterCredit / calcAnnualSavings).toFixed(1) : '—'
   const calcMonthlyPayment = Math.round(calcAfterCredit / 120)
 
@@ -115,8 +118,8 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
 
   const costBreakdown = [
     { label: 'Gross system cost', value: calcSystemCost, type: 'cost' },
-    { label: 'Federal tax credit (30%)', value: -Math.round(calcSystemCost * 0.3), type: 'credit' },
-    { label: `${city.state} state incentives`, value: -city.stateIncentives, type: 'credit' },
+    { label: 'Federal credit (ended 31 Dec 2025)', value: 0, type: 'credit' },
+    { label: `${city.state} verified state incentive`, value: -city.stateIncentives, type: 'credit' },
     { label: 'Your net investment', value: calcAfterCredit, type: 'total' },
   ]
 
@@ -249,7 +252,7 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
                   { label: 'Annual savings', value: `$${calcAnnualSavings.toLocaleString()}` },
                   { label: 'Payback period', value: `${calcPayback} yrs` },
                   { label: 'Monthly payment', value: `$${calcMonthlyPayment}/mo` },
-                  { label: '25-yr savings', value: `$${(calcAnnualSavings * 25).toLocaleString()}` },
+                  { label: '25-yr savings', value: `$${Math.round(calcAnnualSavings * Array.from({ length: 25 }, (_, yr) => Math.pow(1.032, yr) * Math.pow(0.995, yr)).reduce((a, b) => a + b, 0)).toLocaleString()}` },
                 ].map(r => (
                   <div key={r.label} className="bg-slate-700 rounded-xl p-4">
                     <div className="text-xs text-slate-400 mb-1">{r.label}</div>
@@ -564,8 +567,8 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
                   `${city.peakSunHours} peak sun hours/day — ${city.peakSunHours >= 6 ? 'exceptional' : 'good'} energy production`,
                   `$${city.annualSavings.toLocaleString()} average annual savings`,
                   `${city.installerCount} certified installers = competitive pricing`,
-                  `Federal 30% tax credit saves $${city.federalTaxCredit.toLocaleString()} on a $12k system`,
-                  `$${city.stateIncentives.toLocaleString()} in ${city.state} state incentives available`,
+                  'No federal credit is included: the residential credit ended on 31 December 2025',
+                  city.stateIncentives > 0 ? `$${city.stateIncentives.toLocaleString()} in verified ${city.state} state incentives on a $12k system` : `No verified statewide ${city.state} solar credit is modelled`,
                 ].map(pro => (
                   <li key={pro} className="flex items-start gap-2 text-emerald-100">
                     <span className="text-emerald-400 shrink-0">•</span>{pro}
@@ -659,7 +662,7 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
               { step: '1', title: 'Get 3+ installer quotes', desc: `Compare prices from ${city.installerCount} installers in ${city.name}. Quotes are free and no-obligation.` },
               { step: '2', title: 'Review your utility bill', desc: 'Gather 12 months of bills. Installers need your kWh usage to size the system correctly.' },
               { step: '3', title: 'Check your roof condition', desc: 'If your roof is >15 years old, get a roofing inspection before signing a solar contract.' },
-              { step: '4', title: 'Apply for incentives', desc: `Federal 30% credit + $${city.stateIncentives.toLocaleString()} ${city.state} incentives. File with your tax return the year of installation.` },
+              { step: '4', title: 'Apply for incentives', desc: city.stateIncentives > 0 ? `Claim the $${city.stateIncentives.toLocaleString()} ${city.state} state incentive with your state tax return. There is no federal residential credit for 2026 installs.` : `There is no federal residential credit for 2026 installs and no verified statewide ${city.state} credit in our estimate, so check local utility programs before you sign.` },
             ].map(s => (
               <div key={s.step} className="flex items-start gap-5 bg-slate-700 rounded-xl p-5">
                 <div className="w-9 h-9 rounded-full bg-emerald-600 text-white font-black flex items-center justify-center shrink-0">

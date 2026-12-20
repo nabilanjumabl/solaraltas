@@ -39,7 +39,7 @@ function buildFaqItems(state: any, monthlyData: any[]) {
     },
     {
       q: `What incentives are available in ${state.name}?`,
-      a: `${state.name} residents qualify for the federal 30% tax credit ($3,600 on a $12,000 system) plus a $${state.stateIncentives.propertyTaxExemption.toLocaleString()} property tax exemption and $${state.stateIncentives.energyTaxCredit.toLocaleString()} state energy credit. Net metering is rated "${state.stateIncentives.netMetering}".`,
+      a: `The federal Residential Clean Energy Credit ended for property placed in service after 31 December 2025, so no federal credit is included in 2026 estimates. Our ${state.name} estimate includes $${state.stateIncentives.energyTaxCredit.toLocaleString()} in verified state incentives on a $12,000 system. Net metering is rated "${state.stateIncentives.netMetering}".`,
     },
     {
       q: `How many installers operate in ${state.name}?`,

@@ -66,7 +66,9 @@ export function getTopStates(n = 10): StateRecord[] {
 
 // ─── Solar calculations ───────────────────────────────────────────────────────
 
-export const FEDERAL_CREDIT_RATE = 0.30
+// The federal Residential Clean Energy Credit is not available for property
+// placed in service after 31 Dec 2025 (IRS), so no federal credit is modelled.
+export const FEDERAL_CREDIT_RATE = 0
 export const SYSTEM_COST_PER_KW = 3000          // $/kW installed
 export const PANEL_DEGRADATION_RATE = 0.005     // 0.5%/yr
 export const ELECTRICITY_RATE_INCREASE = 0.032  // 3.2%/yr historical avg
@@ -92,10 +94,11 @@ export function calcPaybackYears(netCost: number, annualSavings: number) {
 }
 
 export function calc25YearSavings(annualSavings: number, rateIncrease = ELECTRICITY_RATE_INCREASE) {
-  // Accounts for electricity rate increases (savings grow each year)
+  // Rate increases grow savings each year; panel degradation reduces output.
+  // Both are applied every year, matching scripts/recompute-data.mjs.
   let total = 0
   for (let yr = 0; yr < 25; yr++) {
-    total += annualSavings * Math.pow(1 + rateIncrease, yr)
+    total += annualSavings * Math.pow(1 + rateIncrease, yr) * Math.pow(1 - PANEL_DEGRADATION_RATE, yr)
   }
   return Math.round(total)
 }

@@ -303,8 +303,8 @@ export default function ComparePageClient({
                 <table className="w-full text-sm">
                   <tbody>
                     {[
-                      { label: 'Federal Tax Credit (30%)', value: `$${city.federalTaxCredit.toLocaleString()}` },
-                      { label: 'State Energy Credit', value: `$${city.stateIncentives.toLocaleString()}` },
+                      { label: 'Federal credit (ended 31 Dec 2025)', value: `$${city.federalTaxCredit.toLocaleString()}` },
+                      { label: 'Verified state incentive', value: `$${city.stateIncentives.toLocaleString()}` },
                       { label: 'Total Incentives', value: `$${(city.federalTaxCredit + city.stateIncentives).toLocaleString()}` },
                       { label: 'Net System Cost', value: `$${city.netCost.toLocaleString()}` },
                     ].map((row, i) => (

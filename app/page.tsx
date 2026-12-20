@@ -114,7 +114,7 @@ export default function HomePage() {
             { label: 'Cities Analyzed',    value: REAL_CITY_COUNT.toString(), icon: <MapPin size={20} /> },
             { label: 'Avg Annual Savings', value: `$${nationalStats.avgNationalAnnualSavings.toLocaleString()}`, icon: <DollarSign size={20} /> },
             { label: 'Avg Solar Score',    value: `${nationalStats.avgNationalSolarScore}/100`, icon: <Sun size={20} /> },
-            { label: 'Federal Tax Credit', value: '30%',  icon: <Shield size={20} /> },
+            { label: 'Federal Credit (2026 installs)', value: '$0',  icon: <Shield size={20} /> },
           ].map(stat => (
             <div key={stat.label} className="flex flex-col items-center gap-2">
               <div className="text-emerald-400">{stat.icon}</div>
@@ -130,7 +130,7 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
             <h2 className="text-3xl font-black mb-3">How SolarAtlas Works</h2>
-            <p className="text-slate-400">NREL irradiance data + local incentives + live electricity rates = your exact ROI</p>
+            <p className="text-slate-400">NREL irradiance data, state incentives and published average electricity rates, combined into one estimate</p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {[
@@ -149,7 +149,7 @@ export default function HomePage() {
               {
                 step: '03',
                 icon: <DollarSign size={28} />,
-                title: 'Calculate Exact Savings',
+                title: 'Estimate Your Savings',
                 desc: 'Use the interactive calculator to dial in your system size and bill. See payback period, 25-year savings, and monthly output — instantly.',
               },
             ].map(card => (
@@ -340,7 +340,7 @@ export default function HomePage() {
               {
                 icon: '🔢',
                 title: 'Real Calculations',
-                desc: 'We model actual panel degradation (0.5%/yr), utility rate inflation (3.2%/yr), and regional cost-of-living in every payback estimate.',
+                desc: 'We model panel degradation (0.5%/yr) and utility rate inflation (3.2%/yr) in every 25-year estimate, using one national installed-cost assumption of $3,000 per kW.',
               },
               {
                 icon: '🚫',
@@ -369,8 +369,8 @@ export default function HomePage() {
                 a: 'The score (0–100) weighs: peak sun hours (40%), local electricity rate (25%), state incentives (15%), climate type (10%), and installer competition (10%). A score above 80 indicates excellent ROI; above 90 is exceptional.',
               },
               {
-                q: 'What does the federal 30% tax credit mean?',
-                a: 'The Inflation Reduction Act (IRA) allows you to deduct 30% of your total solar installation cost from your federal income taxes. On a $12,000 system, that\'s $3,600 back — claimed the year of installation.',
+                q: 'Is there a federal tax credit for solar in 2026?',
+                a: 'Not for a system you buy and install yourself. The federal Residential Clean Energy Credit, which used to cover 30% of the cost, ended for property placed in service after 31 December 2025, so our 2026 estimates include $0 of federal credit. Some state credits still apply and are shown on each city page where verified.',
               },
               {
                 q: 'Is solar still worth it in cloudy states?',
@@ -378,7 +378,7 @@ export default function HomePage() {
               },
               {
                 q: 'How accurate are the savings estimates?',
-                a: 'Our city averages are within ±15% of real-world outcomes for a standard 4 kW south-facing system with no major shading. Individual results vary based on roof angle, shading, local utility rates, and which installer you use.',
+                a: 'Estimates use a standard 4 kW system, published state-level average electricity rates and NREL sun-hour data, so treat them as a starting point rather than a quote. Individual results vary based on roof angle, shading, your actual utility rate, and which installer you use.',
               },
               {
                 q: 'What\'s the best system size for most homes?',

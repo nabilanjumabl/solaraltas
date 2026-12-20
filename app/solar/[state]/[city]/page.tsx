@@ -6,7 +6,7 @@ import CityPageClient from './CityPageClient'
 
 const SITE_URL = 'https://solaratlasusa.com'
 
-// ─── Static generation for all 228 real cities ─────────────────────────────
+// ─── Static generation for all 318 cities ─────────────────────────────
 export async function generateStaticParams() {
   return getAllCitySlugs()
 }
@@ -43,7 +43,7 @@ function buildFaqItems(city: any) {
     },
     {
       q: `How much does a solar system cost in ${city.name}?`,
-      a: `A 4 kW system in ${city.name} costs ~$12,000 gross. After the 30% federal tax credit ($3,600) and $${city.stateIncentives.toLocaleString()} in ${city.state} incentives, your net cost is ~$${city.netCost.toLocaleString()}.`,
+      a: `A 4 kW system in ${city.name} costs ~$12,000 gross at our national assumption of $3,000 per kW. The federal Residential Clean Energy Credit ended for property placed in service after 31 December 2025, so no federal credit is included. After $${city.stateIncentives.toLocaleString()} in verified ${city.state} incentives, your net cost is ~$${city.netCost.toLocaleString()}.`,
     },
     {
       q: `What's the payback period in ${city.name}?`,

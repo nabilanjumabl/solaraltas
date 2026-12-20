@@ -3,8 +3,8 @@ import Link from 'next/link'
 import { allCities, allStates } from '@/lib/data'
 
 export const metadata: Metadata = {
-  title: 'Solar Potential by City | 228 US Cities Analyzed | SolarAtlas',
-  description: 'Browse solar potential data for 228 US cities across all 50 states — savings, payback period, sun hours, and more.',
+  title: 'Solar Potential by City | 318 US Cities Analyzed | SolarAtlas',
+  description: 'Browse solar potential data for 318 US cities across all 50 states: savings, payback period, sun hours, and more.',
   alternates: { canonical: '/cities' },
 }
 

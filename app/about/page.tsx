@@ -43,12 +43,12 @@ export default function AboutPage() {
             {
               icon: <Database size={22} />,
               title: 'Where the data comes from',
-              desc: 'Solar irradiance and peak sun hour figures are derived from publicly available NREL (National Renewable Energy Laboratory) datasets. Electricity rates are based on published state-level averages. Incentive figures reflect commonly available federal and state programs at time of writing and may not capture every local utility rebate.',
+              desc: 'Solar irradiance and peak sun hour figures are derived from publicly available NREL (National Renewable Energy Laboratory) datasets. Electricity rates are based on published state-level averages. State incentive figures are included only where verified against an official source, last checked on 20 December 2026: Arizona (25% of cost, capped at $1,000, Arizona Department of Revenue Form 310) and New Mexico (10% of cost, capped at $6,000, New Mexico Energy, Minerals and Natural Resources Department). States without a verified statewide residential credit are modelled at $0, and local utility rebates are not included.',
             },
             {
               icon: <Cpu size={22} />,
               title: 'How the numbers are calculated',
-              desc: 'Solar scores, payback periods, and savings estimates are calculated using a consistent formula across every city and state — combining sun hours, local electricity rates, system cost assumptions, and the federal 30% tax credit. The methodology is the same whether you\'re a top-ranked city or not, so comparisons between cities are apples-to-apples.',
+              desc: 'Solar scores, payback periods, and savings estimates are calculated using a consistent formula across every city and state — combining sun hours, published state-level average electricity rates, a national installed-cost assumption of $3,000 per kW, and verified state incentives only. The federal Residential Clean Energy Credit ended for property placed in service after 31 December 2025, so no federal credit is included in 2026 estimates. The methodology is the same whether you\'re a top-ranked city or not, so comparisons between cities are apples-to-apples.',
             },
             {
               icon: <Sun size={22} />,
