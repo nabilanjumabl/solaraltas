@@ -14,6 +14,8 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
     title: 'Learn',
     links: [
       { label: 'Blog', href: '/blog' },
+      { label: 'Solar Panel Recycling', href: '/blog/solar-panel-recycling' },
+      { label: 'Solar Panel Cleaning', href: '/blog/solar-panel-cleaning-guide' },
       { label: 'All Cities', href: '/cities' },
       { label: 'All States', href: '/states' },
     ],

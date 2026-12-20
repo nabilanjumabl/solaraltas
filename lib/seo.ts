@@ -14,6 +14,7 @@ interface PageMetaInput {
   path: string
   type?: 'website' | 'article'
   publishedTime?: string
+  modifiedTime?: string
 }
 
 export function pageMetadata({
@@ -22,6 +23,7 @@ export function pageMetadata({
   path,
   type = 'website',
   publishedTime,
+  modifiedTime,
 }: PageMetaInput): Metadata {
   const fullTitle = `${title} | SolarAtlas`
   return {
@@ -36,6 +38,7 @@ export function pageMetadata({
       url: path,
       images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'SolarAtlas' }],
       ...(publishedTime ? { publishedTime } : {}),
+      ...(modifiedTime ? { modifiedTime } : {}),
     },
     twitter: {
       card: 'summary_large_image',

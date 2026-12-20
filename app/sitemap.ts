@@ -21,7 +21,7 @@ function getBlogEntries(): { slug: string; date: string }[] {
     .map(f => {
       try {
         const post = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))
-        return { slug: post.slug as string, date: post.date as string }
+        return { slug: post.slug as string, date: (post.modified || post.date) as string }
       } catch {
         return null
       }

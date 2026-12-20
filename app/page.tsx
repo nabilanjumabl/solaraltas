@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Sun, DollarSign, Zap, MapPin, TrendingUp, Shield, ArrowRight, Star } from 'lucide-react'
+import fs from 'fs'
+import path from 'path'
 import Navbar from '@/components/Navbar'
 import SearchBox from '@/components/SearchBox'
 import { getTopCities, getTopStates, nationalStats, allCities } from '@/lib/data'
@@ -45,6 +47,21 @@ const POPULAR_CITIES = [
   { name: 'Miami',      stateSlug: 'florida',    slug: 'miami'      },
   { name: 'Denver',     stateSlug: 'colorado',   slug: 'denver'     },
 ]
+
+
+// Latest blog guides for the homepage guides section (real posts only)
+function getLatestGuides() {
+  try {
+    const dir = path.join(process.cwd(), 'data', 'blog')
+    const featured = ['solar-panel-recycling', 'solar-panel-cleaning-guide', 'solar-panel-cleaning-cost-and-frequency']
+    return fs.readdirSync(dir).filter(f => f.endsWith('.json'))
+      .map(f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')))
+      .filter((p: any) => p.published !== false && !featured.includes(p.slug))
+      .sort((a: any, b: any) => String(b.modified || b.date).localeCompare(String(a.modified || a.date)))
+      .slice(0, 3)
+  } catch { return [] }
+}
+const LATEST_GUIDES = getLatestGuides()
 
 const SCORE_COLOR = (s: number) =>
   s >= 90 ? 'text-emerald-400' : s >= 75 ? 'text-yellow-400' : 'text-orange-400'
@@ -333,6 +350,35 @@ export default function HomePage() {
         </div>
       </section>
 
+
+      {/* ── GUIDES ────────────────────────────────────────────────────────── */}
+      <section className="px-6 py-20">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-end justify-between mb-10">
+            <div>
+              <h2 className="text-3xl font-black mb-2">Solar Guides</h2>
+              <p className="text-slate-400">Cleaning, recycling, cost and incentives, explained with sources</p>
+            </div>
+            <Link href="/blog" className="text-sm text-emerald-400 hover:text-emerald-300 transition hidden md:flex items-center gap-1">
+              All guides <ArrowRight size={14} />
+            </Link>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              { slug: 'solar-panel-recycling', title: 'Solar Panel Recycling: Can Panels Be Recycled?', excerpt: 'The recycling process, what materials are recovered, and where to start near you.' },
+              { slug: 'solar-panel-cleaning-guide', title: 'Solar Panel Cleaning: How to Clean Solar Panels', excerpt: 'Safe cleaning steps, how often to clean, and how much output dirt really costs.' },
+              { slug: 'solar-panel-cleaning-cost-and-frequency', title: 'Solar Panel Cleaning Cost and Frequency', excerpt: 'What professional cleaning costs and when paying for it is worth it.' },
+              ...LATEST_GUIDES.map((g: any) => ({ slug: g.slug, title: g.title, excerpt: g.excerpt })),
+            ].map(g => (
+              <Link key={g.slug} href={`/blog/${g.slug}`} className="group bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-emerald-500 rounded-xl p-5 transition">
+                <div className="font-bold mb-2 group-hover:text-emerald-400 transition">{g.title}</div>
+                <div className="text-sm text-slate-400">{g.excerpt}</div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── WHY TRUST US ──────────────────────────────────────────────────── */}
       <section className="px-6 py-20 bg-slate-800">
         <div className="max-w-6xl mx-auto">
@@ -465,6 +511,8 @@ export default function HomePage() {
               <h3 className="font-bold text-white mb-3 text-sm">Learn</h3>
               <ul className="space-y-2">
                 <li><Link href="/blog" className="text-sm text-slate-400 hover:text-white transition">Blog</Link></li>
+                <li><Link href="/blog/solar-panel-recycling" className="text-sm text-slate-400 hover:text-white transition">Solar Panel Recycling</Link></li>
+                <li><Link href="/blog/solar-panel-cleaning-guide" className="text-sm text-slate-400 hover:text-white transition">Solar Panel Cleaning</Link></li>
               </ul>
             </div>
 

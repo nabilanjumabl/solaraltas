@@ -1,13 +1,59 @@
 {
   "slug": "solar-panel-cleaning-guide",
-  "title": "A Comprehensive Solar Panel Cleaning Guide for American Homeowners",
-  "excerpt": "Maintain your solar panels' efficiency and extend their lifespan with a simple cleaning guide.",
-  "content": "<h2>Why Clean Solar Panels?</h2><p>Solar panels can lose up to 25% of their efficiency when dirty, which can result in higher electricity bills. Regular cleaning can help maintain their performance and extend their lifespan.</p><h2>Materials Needed</h2><p>Soft-bristled brush, garden hose with spray nozzle, mild soap or dish soap, and clean water.</p><h2>Instructions</h2><p>1. Turn off the power to your solar panel system at the main breaker or switch. 2. Remove any debris or leaves from the panels using a soft-bristled brush. 3. Mix 1 cup of mild soap with 1 gallon of water in a bucket. 4. Dip a soft cloth or sponge into the soapy water, wring it out thoroughly, and wipe down the panels. 5. Rinse the panels with clean water from a garden hose with a spray nozzle.</p><h2>Tips and Precautions</h2><p>1. Avoid using harsh chemicals or abrasive cleaners, as they can damage the panels. 2. Clean your solar panels at least twice a year or as needed. 3. Consider hiring a professional solar panel cleaning service if you're unsure or uncomfortable with the process.</p><h2>Conclusion</h2><p>Regular solar panel cleaning is essential for maintaining their efficiency and extending their lifespan. By following these simple steps, you can ensure your solar panels continue to generate clean energy for your home.</p>",
+  "title": "Solar Panel Cleaning: How to Clean Solar Panels",
+  "excerpt": "How to clean solar panels safely: how often, what soap to use, roof safety, and how much output dirt really costs you.",
+  "content": "<h2>How Much Output Do Dirty Panels Really Lose?</h2><p>You will often see the claim that dirty panels lose 25% of their efficiency. Treat that as an extreme case, such as heavy pollen, bird droppings over key cells, or a long dry spell in a dusty area, not as the normal loss for a home system. NREL research puts the median annual soiling loss at about 2 to 3% at sites with measurable soiling, and NREL's PVWatts calculator uses a 2% soiling loss by default. That is why cleaning is about removing visible buildup when it appears, not scrubbing on a fixed schedule all year.</p>\n<h2>Roof Safety First</h2><p><strong>Do not climb onto a roof you cannot access safely, and never stand or lean on the panels.</strong> Wet panels and wet roofs are slippery, and a fall costs far more than a few percent of solar output. If your panels are on a steep or high roof, if you would need to lean over an edge, or if you are unsure at all, hire a professional cleaner. Many ground level and single story systems can be reached safely with a hose and a soft brush on an extension pole.</p>\n<h2>What You Need</h2><p>A garden hose with a gentle spray nozzle, a soft cloth, sponge or soft bristled brush, a bucket of water, and a small amount of mild soap. A few drops of mild dish soap in the bucket is enough. Do not use harsh detergents, solvents, abrasive powders or scouring pads, because they can damage the panel glass coating and the seals around the frame.</p>\n<h2>How to Clean Solar Panels, Step by Step</h2><p>Clean early in the morning or in the evening when the panels are cool. First, follow your system manual on switching the system off at the isolator before cleaning. Second, rinse the panels with the hose to remove loose dust, leaves and grit, so you are not grinding dirt across the glass. Third, wipe gently with the soft cloth or sponge dipped in the mild soapy water. Let the water do the work and do not press hard. Fourth, rinse again with clean water until no soap film remains, because dried soap residue attracts dust. Never use a pressure washer, and never spray water into junction boxes, wiring or the inverter.</p>\n<h2>How Often Should You Clean?</h2><p>For most US homes, rain does most of the cleaning. A sensible routine is to look at the panels twice a year, for example after pollen season and after a long dry spell, and clean once or twice a year only if you can see a film of dust, pollen or bird droppings. Homes in dry, dusty areas, near busy roads or under trees with heavy pollen may need cleaning more often. Our <a href=\"/blog/solar-panel-cleaning-cost-and-frequency\">solar panel cleaning cost and frequency guide</a> uses the same routine and explains when paying a professional is worth it.</p>\n<h2>When to Call a Professional</h2><p>Call a professional if roof access is unsafe, if buildup is heavy or stuck on, if you see cracked glass or damaged wiring, or if output has dropped sharply and cleaning does not explain it. A professional visit is also the safer choice for two story and steep roofs. Budget using the same rough planning range as our cost guide, $50 to $200 per visit depending on system size, access and location, and get a written quote first.</p>\n<h2>Keeping Panels Working for Decades</h2><p>Cleaning is one small part of looking after a system that should run for more than 25 years. When panels eventually reach end of life, our <a href=\"/blog/solar-panel-recycling\">solar panel recycling guide</a> explains what happens to them. To see what clean panels are worth where you live, check your <a href=\"/cities\">city solar page</a> for savings and payback estimates.</p>\n<h2>Sources</h2><p>Soiling figures follow NREL soiling research, including the PVWatts default soiling loss of 2% and fleet findings of a median annual soiling loss around 2 to 3% at sites with measurable soiling.</p>",
   "tags": [
-    "solar",
-    "energy"
+    "solar panel cleaning",
+    "how to clean solar panels",
+    "solar maintenance"
   ],
-  "keyword": "solar panel cleaning guide",
+  "keyword": "solar panel cleaning",
   "date": "2026-06-24",
-  "published": true
+  "published": true,
+  "modified": "2026-12-20",
+  "author": "SolarAtlas",
+  "source": "NREL soiling research and PVWatts default soiling loss",
+  "faqs": [
+    {
+      "q": "How do you clean solar panels?",
+      "a": "Rinse loose dust off with a garden hose, then wipe gently with a soft cloth or sponge and a small amount of mild soap in water. Rinse again with clean water. Work in the cool of the morning or evening, and never use abrasive pads or harsh detergents."
+    },
+    {
+      "q": "How often should solar panels be cleaned?",
+      "a": "For most homes, rain does most of the work. Check panels twice a year and clean once or twice a year only if dust, pollen or bird droppings are visibly building up. Dry, dusty areas may need cleaning more often."
+    },
+    {
+      "q": "Do dirty solar panels lose 25% of their output?",
+      "a": "That figure is an extreme case, not the typical loss. NREL research puts the median annual soiling loss at about 2 to 3% at sites with measurable soiling, and NREL's PVWatts calculator uses a 2% default. Heavy pollen or long dry, dusty spells can push losses much higher for a period."
+    },
+    {
+      "q": "What soap is safe for solar panels?",
+      "a": "Use a small amount of mild soap in a bucket of water, such as a few drops of mild dish soap. Avoid harsh detergents, solvents and abrasive cleaners, which can damage the panel surface and seals."
+    },
+    {
+      "q": "Can I pressure wash solar panels?",
+      "a": "No. High pressure water can force moisture past seals and damage the panel. Use a garden hose with a gentle spray instead."
+    },
+    {
+      "q": "Is it safe to clean solar panels on the roof myself?",
+      "a": "Only if you can reach them safely without leaning or standing on the panels. Roof work carries a fall risk, and panels are slippery when wet. If access is awkward or the roof is steep, hire a professional."
+    },
+    {
+      "q": "When is the best time of day to clean solar panels?",
+      "a": "Early morning or evening, when panels are cool. Cleaning hot panels with cold water can stress the glass, and soapy water dries too fast in midday sun."
+    },
+    {
+      "q": "Does rain clean solar panels?",
+      "a": "Heavy rain cleans panels well in most of the US. Light rain is less effective and can leave dust stuck to the surface, and pollen often needs a manual clean after pollen season."
+    },
+    {
+      "q": "Should I turn the system off before cleaning?",
+      "a": "Follow your system manual. Many guides advise switching the system off at the isolator before cleaning, and you should never spray water into junction boxes, wiring or the inverter."
+    },
+    {
+      "q": "How much does professional solar panel cleaning cost?",
+      "a": "Prices vary by system size, roof access and location. A rough planning range is $50 to $200 per visit. Our cleaning cost guide explains what drives the price and when paying is worth it."
+    }
+  ]
 }
