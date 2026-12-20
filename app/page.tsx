@@ -54,7 +54,7 @@ const POPULAR_CITIES = [
 function getLatestGuides() {
   try {
     const dir = path.join(process.cwd(), 'data', 'blog')
-    const featured = ['solar-panel-recycling', 'solar-panel-cleaning-guide', 'solar-panel-cleaning-cost-and-frequency', 'solar-ppa-vs-buying-solar']
+    const featured = ['solar-panel-recycling', 'solar-panel-cleaning-guide', 'solar-panel-cleaning-cost-and-frequency', 'solar-ppa-vs-buying-solar', 'solar-battery-guide', 'plug-in-solar-panels']
     return fs.readdirSync(dir).filter(f => f.endsWith('.json'))
       .map(f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')))
       .filter((p: any) => p.published !== false && !featured.includes(p.slug))
@@ -408,6 +408,8 @@ export default function HomePage() {
               { slug: 'solar-panel-cleaning-guide', title: 'Solar Panel Cleaning: How to Clean Solar Panels', excerpt: 'Safe cleaning steps, how often to clean, and how much output dirt really costs.' },
               { slug: 'solar-panel-cleaning-cost-and-frequency', title: 'Solar Panel Cleaning Cost and Frequency', excerpt: 'What professional cleaning costs and when paying for it is worth it.' },
               { slug: 'solar-ppa-vs-buying-solar', title: 'Solar Lease vs PPA: Which Is Better?', excerpt: 'Rent the system or buy its power per kWh? Ownership, payments, credit and contract risks compared.' },
+              { slug: 'solar-battery-guide', title: 'Solar Battery Guide: Backup, Types and Cost', excerpt: 'LFP vs NMC types, backup sizing math, lifespan and installed cost factors.' },
+              { slug: 'plug-in-solar-panels', title: 'Plug-In Solar Panels: Are They Legal in the US?', excerpt: 'Which states allow balcony solar kits, watt limits and UL safety rules.' },
               ...LATEST_GUIDES.map((g: any) => ({ slug: g.slug, title: g.title, excerpt: g.excerpt })),
             ].map(g => (
               <Link key={g.slug} href={`/blog/${g.slug}`} className="group bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-emerald-500 rounded-xl p-5 transition">
@@ -554,6 +556,8 @@ export default function HomePage() {
                 <li><Link href="/blog/solar-panel-recycling" className="text-sm text-slate-400 hover:text-white transition">Solar Panel Recycling</Link></li>
                 <li><Link href="/blog/solar-panel-cleaning-guide" className="text-sm text-slate-400 hover:text-white transition">Solar Panel Cleaning</Link></li>
                 <li><Link href="/blog/solar-ppa-vs-buying-solar" className="text-sm text-slate-400 hover:text-white transition">Solar Lease vs PPA</Link></li>
+                <li><Link href="/blog/solar-battery-guide" className="text-sm text-slate-400 hover:text-white transition">Solar Battery Guide</Link></li>
+                <li><Link href="/blog/plug-in-solar-panels" className="text-sm text-slate-400 hover:text-white transition">Plug-In Solar Panels</Link></li>
               </ul>
             </div>
 

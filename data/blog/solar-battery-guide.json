@@ -1,0 +1,84 @@
+{
+  "slug": "solar-battery-guide",
+  "title": "Solar Battery Guide: Backup, Types and Cost",
+  "excerpt": "Solar battery guide: LFP vs NMC types, backup sizing math, lifespan, and installed cost factors, with a printable quote checklist for homeowners.",
+  "content": "\n<p><strong>A solar battery stores electricity from your panels so you can use it after sunset or during an outage. Most home solar batteries today use lithium iron phosphate (LFP) chemistry, hold roughly 10 to 15 kWh, and last about 10 to 15 years. One battery usually covers essential loads, not a whole home with central air conditioning.</strong></p>\n<h2>What a Solar Battery Does</h2>\n<p>Without storage, a grid tied solar system exports surplus power in the middle of the day and buys power back at night. A solar battery changes that timing. It charges when your panels produce more than your home uses, then discharges in the evening, during expensive peak rate hours, or when the grid goes down, if the system is set up for backup.</p>\n<p>Two numbers describe every battery. Capacity, measured in kilowatt-hours (kWh), is how much energy it stores. Power, measured in kilowatts (kW), is how much it can deliver at one moment. A battery can have plenty of stored energy and still fail to start a large motor if its power rating is too low, so both numbers matter when you compare solar batteries.</p>\n<h2>Solar Battery Types: LFP, NMC and Lead-Acid</h2>\n<p>Most new home batteries use lithium iron phosphate, usually shortened to LFP or LiFePO4. LFP is valued for thermal stability, long cycle life and the absence of nickel and cobalt. Its trade off is size: it stores less energy per pound than nickel based chemistry, which matters little for a wall mounted unit in a garage.</p>\n<p>Nickel manganese cobalt (NMC) batteries pack more energy into less space, which is why they are common in electric vehicles. In home storage they are now less common, and they generally have a shorter cycle life and lower thermal stability than LFP. Lead-acid batteries, including sealed AGM types, are still used in some <a href=\"/blog/off-grid-solar-system\">off-grid solar systems</a> because the upfront price is low, but they are heavy, need ventilation or careful handling depending on type, and only about half their rated capacity is normally usable if you want them to last.</p>\n<table><thead><tr><th>Type</th><th>Strengths</th><th>Weaknesses</th><th>Typical use</th></tr></thead><tbody><tr><td>LFP lithium</td><td>Long cycle life, stable chemistry, deep discharge</td><td>Larger and heavier per kWh than NMC</td><td>Most new home solar battery backup systems</td></tr><tr><td>NMC lithium</td><td>Compact, high energy density</td><td>Shorter cycle life, more heat sensitive</td><td>Older home batteries, space limited installs</td></tr><tr><td>Lead-acid</td><td>Low upfront price, widely available</td><td>Heavy, short life, limited usable capacity</td><td>Budget off-grid and backup banks</td></tr></tbody></table>\n<h2>Solar Battery Backup: Sizing for an Outage</h2>\n<p>Size backup from your essential loads, not from your whole electricity bill. List what must keep running: refrigerator, lights, internet router, phone charging, a furnace fan or well pump, and any medical device. Estimate each load in watts and the hours it runs per day, then add them up. A refrigerator might average 100 to 200 watts over a day, LED lights and a router are small, while a central air conditioner can draw several kilowatts and drain a battery in a few hours.</p>\n<p>As a planning example, essential loads averaging 500 watts use 12 kWh in 24 hours (0.5 kW x 24 hours). One 13.5 kWh battery, keeping a small reserve, could cover roughly a day at that level before solar recharging is counted. With panels recharging it each sunny day, essentials can run much longer. Whole home backup, including air conditioning and electric cooking, usually needs two or more batteries and a careful check of peak power.</p>\n<p>Ask how backup is wired. Many systems back up a separate essential loads panel, so only chosen circuits stay live in an outage. That is a feature, not a fault, but you should know exactly which circuits are included before you sign.</p>\n<h2>How Long Do Solar Batteries Last?</h2>\n<p>Plan on a home lithium battery lasting about 10 to 15 years, with LFP models at the longer end when cycled sensibly. Warranties are the clearest guide: many home batteries carry a 10 year warranty, and some LFP models are warranted for 15 years or a set number of cycles or total energy throughput. Capacity fades gradually rather than stopping one day, so an older battery still works, just for fewer hours.</p>\n<p>Heat, deep daily cycling and sitting fully charged for long periods all speed up ageing. A shaded, ventilated indoor location, a sensible reserve setting and firmware updates from the manufacturer help. Expect the battery to need replacement before the panels, which commonly carry much longer performance warranties.</p>\n<h2>What a Solar Battery Costs</h2>\n<p>EnergySage marketplace data from quotes in the first half of 2026 put a typical 13.5 kWh home battery at about $15,600 installed, before any incentives, with wide variation by brand and state. Treat that as a market reference point, not a quote for your home. Prices per kWh fall as capacity rises, because installation, permitting and electrical work are partly fixed costs.</p>\n<p>The main cost factors are capacity, brand, whether the battery is added with new solar or retrofitted to an existing system, panel upgrades to your electrical service, backup wiring, and local labor and permit fees. Retrofits can cost more per kWh because an inverter change or extra electrical work may be needed. Always compare quotes on usable kWh, continuous power, warranty years and what backup circuits are included, not headline capacity alone.</p>\n<p>On incentives, be careful with old articles. The federal Residential Clean Energy Credit is not available for property placed in service after 31 December 2025, so a battery bought and installed now should be priced without that credit. Some states and utilities run their own storage programs, which change often, so check current local rules before you rely on one. Our <a href=\"/blog/how-much-solar-panels-cost-2026\">solar panel cost guide</a> explains the wider system cost picture.</p>\n<h2>Is a Solar Battery Worth It?</h2>\n<p>A battery earns its keep in three situations: outages are frequent or costly for you, your utility pays little for exported solar but charges a lot in the evening, or time of use rates make stored solar valuable at peak hours. If your utility still credits exports at close to the retail rate and outages are rare, the same money often works harder spent on more panels or home efficiency.</p>\n<p>Run the numbers with your own tariff. Estimate how many kWh the battery will realistically shift each day, multiply by the price difference between exported and bought power, and compare the yearly saving with the installed price over the warranty period. Backup value is personal: keeping a medical device, sump pump or home office running may justify a battery that pure bill savings would not.</p>\n<h2>Print-Friendly Solar Battery Checklist</h2>\n<p>Print this table and use it when comparing quotes. It is a checklist, not a price list.</p>\n<table><thead><tr><th>Check</th><th>What to ask</th><th>Why it matters</th></tr></thead><tbody><tr><td>Usable capacity</td><td>How many usable kWh, not just rated kWh?</td><td>Decides backup hours</td></tr><tr><td>Power rating</td><td>Continuous and peak kW output?</td><td>Decides what can start and run together</td></tr><tr><td>Chemistry</td><td>LFP or another chemistry?</td><td>Affects life, safety and size</td></tr><tr><td>Warranty</td><td>Years, cycles or throughput, and capacity retained?</td><td>Shows expected life</td></tr><tr><td>Backup circuits</td><td>Which circuits stay live in an outage?</td><td>Prevents surprises during a blackout</td></tr><tr><td>Inverter work</td><td>Is a new or hybrid inverter included?</td><td>A common retrofit cost</td></tr><tr><td>Total price</td><td>Installed total, itemized, before incentives?</td><td>Allows fair quote comparison</td></tr><tr><td>Local programs</td><td>Any current state or utility storage incentive?</td><td>Programs change; verify in writing</td></tr></tbody></table>\n<p>Related reading: <a href=\"/blog/tesla-powerwall-cost-and-savings-2026\">Tesla Powerwall cost and savings</a>, <a href=\"/blog/solar-charge-controller\">solar charge controllers</a> for battery based systems, and <a href=\"/blog/solar-ppa-vs-buying-solar\">solar lease vs PPA</a> if you are comparing owning with renting. To see what solar itself saves where you live, check <a href=\"/cities\">solar savings by city</a>, for example <a href=\"/solar/arizona/phoenix\">Phoenix, AZ</a>.</p>\n<h2>Sources</h2>\n<p>Battery price reference: EnergySage marketplace quote data, first half of 2026, as reported in 2026 market summaries (<a href=\"https://solarstorefront.com/guides/solar-battery-cost/\">solar battery cost summary</a>). Federal credit end date: IRS Residential Clean Energy Credit guidance. Chemistry and lifespan ranges reflect manufacturer warranty terms and 2026 market reporting. Checked 20 December 2026.</p>\n",
+  "tags": [
+    "battery",
+    "backup",
+    "storage",
+    "cost"
+  ],
+  "keyword": "solar battery",
+  "date": "2026-12-20",
+  "published": true,
+  "modified": "2026-12-20",
+  "author": "SolarAtlas",
+  "source": "EnergySage marketplace data H1 2026; IRS Residential Clean Energy Credit guidance",
+  "faqs": [
+    {
+      "q": "What is a solar battery?",
+      "a": "A solar battery stores electricity from solar panels for use later, such as in the evening or during an outage. Most home models use lithium iron phosphate chemistry and hold roughly 10 to 15 kWh."
+    },
+    {
+      "q": "How long does a solar battery last?",
+      "a": "Plan on about 10 to 15 years for a home lithium battery, with LFP models at the longer end. Many carry a 10 year warranty, and some are warranted for 15 years or a set number of cycles."
+    },
+    {
+      "q": "How much does a solar battery cost?",
+      "a": "EnergySage marketplace data from the first half of 2026 put a typical 13.5 kWh home battery at about $15,600 installed before incentives. Brand, state, retrofit work and backup wiring move the price a lot."
+    },
+    {
+      "q": "What size solar battery do I need for backup?",
+      "a": "Add up your essential loads in watts and hours per day. Essentials averaging 500 watts use 12 kWh a day, so one 13.5 kWh battery covers roughly a day before solar recharging."
+    },
+    {
+      "q": "Can one solar battery power a whole house?",
+      "a": "Usually not with central air conditioning and electric cooking. One battery suits essential loads such as a refrigerator, lights and internet. Whole home backup normally needs two or more batteries."
+    },
+    {
+      "q": "What is the difference between kW and kWh for batteries?",
+      "a": "kWh is stored energy, like the size of a fuel tank. kW is power delivered at one moment, like engine size. You need enough of both: capacity for hours, power for large loads."
+    },
+    {
+      "q": "Is LFP better than NMC for home storage?",
+      "a": "For most homes, yes. LFP lasts longer, is more thermally stable and uses no nickel or cobalt. NMC is more compact, which matters more in vehicles than on a garage wall."
+    },
+    {
+      "q": "Do solar batteries work during a power outage?",
+      "a": "Only if the system is designed for backup, with islanding equipment and usually an essential loads panel. A standard grid tied solar system without a battery shuts down in an outage for line worker safety."
+    },
+    {
+      "q": "Can I add a battery to existing solar panels?",
+      "a": "Often yes, but a retrofit may need a hybrid inverter or extra electrical work, which raises cost per kWh. An installer should check inverter compatibility and your electrical panel first."
+    },
+    {
+      "q": "Does the federal tax credit still cover batteries?",
+      "a": "No. The federal Residential Clean Energy Credit is not available for property placed in service after 31 December 2025. Some state and utility storage programs may still apply, so check current local rules."
+    },
+    {
+      "q": "How many solar batteries do I need?",
+      "a": "Start from essential loads and outage hours, not your full bill. One battery covers essentials for many homes; two or more are typical for whole home backup including air conditioning."
+    },
+    {
+      "q": "Do solar batteries need maintenance?",
+      "a": "Very little day to day. Keep the area ventilated and clear, accept firmware updates, and check the monitoring app occasionally. There is no watering or routine servicing like older lead-acid banks."
+    },
+    {
+      "q": "What happens when a solar battery wears out?",
+      "a": "Capacity fades gradually, so backup hours shrink rather than stopping suddenly. At end of life it should go through a battery recycling or manufacturer take-back route, not household trash."
+    },
+    {
+      "q": "Can a solar battery charge from the grid?",
+      "a": "Many systems allow grid charging, which can help before a storm or under time of use rates. Settings and utility rules vary, so check what your system and tariff allow."
+    },
+    {
+      "q": "Is a solar battery worth it without outages?",
+      "a": "It can be if export payments are low and evening prices are high, because stored solar offsets expensive bought power. If exports are credited near retail rate, payback is usually weak."
+    },
+    {
+      "q": "What should I compare in battery quotes?",
+      "a": "Usable kWh, continuous and peak kW, chemistry, warranty terms, backup circuits included, inverter work and the itemized installed total before incentives. Headline capacity alone is not enough."
+    }
+  ]
+}

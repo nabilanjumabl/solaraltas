@@ -1,0 +1,84 @@
+{
+  "slug": "400-watt-solar-panel",
+  "title": "400 Watt Solar Panel: Size, Output and Cost",
+  "excerpt": "400 watt solar panel size, weight and daily output by city sun hours, how many panels a home needs, and the cost factors that matter in quotes.",
+  "content": "\n<p><strong>A 400 watt solar panel is a standard residential panel, roughly 68 by 45 inches and 45 to 50 pounds, rated to produce 400 watts in laboratory test conditions. In real sun it makes about 1.3 to 2.6 kWh per day depending on location, using the formula watts times peak sun hours divided by 1,000.</strong></p>\n<h2>400 Watt Solar Panel Size and Weight</h2>\n<p>Most current 400 watt class home panels measure about 68 by 45 inches, cover roughly 21 square feet and weigh 45 to 50 pounds. Some older or commercial format 400 watt panels are longer and narrower, around 74 by 41 inches, with a similar area. Exact dimensions vary by model, so check the datasheet before ordering racking or planning a roof layout.</p>\n<p>Be skeptical of any small panel claiming 400 watts. At typical panel efficiency around 20 to 22 percent, reaching 400 watts needs roughly 18 to 20 square feet of panel. A panel half that size cannot honestly carry a 400 watt rating, whatever the listing says. Market data also shows the 400 watt class is now the residential norm: EnergySage reported that about 97 percent of home panels quoted on its marketplace in the first half of 2026 were rated 400 to 460 watts.</p>\n<h2>How Much Power Does a 400 Watt Panel Produce Per Day?</h2>\n<p>The simple formula is: daily kWh = panel watts x peak sun hours / 1,000. Peak sun hours are not daylight hours; they compress a day of varying sunlight into equivalent hours at full strength. Our city dataset gives examples: Phoenix, Arizona averages 6.5 peak sun hours, Miami, Florida 5.3, Denver, Colorado 5.5, Chicago, Illinois 3.8, Nashua, New Hampshire 4.0 and Seattle, Washington 3.2.</p>\n<table><thead><tr><th>City example</th><th>Peak sun hours</th><th>400 W panel per day</th><th>Per year, approx.</th></tr></thead><tbody><tr><td>Phoenix, AZ</td><td>6.5</td><td>2.6 kWh</td><td>950 kWh</td></tr><tr><td>Denver, CO</td><td>5.5</td><td>2.2 kWh</td><td>800 kWh</td></tr><tr><td>Miami, FL</td><td>5.3</td><td>2.1 kWh</td><td>770 kWh</td></tr><tr><td>Nashua, NH</td><td>4.0</td><td>1.6 kWh</td><td>585 kWh</td></tr><tr><td>Chicago, IL</td><td>3.8</td><td>1.5 kWh</td><td>555 kWh</td></tr><tr><td>Seattle, WA</td><td>3.2</td><td>1.3 kWh</td><td>470 kWh</td></tr></tbody></table>\n<p>These are planning estimates before system losses. Heat, inverter conversion, wiring, shading, dirt and panel angle typically reduce real output below the simple product, so treat the table as an upper planning figure and check your own city in our <a href=\"/cities\">solar savings by city</a> data. Winter days produce less and summer days more; the annual figure is the useful one for bill math.</p>\n<h2>How Many 400 Watt Panels Does a Home Need?</h2>\n<p>Work backwards from energy use. If a home uses 10,000 kWh a year and one panel makes about 650 kWh a year in that location, the home needs roughly 15 to 16 panels (10,000 / 650) to offset annual use, before losses and export rules. In Phoenix, at about 950 kWh per panel per year, the same home needs about 11 panels. In Seattle, at about 470 kWh, it needs about 21.</p>\n<p>System size in kilowatts is just panel count times 0.4. Ten panels make a 4 kW system, fifteen make 6 kW and twenty make 8 kW. Our city pages model a 4 kW system, so a city page saving figure corresponds to roughly ten 400 watt panels. For example, <a href=\"/solar/arizona/phoenix\">Phoenix</a> shows about $896 a year saved on that basis. Roof space follows too: twenty panels at 21 square feet each need about 420 square feet of panel area, plus gaps, setbacks and access paths.</p>\n<h2>What a 400 Watt Panel Costs</h2>\n<p>Panel only prices and installed system prices are different things, and confusing them causes most bad comparisons. A bare panel is one component. An installed rooftop system also includes racking, inverter, wiring, permits, inspection, labor and installer overhead, which is why installed cost per watt is far higher than panel cost per watt.</p>\n<p>Cost factors for the panel itself are brand, efficiency, warranty length, bifacial or single sided design, and whether you buy one panel or a pallet. For a home system, compare installed quotes per watt for the whole system, the panel model and warranty, and expected annual kWh, rather than chasing the cheapest panel. Our <a href=\"/blog/how-much-solar-panels-cost-2026\">solar panel cost guide</a> covers installed pricing, and the <a href=\"/blog/bifacial-solar-panels\">bifacial panels guide</a> explains when two sided panels add value.</p>\n<h2>One 400 Watt Panel: What Can It Run?</h2>\n<p>A single panel is useful for small off-grid loads, a shed, a gate, battery charging or learning solar, paired with a <a href=\"/blog/solar-charge-controller\">charge controller</a> and battery, or with a certified <a href=\"/blog/plug-in-solar-panels\">plug-in kit</a> where state law allows. At 1.5 to 2.6 kWh a day it can cover LED lighting, phone and laptop charging, a router and a small efficient refrigerator in good sun, but not air conditioning, electric heating or a whole home.</p>\n<p>Voltage matters when pairing one panel with batteries. Many 400 watt residential panels are high voltage models designed for string inverters, not direct 12 volt charging. An MPPT charge controller handles that step down efficiently; a cheap PWM controller can waste much of the panel output. Check panel voltage on the label before buying controller or battery parts.</p>\n<h2>Print-Friendly 400 Watt Panel Checklist</h2>\n<p>Print this table when comparing 400 watt panels or quotes.</p>\n<table><thead><tr><th>Check</th><th>What to confirm</th><th>Why it matters</th></tr></thead><tbody><tr><td>Real size</td><td>About 68 x 45 in and 21 sq ft, or datasheet equivalent?</td><td>A much smaller panel cannot honestly be 400 W</td></tr><tr><td>Weight</td><td>45 to 50 lb per panel, roof load checked?</td><td>Racking and roof structure planning</td></tr><tr><td>Efficiency</td><td>Around 20 to 22 percent or better?</td><td>More watts from limited roof space</td></tr><tr><td>Voltage</td><td>Panel voltage matches inverter or controller?</td><td>Prevents wasted output and damage</td></tr><tr><td>Warranty</td><td>Product and performance warranty years?</td><td>Panels should outlast other components</td></tr><tr><td>Output estimate</td><td>kWh per year for your city sun hours?</td><td>Bill savings come from kWh, not watts alone</td></tr><tr><td>Installed quote</td><td>Whole system price per watt, itemized?</td><td>Panel only price is not system price</td></tr></tbody></table>\n<p>Related reading: <a href=\"/blog/solar-panel-size-for-2000-sq-ft-home\">solar panel size for a 2,000 sq ft home</a>, <a href=\"/blog/monocrystalline-vs-polycrystalline-solar-panels\">monocrystalline vs polycrystalline panels</a>, and <a href=\"/blog/off-grid-solar-system\">off-grid solar system sizing</a>.</p>\n<h2>Sources</h2>\n<p>Panel dimensions and weight ranges from manufacturer datasheet summaries checked December 2026 (<a href=\"https://www.solartap.com/blogs/solar-101/solar-panel-size\">solar panel size guide</a>). Marketplace wattage share: EnergySage first half of 2026, as reported there. Sun hours: SolarAtlas city dataset, 318 cities. Output figures are arithmetic from the stated formula, before system losses.</p>\n",
+  "tags": [
+    "panels",
+    "sizing",
+    "output",
+    "cost"
+  ],
+  "keyword": "400 watt solar panel",
+  "date": "2026-12-20",
+  "published": true,
+  "modified": "2026-12-20",
+  "author": "SolarAtlas",
+  "source": "Manufacturer datasheet summaries; EnergySage H1 2026; SolarAtlas city dataset",
+  "faqs": [
+    {
+      "q": "How big is a 400 watt solar panel?",
+      "a": "Most current home models are about 68 by 45 inches, roughly 21 square feet, and weigh 45 to 50 pounds. Some older formats are about 74 by 41 inches. Always check the model datasheet."
+    },
+    {
+      "q": "How much power does a 400 watt panel produce per day?",
+      "a": "Use watts times peak sun hours divided by 1,000. That gives about 2.6 kWh a day in Phoenix at 6.5 sun hours, 1.6 kWh in Nashua at 4.0, and 1.3 kWh in Seattle at 3.2, before losses."
+    },
+    {
+      "q": "How many 400 watt panels do I need for my home?",
+      "a": "Divide annual kWh use by one panel yearly output where you live. A 10,000 kWh home needs about 11 panels in Phoenix, roughly 15 to 16 in a mid sun location, and about 21 in Seattle."
+    },
+    {
+      "q": "What size system do ten 400 watt panels make?",
+      "a": "Ten panels make a 4 kW system, fifteen make 6 kW and twenty make 8 kW. Our city pages model a 4 kW system, about ten 400 watt panels."
+    },
+    {
+      "q": "How much roof space do 400 watt panels need?",
+      "a": "About 21 square feet per panel before gaps and setbacks. Twenty panels need roughly 420 square feet of panel area, plus access paths and clearances required by local code."
+    },
+    {
+      "q": "Can one 400 watt panel power a house?",
+      "a": "No. One panel makes roughly 1.3 to 2.6 kWh a day, enough for lights, charging, a router and possibly a small efficient refrigerator with a battery, but not whole home loads."
+    },
+    {
+      "q": "Is a small 400 watt panel listing believable?",
+      "a": "Be skeptical. At 20 to 22 percent efficiency, 400 watts needs about 18 to 20 square feet. A panel far smaller than that cannot honestly carry a 400 watt rating."
+    },
+    {
+      "q": "What does a 400 watt solar panel cost?",
+      "a": "Separate panel only price from installed system price. Installed cost includes racking, inverter, wiring, permits and labor, so compare whole system quotes per watt and expected annual kWh."
+    },
+    {
+      "q": "What voltage is a 400 watt panel?",
+      "a": "Many residential 400 watt panels are high voltage models for string inverters. Check the label voltage before pairing with a battery or charge controller; an MPPT controller handles step down efficiently."
+    },
+    {
+      "q": "How long does a 400 watt panel last?",
+      "a": "Panels are the longest lived part of a system and commonly carry long performance warranties, with output fading slowly. Inverters and batteries usually need replacement first."
+    },
+    {
+      "q": "Do 400 watt panels work on cloudy days?",
+      "a": "Yes, at reduced output. The peak sun hours figure already averages good and poor days across the year, which is why annual kWh is the right basis for savings math."
+    },
+    {
+      "q": "What is peak sun hours?",
+      "a": "Peak sun hours compress a day of varying sunlight into equivalent hours at full strength. Phoenix averages 6.5 in our dataset, Seattle 3.2. It is not the same as daylight hours."
+    },
+    {
+      "q": "Are 400 watt panels good for off-grid use?",
+      "a": "Yes, with the right controller and battery voltage. One or two panels suit sheds and small loads. Larger off-grid homes need an array sized from daily kWh use and battery autonomy."
+    },
+    {
+      "q": "What efficiency should a 400 watt panel have?",
+      "a": "Around 20 to 22 percent is typical for current residential panels, with premium models higher. Higher efficiency means more watts from the same roof area."
+    },
+    {
+      "q": "Can I mix 400 watt panels with older panels?",
+      "a": "Sometimes, but string voltage, current and inverter limits must be checked by an installer. Mixing very different panels in one string can drag down output."
+    },
+    {
+      "q": "How do I estimate savings from 400 watt panels?",
+      "a": "Estimate annual kWh from panel count and city sun hours, then value self used power at your retail rate and exported power at your export rate. Our city pages show modeled savings."
+    }
+  ]
+}

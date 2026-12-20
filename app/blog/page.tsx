@@ -71,6 +71,16 @@ export default function BlogIndexPage() {
             <h2 className="text-xl font-bold mb-2">Solar Panel Cleaning: How to Clean Solar Panels</h2>
             <p className="text-slate-300 text-sm">Safe cleaning steps, how often to clean, and how much output dirt really costs.</p>
           </Link>
+          <Link href="/blog/solar-battery-guide" className="bg-emerald-900/40 border border-emerald-700 rounded-2xl p-6 hover:border-emerald-500 transition">
+            <div className="text-xs text-emerald-300 mb-2">Featured guide</div>
+            <h2 className="text-xl font-bold mb-2">Solar Battery Guide: Backup, Types and Cost</h2>
+            <p className="text-slate-300 text-sm">LFP vs NMC types, backup sizing math, lifespan and installed cost factors.</p>
+          </Link>
+          <Link href="/blog/plug-in-solar-panels" className="bg-emerald-900/40 border border-emerald-700 rounded-2xl p-6 hover:border-emerald-500 transition">
+            <div className="text-xs text-emerald-300 mb-2">Featured guide</div>
+            <h2 className="text-xl font-bold mb-2">Plug-In Solar Panels: Are They Legal in the US?</h2>
+            <p className="text-slate-300 text-sm">Which states allow balcony solar kits, watt limits and UL safety rules.</p>
+          </Link>
         </div>
 
         {posts.length === 0 ? (
