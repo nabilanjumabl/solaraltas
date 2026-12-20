@@ -1,0 +1,84 @@
+{
+  "slug": "commercial-solar-installation",
+  "title": "Commercial Solar Installation: Process and Cost",
+  "excerpt": "Commercial solar installation guide: process, roof vs carport vs ground mount, conditional 48E credit wording, export rules and cost factors for businesses.",
+  "content": "\n<p><strong>Commercial solar installation puts a larger solar system on a business roof, carport or ground mount to cut electricity costs and, in some cases, sell exported power. The process runs from load and roof assessment through design, permits, utility interconnection, installation and inspection, and incentives and export rules vary by state and utility.</strong></p>\n<h2>Commercial vs Residential Solar Installation</h2>\n<p>Scale changes everything. Commercial systems are sized in tens of kilowatts to megawatts, use three phase electrical service, and often sit on flat roofs with ballasted or attached racking, over parking as carports, or on open land. Structural engineering, fire access pathways, roof warranty coordination and utility studies matter far more than in a home install. Daytime business loads also match solar production well, which improves self use economics.</p>\n<table><thead><tr><th>Question</th><th>Commercial solar</th><th>Residential solar</th></tr></thead><tbody><tr><td>Typical size</td><td>Tens of kW to MW scale</td><td>Several kW on a home roof</td></tr><tr><td>Mounting</td><td>Flat roof, carport or ground mount</td><td>Pitched roof mostly</td></tr><tr><td>Electrical</td><td>Three phase, larger service equipment</td><td>Single phase home panel</td></tr><tr><td>Approvals</td><td>Permits, structural review, utility study</td><td>Permit, inspection, interconnection</td></tr><tr><td>Load match</td><td>Daytime business use often matches solar</td><td>Evening home use often misses solar peak</td></tr><tr><td>Incentives</td><td>Business credit rules may apply if qualified</td><td>Residential credit ended after 2025</td></tr></tbody></table>\n<h2>The Commercial Solar Installation Process</h2>\n<p>It starts with bills and the building. An installer reviews at least a year of electricity bills, demand charges, roof age, structure and shading, and available land or parking. A roof near end of life should usually be replaced before solar goes on, because removing and refitting an array later is expensive. Design then sets array size, layout, inverter locations and interconnection point.</p>\n<p>Next come permits and utility interconnection approval, which can be the long pole for larger systems because the utility studies grid impact. Installation follows: racking, modules, wiring, inverters and monitoring, then inspection, utility permission to operate, and commissioning. Timelines vary widely with system size, roof work and utility queues, so any proposal should separate equipment, permitting and interconnection milestones with dates and responsibilities.</p>\n<h2>Roof, Carport and Ground Mount Options</h2>\n<p>Flat commercial roofs suit tilted racking, and light colored membranes pair well with <a href=\"/blog/bifacial-solar-panels\">bifacial panels</a> because reflected light reaches the rear. Weight, wind uplift and drainage must be engineered, and the roofing manufacturer should approve attachments or ballast so the roof warranty survives. Carports add steel structure cost but shade vehicles and use parking area. Ground mounts are easiest to maintain and expand, if land, zoning and setbacks allow; see our <a href=\"/blog/ground-mount-solar-systems\">ground mount guide</a>.</p>\n<h2>Commercial Solar Incentives, Stated Carefully</h2>\n<p>Incentive rules have changed and old articles mislead. The federal Residential Clean Energy Credit is not available for property placed in service after 31 December 2025, and it was a residential credit in any case. For a commercial project, the system owner may claim the business clean electricity investment credit under section 48E if the project qualifies, and IRS Notice 2025-42 terminates that credit for solar facilities placed in service after 31 December 2027 where construction began after 4 July 2026.</p>\n<p>Read that conditionally: may claim, if qualified, with construction start and placed in service dates deciding eligibility. Tax counsel should confirm treatment for your entity, ownership structure and timeline before any incentive is baked into a payback claim. State and utility programs, property tax treatment and sales tax exemptions also vary and change, so proposals should name each program, its current status and who claims it.</p>\n<h2>Net Metering and Export Rules for Businesses</h2>\n<p>Export compensation varies by state and utility, and commercial tariffs add demand charges that solar may or may not reduce depending on when peaks occur. A system sized for high self use during business hours is less exposed to export rule changes than one sized to export heavily. Ask for production and savings modeling using your interval load data, your actual tariff including demand charges, and conservative export prices, with assumptions printed in the proposal.</p>\n<h2>Commercial Solar Cost Factors</h2>\n<p>Cost per watt usually falls with scale, but site factors dominate: roof condition and structure, carport steel, ground mount civil work, trenching distance, electrical service upgrades, interconnection study and upgrade costs, permitting, and equipment choices such as bifacial modules or storage. Storage adds cost and can cut demand charges or provide backup, which is a separate business case from solar alone; our <a href=\"/blog/solar-battery-guide\">solar battery guide</a> explains storage sizing logic.</p>\n<p>Compare proposals on lifetime cost per kWh, guaranteed or modeled production, degradation assumptions, warranties, operations and maintenance terms, roof warranty impact, and who owns incentives and environmental attributes. The cheapest price per watt with optimistic production assumptions is rarely the cheapest energy.</p>\n<h2>Print-Friendly Commercial Solar Checklist</h2>\n<p>Print this table for proposal review meetings.</p>\n<table><thead><tr><th>Check</th><th>What to confirm</th><th>Why it matters</th></tr></thead><tbody><tr><td>Load data</td><td>12 months bills and interval data modeled?</td><td>Demand charges decide real savings</td></tr><tr><td>Roof</td><td>Age, structure, warranty approval in writing?</td><td>Avoids removal costs and voided warranties</td></tr><tr><td>Interconnection</td><td>Utility study cost and timeline included?</td><td>Often the longest lead item</td></tr><tr><td>Incentives</td><td>48E eligibility confirmed by tax counsel, dates stated?</td><td>Credit is conditional and time limited</td></tr><tr><td>Export rules</td><td>Tariff and export price assumptions printed?</td><td>Savings claims depend on them</td></tr><tr><td>Production</td><td>Modeled kWh, degradation, guarantees?</td><td>Compare energy, not just price per watt</td></tr><tr><td>O&M</td><td>Monitoring, cleaning, repairs, response times?</td><td>Protects production over decades</td></tr><tr><td>Ownership</td><td>Who owns system, credits and attributes?</td><td>Decides who claims what</td></tr></tbody></table>\n<p>Related reading: <a href=\"/blog/solar-energy-for-schools\">solar energy for schools</a>, <a href=\"/blog/net-metering-rules-by-state\">net metering rules by state</a>, and <a href=\"/blog/how-much-solar-panels-cost-2026\">solar panel cost guide</a> for residential comparison. City level solar data for site screening is in our <a href=\"/cities\">318 city dataset</a>.</p>\n<h2>Sources</h2>\n<p>Federal credit wording: IRS Residential Clean Energy Credit guidance (ended for property placed in service after 31 December 2025) and IRS Notice 2025-42 on section 48E termination for solar facilities placed in service after 31 December 2027 where construction began after 4 July 2026, as verified for our <a href=\"/blog/solar-ppa-vs-buying-solar\">solar lease vs PPA guide</a>. This page is general information, not tax advice. Checked 20 December 2026.</p>\n",
+  "tags": [
+    "commercial",
+    "installation",
+    "incentives",
+    "cost"
+  ],
+  "keyword": "commercial solar installation",
+  "date": "2026-12-20",
+  "published": true,
+  "modified": "2026-12-20",
+  "author": "SolarAtlas",
+  "source": "IRS Residential Clean Energy Credit guidance; IRS Notice 2025-42 (section 48E)",
+  "faqs": [
+    {
+      "q": "What is commercial solar installation?",
+      "a": "Installing a larger solar system for a business, school or organization, on a roof, carport or ground mount, sized from tens of kilowatts upward and connected under commercial tariffs."
+    },
+    {
+      "q": "How long does commercial solar installation take?",
+      "a": "It varies with size, roof work, permits and utility interconnection study timelines. Proposals should separate design, permitting, interconnection and construction milestones with responsibilities and dates."
+    },
+    {
+      "q": "Can a business still claim a federal solar credit?",
+      "a": "Possibly. The system owner may claim the section 48E business clean electricity investment credit if the project qualifies, with termination rules in IRS Notice 2025-42. Tax counsel must confirm eligibility and dates."
+    },
+    {
+      "q": "Is the residential solar credit available for businesses?",
+      "a": "No. The Residential Clean Energy Credit ended for property placed in service after 31 December 2025 and was residential in any case. Commercial projects use business credit rules if they qualify."
+    },
+    {
+      "q": "What size commercial system do I need?",
+      "a": "Size from a year of bills and interval load data, including demand charges and daytime self use. Oversizing for export exposes savings to export rule changes."
+    },
+    {
+      "q": "Roof, carport or ground mount: which is best?",
+      "a": "Roof is common if structure and roof age allow. Carports shade parking but add steel cost. Ground mounts ease maintenance and expansion if land and zoning allow."
+    },
+    {
+      "q": "Do commercial systems need structural engineering?",
+      "a": "Yes. Weight, wind uplift, attachment or ballast and roof warranty coordination need engineering review, especially on flat roofs."
+    },
+    {
+      "q": "How does net metering work for businesses?",
+      "a": "It varies by state and utility, and demand charges complicate savings. Model your actual tariff and interval loads, with export price assumptions printed in the proposal."
+    },
+    {
+      "q": "What drives commercial solar cost?",
+      "a": "Scale, roof condition, structure type, electrical upgrades, interconnection costs, permitting, equipment and storage. Compare lifetime cost per kWh, not only price per watt."
+    },
+    {
+      "q": "Should a business add battery storage?",
+      "a": "Storage can cut demand charges and provide backup, but it is a separate business case. Model peak demand timing and outage value before adding it."
+    },
+    {
+      "q": "What warranties matter commercially?",
+      "a": "Module product and performance, inverter, workmanship, roof warranty impact and operations and maintenance terms, including monitoring and response times."
+    },
+    {
+      "q": "Can a landlord install solar for tenants?",
+      "a": "Structures vary, including owner owned systems, leases and PPAs. Who owns the system decides who may claim credits and attributes, so contracts and tax advice matter."
+    },
+    {
+      "q": "What is a solar PPA for a business?",
+      "a": "A power purchase agreement where a provider owns the system and sells you its electricity per kWh. Compare escalators, term, buyout and roof obligations against owning."
+    },
+    {
+      "q": "How much maintenance does commercial solar need?",
+      "a": "Monitoring, periodic inspection, cleaning where soiling is real, vegetation control for ground mounts and inverter servicing. O&M terms should be in the proposal."
+    },
+    {
+      "q": "Does commercial solar raise property value or taxes?",
+      "a": "Treatment varies by jurisdiction and assessment practice. Check local property tax rules and any exemptions before assuming either benefit or cost."
+    },
+    {
+      "q": "What should I ask installers for?",
+      "a": "Load based modeling, structural and roof warranty letters, interconnection plan, incentive eligibility basis, production assumptions, warranties, O&M terms and itemized pricing."
+    }
+  ]
+}
