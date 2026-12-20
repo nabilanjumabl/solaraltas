@@ -1,0 +1,84 @@
+{
+  "slug": "bifacial-solar-panels",
+  "title": "Bifacial Solar Panels: How Much Extra Power?",
+  "excerpt": "Bifacial solar panels explained: how rear side gain works, NREL measured gain ranges, best use cases, cost premium factors and a quote checklist.",
+  "content": "\n<p><strong>Bifacial solar panels generate power from both faces: the front takes direct sunlight and the rear captures light reflected from the ground or roof. Measured gains on well designed raised arrays are typically about 5 to 12 percent a year. On a flush dark rooftop, the rear sees little light and the gain can be near zero.</strong></p>\n<h2>How Bifacial Solar Panels Work</h2>\n<p>A normal panel has cells behind front glass and an opaque backsheet. A bifacial panel replaces that backsheet with glass or a transparent layer, so light reaching the rear of the cells also makes electricity. The rear does not face the sun directly in most installations. It collects reflected light, called albedo, from whatever surface sits below the array.</p>\n<p>Two terms explain datasheets. Bifaciality is how efficiently the rear converts light compared with the front, often around 0.65 to 0.9 depending on cell type. Bifacial gain is the extra energy over a year compared with a similar one sided panel. Gain is not a property of the panel alone. It depends on ground reflectivity, mounting height, row spacing, tilt and how much the racking shades the rear.</p>\n<h2>How Much Extra Power Do Bifacial Panels Make?</h2>\n<p>NREL field work on raised single-axis tracker arrays measured annual gains of about 6 to 6.5 percent for bifacial PERC modules and about 9 percent for heterojunction modules. NREL modeling and later summaries put typical tracker gains in a band of about 5 to 12 percent. Modeling with very reflective ground and raised panels can reach higher figures, up to about 30 percent over bright surfaces such as snow, but that is a best case, not a planning number for a home roof.</p>\n<table><thead><tr><th>Surface below array</th><th>Reflectivity</th><th>Expected rear gain</th></tr></thead><tbody><tr><td>Dark asphalt or dark shingles</td><td>Very low</td><td>Near zero to a few percent</td></tr><tr><td>Grass or soil</td><td>Low to moderate</td><td>Single digits on a raised array</td></tr><tr><td>Light concrete or pale gravel</td><td>Moderate to high</td><td>Higher single digits to low teens if raised</td></tr><tr><td>White roof membrane or snow</td><td>High</td><td>Highest gains, strongly seasonal with snow</td></tr></tbody></table>\n<p>Height matters as much as surface. Panels raised a meter or more let reflected light spread across the rear. Panels mounted flush on a dark roof leave the rear facing shingles a few inches away, so there is almost nothing to collect. Rows also shade each other: in a large array, interior rows see much less rear light than a single test panel.</p>\n<h2>Where Bifacial Panels Make Sense</h2>\n<p>Best use cases are ground mount systems over pale gravel, sand or snow, commercial flat roofs with light colored membranes and tilted racking, carports and canopies where the rear is open, and vertical fence style arrays that catch morning and evening sun on opposite faces. In those settings the extra energy can beat adding more one sided panels, especially where space is limited.</p>\n<p>Weak use cases are flush mounted dark residential roofs, heavily shaded yards and any design where racking, wiring trays or a solid backing block the rear. If an installer quotes a large bifacial gain for a flush shingle roof, ask what albedo and height the estimate assumes, and get the production estimate in writing. Compare with our <a href=\"/blog/ground-mount-solar-systems\">ground mount solar guide</a> and <a href=\"/blog/400-watt-solar-panel\">400 watt panel basics</a>.</p>\n<h2>Bifacial Panel Cost Factors</h2>\n<p>Bifacial panels usually cost more per panel than comparable one sided models because of the rear glass and cell design, and they are often heavier. The right comparison is cost per kWh over the system life, not cost per panel. A modest price premium is easy to justify where measured gain is 8 to 10 percent; the same premium is wasted where gain is near zero.</p>\n<p>Other cost factors are racking that keeps the rear clear, taller mounts, possible inverter sizing for higher peak output, and cleaning access for both faces in dusty locations. Ask whether the production estimate in your quote includes bifacial gain, what albedo value was used, and whether the warranty covers the rear glass and junction box the same as the front.</p>\n<h2>Bifacial vs Monofacial Panels</h2>\n<table><thead><tr><th>Question</th><th>Bifacial</th><th>Monofacial (one sided)</th></tr></thead><tbody><tr><td>Power from</td><td>Front direct light plus rear reflected light</td><td>Front direct light only</td></tr><tr><td>Best mounting</td><td>Raised, ground mount, pale surface below</td><td>Flush roof or any standard mount</td></tr><tr><td>Typical gain</td><td>About 5 to 12 percent on suitable raised arrays</td><td>Baseline</td></tr><tr><td>Weight and price</td><td>Often heavier, usually a price premium</td><td>Lighter, usually cheaper per panel</td></tr><tr><td>Flush dark roof</td><td>Little to no benefit</td><td>Normal choice</td></tr></tbody></table>\n<h2>Print-Friendly Bifacial Panel Checklist</h2>\n<p>Print this table when a quote includes bifacial panels.</p>\n<table><thead><tr><th>Check</th><th>What to ask</th><th>Why it matters</th></tr></thead><tbody><tr><td>Surface</td><td>What albedo value did the estimate assume?</td><td>Gain collapses over dark surfaces</td></tr><tr><td>Height</td><td>How high are panels above roof or ground?</td><td>Rear needs space to see reflected light</td></tr><tr><td>Gain claim</td><td>What annual gain percent, and from what model?</td><td>Separates measured ranges from marketing</td></tr><tr><td>Rear shading</td><td>Does racking or wiring block the rear?</td><td>Blocked rear means no gain</td></tr><tr><td>Price premium</td><td>Extra cost versus one sided option, per kWh?</td><td>Premium must be repaid by extra energy</td></tr><tr><td>Warranty</td><td>Rear glass and output warranty terms?</td><td>Both faces should be covered</td></tr><tr><td>Inverter</td><td>Sized for higher peak output?</td><td>Avoids clipping the extra power</td></tr></tbody></table>\n<p>Related reading: <a href=\"/blog/monocrystalline-vs-polycrystalline-solar-panels\">monocrystalline vs polycrystalline panels</a>, <a href=\"/blog/commercial-solar-installation\">commercial solar installation</a> for flat roof projects, and <a href=\"/blog/solar-panel-cleaning-guide\">solar panel cleaning</a> for keeping both faces productive.</p>\n<h2>Sources</h2>\n<p>Gain ranges: NREL bifacial field results on single-axis trackers, about 6 to 9 percent measured annual gain by cell type, and NREL modeling summaries placing typical tracker gain around 5 to 12 percent (<a href=\"https://www.solarchargerguide.com/blog/bifacial-solar-panels\">summary of NREL bifacial results</a>). High albedo modeling up to about 30 percent reflects bright ground and raised panels, not typical roofs. Checked 20 December 2026.</p>\n",
+  "tags": [
+    "panels",
+    "bifacial",
+    "ground mount",
+    "efficiency"
+  ],
+  "keyword": "bifacial solar panels",
+  "date": "2026-12-20",
+  "published": true,
+  "modified": "2026-12-20",
+  "author": "SolarAtlas",
+  "source": "NREL bifacial field results and modeling summaries",
+  "faqs": [
+    {
+      "q": "What are bifacial solar panels?",
+      "a": "Panels that generate from both faces. The front takes direct sunlight and the rear captures light reflected from the ground or roof below, through a glass or transparent back instead of an opaque backsheet."
+    },
+    {
+      "q": "How much more power do bifacial panels produce?",
+      "a": "On suitable raised arrays, measured annual gains are typically about 5 to 12 percent. NREL tracker field work found about 6 to 6.5 percent for PERC and about 9 percent for heterojunction modules."
+    },
+    {
+      "q": "Do bifacial panels work on a normal house roof?",
+      "a": "They work, but flush mounted over dark shingles the rear sees almost no light, so gain can be near zero. They suit raised, ground mount or pale surface installations far better."
+    },
+    {
+      "q": "What is albedo?",
+      "a": "Albedo is how much light a surface reflects. Dark asphalt reflects very little, grass and soil more, pale gravel and white membranes much more, and fresh snow the most. Higher albedo means more rear gain."
+    },
+    {
+      "q": "What is bifaciality?",
+      "a": "How efficiently the rear converts light compared with the front, often about 0.65 to 0.9 depending on cell type. It is not the same as annual gain, which also depends on the site."
+    },
+    {
+      "q": "Are bifacial panels worth the extra cost?",
+      "a": "Where gain is real, often yes, because extra kWh repay a modest premium. On a flush dark roof with near zero gain, the premium buys nothing. Compare cost per kWh, not per panel."
+    },
+    {
+      "q": "Where are bifacial panels best used?",
+      "a": "Ground mounts over pale gravel or sand, snowy locations, light colored commercial flat roofs with tilted racking, carports and vertical arrays. The rear must be open to reflected light."
+    },
+    {
+      "q": "Do bifacial panels need special racking?",
+      "a": "They need racking that keeps the rear clear and raises panels enough to see reflected light. Rails, trays or solid backing that shade the rear remove the benefit you paid for."
+    },
+    {
+      "q": "Are bifacial panels heavier?",
+      "a": "Often yes, because of rear glass. Check panel weight, racking limits and roof load, especially on flat roofs where ballast may also be used."
+    },
+    {
+      "q": "Can bifacial panels be used off-grid?",
+      "a": "Yes. The extra energy helps most on raised ground mounts over reflective ground. Pair them with a correctly sized charge controller and battery, as in any off-grid system."
+    },
+    {
+      "q": "Do bifacial panels produce at night?",
+      "a": "No. Both faces need light. The rear uses reflected daylight, so output still falls to zero at night and drops on heavily overcast days."
+    },
+    {
+      "q": "What gain should I expect over grass?",
+      "a": "Single digits on a raised array is a reasonable planning expectation. Claims far above that need a stated albedo, height and model behind them."
+    },
+    {
+      "q": "Does snow help bifacial panels?",
+      "a": "Yes, snow is highly reflective, so rear gain rises when the ground is snow covered and panels are raised and clear. Snow on the front face still blocks production until it sheds or melts."
+    },
+    {
+      "q": "How do I check an installer bifacial claim?",
+      "a": "Ask for the assumed albedo, mounting height, annual gain percent and production estimate in writing. Compare against measured ranges of about 5 to 12 percent on suitable raised arrays."
+    },
+    {
+      "q": "Do bifacial panels need cleaning on both sides?",
+      "a": "In dusty locations, yes, rear dirt reduces gain. Raised ground mounts are easier to clean than roofs. Follow the same gentle cleaning rules as normal panels."
+    },
+    {
+      "q": "Bifacial or more normal panels: which is better?",
+      "a": "If space is tight and the surface is reflective, bifacial can win. If roof space is ample and dark, extra one sided panels are usually simpler value. Compare lifetime cost per kWh."
+    }
+  ]
+}

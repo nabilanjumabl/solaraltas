@@ -1,0 +1,84 @@
+{
+  "slug": "off-grid-solar-system",
+  "title": "Off-Grid Solar System: Sizing and Components",
+  "excerpt": "Off-grid solar system guide: components, load list method, battery autonomy, array sizing formula with a worked cabin example, and cost factors.",
+  "content": "\n<p><strong>An off-grid solar system powers a home without a utility connection, using panels, a charge controller, batteries and an inverter sized from your daily energy use. The design starts with a load list in kWh per day, then battery autonomy for cloudy days, then enough panels to refill the battery.</strong></p>\n<h2>Off-Grid Solar System Components</h2>\n<p>Panels generate DC power. A <a href=\"/blog/solar-charge-controller\">charge controller</a>, usually MPPT in larger systems, charges the battery bank safely. Batteries store energy for night and cloudy weather. An inverter converts battery DC to household AC and must handle peak loads such as pumps and power tools. A complete system also needs mounting, wiring, fuses and breakers, disconnects, grounding, and often a backup generator for long cloudy stretches.</p>\n<table><thead><tr><th>Component</th><th>Job</th><th>Sizing driver</th></tr></thead><tbody><tr><td>Solar panels</td><td>Generate daily energy</td><td>Daily kWh use and sun hours</td></tr><tr><td>Charge controller</td><td>Regulate battery charging</td><td>Panel watts and battery voltage</td></tr><tr><td>Battery bank</td><td>Store energy for night and cloudy days</td><td>Daily kWh and days of autonomy</td></tr><tr><td>Inverter</td><td>Make household AC power</td><td>Peak simultaneous loads</td></tr><tr><td>Generator (optional)</td><td>Cover long cloudy periods</td><td>Charging rate and critical loads</td></tr><tr><td>Mounting and protection</td><td>Hold panels, protect wiring</td><td>Wind, snow, code and safety</td></tr></tbody></table>\n<h2>Step 1: Build a Load List</h2>\n<p>List every load with watts and hours per day. A refrigerator averaging 120 watts uses about 2.9 kWh a day. LED lights at 60 watts for 5 hours use 0.3 kWh. A laptop at 60 watts for 6 hours uses 0.36 kWh. A well pump is different: high watts but short runs, so it drives inverter size more than daily energy. Electric heating, air conditioning and electric cooking dominate any load list and can multiply system size.</p>\n<p>Worked example used through this guide: a small cabin using 6 kWh per day for refrigeration, lights, devices, a pump and small appliances, with no electric heat or air conditioning. That is a modest off-grid load. A full time home using 30 kWh a day needs roughly five times the panels and storage, which is why efficiency and load choices come before equipment shopping.</p>\n<h2>Step 2: Size the Battery Bank</h2>\n<p>Decide days of autonomy: how many sunless days the battery should cover. Two days is a common planning choice where a generator exists; more autonomy costs more and still cannot cover every weather pattern. For the cabin example, 6 kWh a day times 2 days equals 12 kWh of usable storage needed.</p>\n<p>Usable storage is not the same as rated storage. LFP batteries can use most of their rated capacity, so a bank rated around 14 to 15 kWh can provide about 12 kWh usable while keeping a reserve. Lead-acid banks should normally use only about half their rating for reasonable life, so the same job needs roughly 24 kWh rated. Battery voltage follows system size: 48 volt banks are standard for whole home off-grid systems because currents stay manageable. See our <a href=\"/blog/solar-battery-guide\">solar battery guide</a> for chemistry and lifespan.</p>\n<h2>Step 3: Size the Solar Array</h2>\n<p>Panels must replace daily use and refill the battery after cloudy days. Formula: array watts = daily kWh x 1,000 / peak sun hours / system efficiency. Using 4 peak sun hours and 0.75 overall efficiency for charging, inverter and wiring losses, the cabin needs 6,000 / 4 / 0.75 = 2,000 watts of panels. That is five <a href=\"/blog/400-watt-solar-panel\">400 watt panels</a>.</p>\n<p>Winter is the design season in most of the US. If winter sun hours fall to 2.5, the same cabin needs about 3,200 watts, or eight 400 watt panels, unless loads drop or a generator covers the gap. Check sun hours for your location in our <a href=\"/cities\">city solar data</a> and design for the worst month you intend to live through, not the annual average.</p>\n<h2>Step 4: Size the Inverter and Controller</h2>\n<p>Inverter size comes from peak simultaneous load, plus motor starting surge. If the cabin peak is a pump, refrigerator and tools totaling about 2,500 watts, a quality inverter rated around 3,000 to 4,000 watts continuous gives headroom. Controller size comes from array watts and battery voltage: 2,000 watts on a 48 volt bank times the 1.25 design margin equals about 52 amps, so a 60 amp MPPT controller fits. Many off-grid inverters include MPPT charging, combining both jobs.</p>\n<h2>Off-Grid Cost Factors</h2>\n<p>Batteries are usually the largest single cost, followed by panels, inverter, mounting and installation. Cost rises quickly with daily kWh, autonomy days, electric heating or cooling loads, ground mount structures, trenching, permits and inspection where required. A generator, fuel storage and automatic start add cost but can shrink the battery bank needed for rare cloudy stretches.</p>\n<p>Compare off-grid honestly with a grid connection where one is available. If utility power already reaches the property, a grid tied system plus a backup battery is usually simpler and cheaper per kWh than full off-grid autonomy. Off-grid shines where grid extension is expensive, the property is remote, or independence is the goal itself.</p>\n<h2>Print-Friendly Off-Grid Sizing Checklist</h2>\n<p>Print this table and fill it in before requesting quotes.</p>\n<table><thead><tr><th>Step</th><th>Your number</th><th>How to get it</th></tr></thead><tbody><tr><td>Daily energy use</td><td>___ kWh per day</td><td>Load list: watts x hours for every load</td></tr><tr><td>Peak load</td><td>___ watts</td><td>Largest simultaneous loads plus motor surge</td></tr><tr><td>Autonomy</td><td>___ days</td><td>Sunless days battery must cover</td></tr><tr><td>Usable storage</td><td>___ kWh</td><td>Daily kWh x autonomy days</td></tr><tr><td>Winter sun hours</td><td>___ hours</td><td>City data or solar resource map, worst month</td></tr><tr><td>Array size</td><td>___ watts</td><td>Daily kWh x 1,000 / sun hours / 0.75</td></tr><tr><td>Battery voltage</td><td>12 / 24 / 48 V</td><td>48 V for whole home systems</td></tr><tr><td>Generator plan</td><td>Yes or no, size ___</td><td>Covers long cloudy stretches</td></tr></tbody></table>\n<p>Related reading: <a href=\"/blog/solar-energy-for-mobile-homes\">solar for mobile homes</a>, <a href=\"/blog/bifacial-solar-panels\">bifacial panels</a> for raised ground mounts, and <a href=\"/blog/solar-panel-maintenance-cost\">solar panel maintenance cost</a> for upkeep planning.</p>\n<h2>Sources</h2>\n<p>Sizing method and worked example are arithmetic from the stated formulas, using SolarAtlas city sun hours as location examples. Component roles and autonomy planning reflect standard off-grid design practice. Final system design should be checked against equipment manuals and local electrical code. Checked 20 December 2026.</p>\n",
+  "tags": [
+    "off-grid",
+    "battery",
+    "sizing",
+    "components"
+  ],
+  "keyword": "off grid solar system",
+  "date": "2026-12-20",
+  "published": true,
+  "modified": "2026-12-20",
+  "author": "SolarAtlas",
+  "source": "SolarAtlas city sun hours; standard off-grid sizing formulas",
+  "faqs": [
+    {
+      "q": "What is an off-grid solar system?",
+      "a": "A system that powers a property without a utility connection, using panels, a charge controller, batteries and an inverter sized from daily energy use and cloudy day autonomy."
+    },
+    {
+      "q": "How do I size an off-grid solar system?",
+      "a": "Start with a load list in kWh per day, choose autonomy days for battery size, then size panels from daily use divided by winter sun hours and system efficiency."
+    },
+    {
+      "q": "How many panels does a small cabin need?",
+      "a": "In our worked example, a cabin using 6 kWh a day at 4 peak sun hours needs about 2,000 watts of panels, five 400 watt panels, before winter adjustment."
+    },
+    {
+      "q": "How much battery storage do I need off-grid?",
+      "a": "Daily kWh times autonomy days gives usable storage. The cabin example needs 12 kWh usable for two days, roughly a 14 to 15 kWh rated LFP bank."
+    },
+    {
+      "q": "What is days of autonomy?",
+      "a": "How many sunless days the battery can cover your loads. Two days is a common planning choice with a generator backup; more autonomy costs more."
+    },
+    {
+      "q": "Do off-grid systems need a generator?",
+      "a": "Many do, for long cloudy stretches and winter shortfalls. A generator can be cheaper than buying enough battery for the worst week of the year."
+    },
+    {
+      "q": "What battery voltage is best off-grid?",
+      "a": "48 volts for whole home systems, because currents and cable sizes stay manageable. Smaller cabins and RV systems may use 12 or 24 volts."
+    },
+    {
+      "q": "Can off-grid solar run air conditioning?",
+      "a": "Yes, but it greatly increases panel and battery size. Efficient mini-split units and daytime cooling help. Put cooling loads honestly in the load list before sizing."
+    },
+    {
+      "q": "What inverter size do I need?",
+      "a": "Size from peak simultaneous load plus motor starting surge, not daily kWh. The cabin example peaks near 2,500 watts, so a 3,000 to 4,000 watt inverter fits."
+    },
+    {
+      "q": "How does winter affect off-grid sizing?",
+      "a": "Winter sun hours can be far below the annual average. Design for the worst month you will live through, reduce loads, or plan generator support."
+    },
+    {
+      "q": "Is off-grid cheaper than grid tied solar?",
+      "a": "Usually not where grid power already exists, because batteries for full autonomy are expensive. Off-grid wins where grid extension is costly or independence is the goal."
+    },
+    {
+      "q": "What maintenance does an off-grid system need?",
+      "a": "Panel cleaning as needed, battery monitoring, connection checks, generator servicing if fitted, and keeping snow and shading off panels. LFP banks need far less attention than lead-acid."
+    },
+    {
+      "q": "Can I expand an off-grid system later?",
+      "a": "Yes if inverter, controller and battery bank were chosen with expansion in mind. Adding batteries of different age or chemistry to one bank needs manufacturer guidance."
+    },
+    {
+      "q": "Do off-grid systems need permits?",
+      "a": "Often yes, depending on location, especially for dwellings, wiring and ground mounts. Check local building and electrical rules before installing."
+    },
+    {
+      "q": "What is the biggest off-grid sizing mistake?",
+      "a": "Sizing from annual average sun and optimistic loads, then failing in winter. Honest load lists and worst month sun hours prevent most disappointments."
+    },
+    {
+      "q": "Can bifacial panels help off-grid?",
+      "a": "Yes on raised ground mounts over reflective ground, where measured gains of about 5 to 12 percent are realistic. Flush dark roofs gain little."
+    }
+  ]
+}
