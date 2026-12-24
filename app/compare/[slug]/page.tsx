@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import compareDetails from '@/public/data/compare-details.json'
-import { getAllCompareSlugs } from '@/lib/data'
+import cityDetails from '@/public/data/city-details.json'
+import { getAllCompareSlugs, FEATURED_COMPARE_PAIRS } from '@/lib/data'
+import { pageMetadata } from '@/lib/seo'
 import ComparePageClient from './ComparePageClient'
 
 const SITE_URL = 'https://solaratlasusa.com'
@@ -13,55 +15,80 @@ export async function generateStaticParams() {
 
 type ComparePageParams = Promise<{ slug: string }>
 
+// Existing pairs come from compare-details.json. Featured homepage pairs
+// (Austin vs Dallas, Miami vs Orlando, Los Angeles vs San Diego) are built
+// from the same canonical city records, so their numbers match city pages.
+function getPair(slug: string) {
+  const existing = (compareDetails as Record<string, any>)[slug]
+  if (existing) return existing
+  const featured = FEATURED_COMPARE_PAIRS.find(f => f.slug === slug)
+  if (!featured) return undefined
+  const cityA = (cityDetails as Record<string, any>)[featured.aKey]
+  const cityB = (cityDetails as Record<string, any>)[featured.bKey]
+  if (!cityA || !cityB) return undefined
+  return { cityA, cityB }
+}
+
 export async function generateMetadata(
   { params }: { params: ComparePageParams }
 ): Promise<Metadata> {
   const { slug } = await params
-  const pair = (compareDetails as Record<string, any>)[slug]
+  const pair = getPair(slug)
 
   if (!pair) {
-    return { title: 'Comparison Not Found | SolarAtlas' }
+    return { title: 'Comparison Not Found' }
   }
 
   const { cityA, cityB } = pair
-  return {
-    title: `${cityA.name} vs ${cityB.name} Solar Comparison | SolarAtlas`,
-    description: `${cityA.name} (${cityA.solarScore}/100) vs ${cityB.name} (${cityB.solarScore}/100). Full savings, payback & incentives comparison.`,
-    alternates: {
-      canonical: `${SITE_URL}/compare/${slug}`,
-    },
-  }
+  return pageMetadata({
+    title: `${cityA.name} vs ${cityB.name} Solar Comparison`,
+    description: `${cityA.name} (${cityA.solarScore}/100) vs ${cityB.name} (${cityB.solarScore}/100). Full savings, payback and incentives comparison.`,
+    path: `/compare/${slug}`,
+  })
 }
 
+// Ties score for neither city, matching the client table. The overall
+// result can itself be a tie.
 function computeWinner(a: any, b: any) {
   let aScore = 0, bScore = 0
-  if (a.solarScore > b.solarScore) aScore += 2; else bScore += 2
-  if (a.annualSavings > b.annualSavings) aScore += 2; else bScore += 2
-  if (a.paybackYears < b.paybackYears) aScore += 2; else bScore += 2
-  if (a.peakSunHours > b.peakSunHours) aScore += 1; else bScore += 1
-  if (a.cloudyDaysPerYear < b.cloudyDaysPerYear) aScore += 1; else bScore += 1
-  return aScore >= bScore ? a : b
+  const award = (points: number, aValue: number, bValue: number, lowerWins = false) => {
+    if (aValue === bValue) return
+    const aWins = lowerWins ? aValue < bValue : aValue > bValue
+    if (aWins) aScore += points; else bScore += points
+  }
+  award(2, a.solarScore, b.solarScore)
+  award(2, a.annualSavings, b.annualSavings)
+  award(2, a.paybackYears, b.paybackYears, true)
+  award(1, a.peakSunHours, b.peakSunHours)
+  award(1, a.cloudyDaysPerYear, b.cloudyDaysPerYear, true)
+  return aScore === bScore ? null : aScore > bScore ? a : b
 }
 
 function buildFaqItems(cityA: any, cityB: any) {
   const winner = computeWinner(cityA, cityB)
-  const loser = winner.name === cityA.name ? cityB : cityA
+  const loser = winner ? (winner.name === cityA.name ? cityB : cityA) : null
+  const savingsDiff = Math.abs(cityA.savings25Year - cityB.savings25Year)
+  const savingsLeader = cityA.savings25Year === cityB.savings25Year ? null : cityA.savings25Year > cityB.savings25Year ? cityA : cityB
   return [
     {
-      q: `Which city is better for solar — ${cityA.name} or ${cityB.name}?`,
-      a: `${winner.name} wins on overall solar suitability with a ${winner.solarScore}/100 score vs ${loser.solarScore}/100. ${winner.name} also offers $${winner.annualSavings.toLocaleString()}/year vs $${loser.annualSavings.toLocaleString()}/year in ${loser.name}, with a faster ${winner.paybackYears}-year payback.`,
+      q: `Which city is better for solar, ${cityA.name} or ${cityB.name}?`,
+      a: winner && loser
+        ? `${winner.name} comes out ahead overall, scoring ${winner.solarScore}/100 against ${loser.solarScore}/100, saving an estimated $${winner.annualSavings.toLocaleString()}/year against $${loser.annualSavings.toLocaleString()}/year, with payback of ${winner.paybackYears} years against ${loser.paybackYears} years. Rows where the two cities are equal are shown as ties and score for neither city.`
+        : `It is a tie overall. ${cityA.name} scores ${cityA.solarScore}/100 and ${cityB.name} scores ${cityB.solarScore}/100, with estimated savings of $${cityA.annualSavings.toLocaleString()}/year and $${cityB.annualSavings.toLocaleString()}/year and payback of ${cityA.paybackYears} and ${cityB.paybackYears} years. Your roof, shade and electricity rate decide it.`,
     },
     {
-      q: `How much more can I save in ${winner.name} vs ${loser.name}?`,
-      a: `Over 25 years, ${winner.name} saves $${winner.savings25Year.toLocaleString()} vs ${loser.name}'s $${loser.savings25Year.toLocaleString()} — a difference of $${(winner.savings25Year - loser.savings25Year).toLocaleString()}.`,
+      q: `How do 25-year savings compare in ${cityA.name} and ${cityB.name}?`,
+      a: savingsLeader
+        ? `${savingsLeader.name} saves an estimated $${savingsLeader.savings25Year.toLocaleString()} over 25 years, $${savingsDiff.toLocaleString()} more than the other city in this comparison. These are estimates for a 4 kW system at current prices, before any change in electricity rates.`
+        : `Both cities save the same estimated $${cityA.savings25Year.toLocaleString()} over 25 years for a 4 kW system at current prices.`,
     },
     {
-      q: `Is ${loser.name} still a good city for solar?`,
-      a: `Yes — ${loser.name} scores ${loser.solarScore}/100, which is still ${loser.solarScore >= 80 ? 'above average nationally' : 'decent'}. It saves $${loser.annualSavings.toLocaleString()}/year and remains a valid choice, especially for homeowners who plan to stay 20+ years.`,
+      q: `Are both ${cityA.name} and ${cityB.name} worth considering for solar?`,
+      a: `${cityA.name} scores ${cityA.solarScore}/100 with a ${cityA.paybackYears}-year payback, and ${cityB.name} scores ${cityB.solarScore}/100 with a ${cityB.paybackYears}-year payback. Either can work if you plan to stay long enough to pass payback and the written quote price is right.`,
     },
     {
       q: `What if I'm moving between these cities?`,
-      a: `Solar panels don't move with you. ${winner.paybackYears}-year payback in ${winner.name} means you need that long of ownership to fully profit. Home resale value typically offsets a shorter stay either way.`,
+      a: `Solar panels don't move with you. Payback is ${cityA.paybackYears} years in ${cityA.name} and ${cityB.paybackYears} years in ${cityB.name}, so you need roughly that long of ownership for the system to pay for itself from bill savings alone.`,
     },
   ]
 }
@@ -70,7 +97,7 @@ export default async function ComparePage(
   { params }: { params: ComparePageParams }
 ) {
   const { slug } = await params
-  const pair = (compareDetails as Record<string, any>)[slug]
+  const pair = getPair(slug)
 
   // No silent fallback to Phoenix vs Austin — unknown pairs 404 properly
   if (!pair) {

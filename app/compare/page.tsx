@@ -1,12 +1,14 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import Link from 'next/link'
-import { getTopCities } from '@/lib/data'
+import { getTopCities, allCities, FEATURED_COMPARE_PAIRS } from '@/lib/data'
 
-export const metadata: Metadata = {
-  title: 'Compare Solar Potential Between Cities | SolarAtlas',
-  description: 'Side-by-side solar comparisons for the top US cities — savings, payback period, sun hours, and more.',
-  alternates: { canonical: '/compare' },
-}
+export const metadata: Metadata = pageMetadata({
+  title: 'Compare Solar Potential Between Cities',
+  description: 'Side-by-side solar comparisons for top US cities: savings, payback period, sun hours, and more.',
+  path: '/compare',
+})
 
 export default function CompareIndexPage() {
   const topCities = getTopCities(20)
@@ -22,8 +24,19 @@ export default function CompareIndexPage() {
     }
   }
 
+  // Featured pairs linked from the homepage, built from the same city records.
+  const featuredPairs = FEATURED_COMPARE_PAIRS.map(f => {
+    const [aState, aSlug] = f.aKey.split('/')
+    const [bState, bSlug] = f.bKey.split('/')
+    const a = allCities.find(c => c.stateSlug === aState && c.slug === aSlug)!
+    const b = allCities.find(c => c.stateSlug === bState && c.slug === bSlug)!
+    return { a, b, slug: f.slug }
+  })
+  const allPairs = [...featuredPairs, ...pairs]
+
   return (
     <div className="min-h-screen bg-slate-900 text-white px-6 py-16">
+      <BreadcrumbSchema items={[{ name: 'SolarAtlas', path: '/' }, { name: 'Compare', path: '/compare' }]} />
       <div className="max-w-5xl mx-auto">
         <div className="text-sm text-slate-400 mb-8">
           <Link href="/" className="hover:text-white transition">SolarAtlas</Link>
@@ -33,11 +46,11 @@ export default function CompareIndexPage() {
 
         <h1 className="text-4xl font-black mb-3">Compare Cities</h1>
         <p className="text-slate-400 mb-12">
-          {pairs.length} head-to-head comparisons across the top {topCities.length} solar cities in the US.
+          {allPairs.length} head-to-head comparisons across the top {topCities.length} solar cities in the US, plus featured city pairs.
         </p>
 
         <div className="grid md:grid-cols-2 gap-4">
-          {pairs.map(p => (
+          {allPairs.map(p => (
             <Link
               key={p.slug}
               href={`/compare/${p.slug}`}

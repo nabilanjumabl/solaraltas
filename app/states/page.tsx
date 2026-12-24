@@ -1,18 +1,21 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import Link from 'next/link'
 import { getTopStates } from '@/lib/data'
 
-export const metadata: Metadata = {
-  title: 'Solar Potential by State | All 50 States Ranked | SolarAtlas',
-  description: 'Compare solar potential across all 50 US states — ranked by solar score, average savings, and payback period.',
-  alternates: { canonical: '/states' },
-}
+export const metadata: Metadata = pageMetadata({
+  title: 'Solar Potential by State: All 50 Ranked',
+  description: 'Compare solar potential across all 50 US states, ranked by solar score, average savings, and payback period.',
+  path: '/states',
+})
 
 export default function StatesIndexPage() {
   const states = getTopStates(50)
 
   return (
     <div className="min-h-screen bg-slate-900 text-white px-6 py-16">
+      <BreadcrumbSchema items={[{ name: 'SolarAtlas', path: '/' }, { name: 'All States', path: '/states' }]} />
       <div className="max-w-5xl mx-auto">
         <div className="text-sm text-slate-400 mb-8">
           <Link href="/" className="hover:text-white transition">SolarAtlas</Link>

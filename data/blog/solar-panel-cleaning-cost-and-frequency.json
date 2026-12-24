@@ -1,13 +1,42 @@
 {
   "slug": "solar-panel-cleaning-cost-and-frequency",
-  "title": "Solar Panel Cleaning Cost and Frequency for American Homeowners",
-  "excerpt": "Discover the importance of solar panel cleaning and the associated costs for American homeowners.",
-  "content": "<h2>Why Clean Solar Panels?</h2><p>Cleaning your solar panels regularly can significantly increase their efficiency and productivity, ultimately saving you money on energy bills.</p><h2>Solar Panel Cleaning Frequency</h2><p>The frequency of solar panel cleaning depends on various factors, including weather conditions, location, and panel type. In general, panels should be cleaned every 2-3 months, especially during periods of heavy pollution or dust accumulation.</p><h2>Solar Panel Cleaning Cost</h2><p>The cost of solar panel cleaning varies between $50 to $200 per visit, depending on the size of the solar panel system and the location. Some companies may offer package deals or discounts for frequent cleanings.</p><h2>DIY Solar Panel Cleaning</h2><p>For homeowners who prefer to save costs, solar panel cleaning can be done DIY using a gentle soap solution and a soft-bristled brush. However, this method may not be as effective as professional cleaning and may require more time and effort.</p><h2>Conclusion</h2><p>Regular solar panel cleaning is essential to maintain their efficiency and productivity. While the cost may seem insignificant, it can lead to significant savings on energy bills in the long run. Visit SolarAtlas to find solar data for your city and learn more about the benefits of solar energy.</p>",
+  "title": "Solar Panel Cleaning Cost and Frequency",
+  "excerpt": "Solar panel cleaning cost, how often to clean, and when a professional visit is worth paying for. Same routine as our cleaning guide.",
+  "content": "<h2>Solar Panel Cleaning Cost at a Glance</h2><p>Professional solar panel cleaning prices vary by system size, roof access and location. As a rough planning range, budget $50 to $200 per visit, and treat any quote outside that range as a prompt to ask what is included. A written quote should state how many panels are covered, whether roof access equipment is extra, and whether the price includes a visual check of the panels and wiring.</p>\n<h2>What Drives the Price</h2><p>The main cost drivers are the number of panels, roof height and pitch, how heavy the buildup is, and local labor rates. A single story home with easy access sits at the low end of the range. Two story and steep roofs cost more because the work takes longer and may need extra safety equipment. Heavy pollen, bird droppings or construction dust can also add time.</p>\n<h2>How Often Should Panels Be Cleaned?</h2><p>Use the same routine as our <a href=\"/blog/solar-panel-cleaning-guide\">solar panel cleaning guide</a>. For most US homes, rain does most of the cleaning. Look at the panels twice a year, for example after pollen season and after a long dry spell, and clean once or twice a year only if you can see dust, pollen or bird droppings building up. Dry, dusty areas, homes near busy roads and roofs under heavy pollen may need cleaning more often. Cleaning on a fixed monthly schedule is rarely needed for a home system.</p>\n<h2>Is Paying for Cleaning Worth It?</h2><p>Base the decision on visible buildup and your output readings, not on the often quoted claim that dirty panels lose 25% of output. That figure is an extreme case. NREL research puts the median annual soiling loss at about 2 to 3% at sites with measurable soiling, and NREL's PVWatts calculator assumes 2% by default. A paid clean makes sense when buildup is clearly visible, when output has dipped in dry or pollen season, or when roof access makes doing it yourself unsafe. If panels look clean and output is normal for the season, waiting is usually the better value.</p>\n<h2>DIY Cleaning vs Professional Cleaning</h2><p>DIY cleaning costs little more than your time if you can reach the panels safely: a garden hose, a soft cloth or sponge, and a small amount of mild soap in a bucket of water. Never use harsh detergents, abrasive pads or a pressure washer. Roof safety decides the question for many homes. If the roof is steep, high or slippery, or you would have to lean to reach panels, pay a professional instead. The step by step method and safety warnings are in our <a href=\"/blog/solar-panel-cleaning-guide\">cleaning guide</a>.</p>\n<h2>Planning the Lifetime Cost</h2><p>Even at one professional clean a year, cleaning is a small cost next to decades of generation. Compare it with your expected savings on your <a href=\"/cities\">city solar page</a>, and see end of life costs in our <a href=\"/blog/solar-panel-recycling\">solar panel recycling guide</a>.</p>\n<h2>Sources</h2><p>Soiling figures follow NREL soiling research, including the PVWatts default soiling loss of 2% and fleet findings of a median annual soiling loss around 2 to 3% at sites with measurable soiling. Cleaning prices are a rough planning range, not a quote.</p><p>For the full yearly picture, see <a href=\"/blog/solar-panel-maintenance-cost\">solar panel maintenance cost</a>, which adds inspection and repair ranges to cleaning.</p>",
   "tags": [
-    "solar",
-    "energy"
+    "solar panel cleaning cost",
+    "solar maintenance"
   ],
-  "keyword": "solar panel cleaning cost and frequency",
+  "keyword": "solar panel cleaning cost",
   "date": "2026-07-26",
-  "published": true
+  "published": true,
+  "modified": "2026-12-20",
+  "author": "SolarAtlas",
+  "source": "NREL soiling research and PVWatts default soiling loss",
+  "faqs": [
+    {
+      "q": "How much does solar panel cleaning cost?",
+      "a": "Prices vary by system size, roof access and location. A rough planning range is $50 to $200 per visit. Always get a written quote that states how many panels are included and whether roof access equipment is extra."
+    },
+    {
+      "q": "How often should solar panels be cleaned?",
+      "a": "For most homes, rain does most of the work. Check panels twice a year and clean once or twice a year only if dust, pollen or bird droppings are visibly building up. Dry, dusty areas may need cleaning more often."
+    },
+    {
+      "q": "Is professional solar panel cleaning worth it?",
+      "a": "It is worth it when roof access is unsafe, buildup is heavy, or visible soiling is costing you output. If panels look clean and output is normal for the season, a paid clean usually adds little."
+    },
+    {
+      "q": "Can I clean solar panels myself for free?",
+      "a": "Yes, if you can reach them safely. A hose, soft cloth and a small amount of mild soap in water is enough. Our cleaning guide walks through the safe method step by step."
+    },
+    {
+      "q": "What affects the price of solar panel cleaning?",
+      "a": "System size, number of panels, roof height and pitch, how heavy the buildup is, and local labor rates. Two story and steep roofs cost more because access takes longer and may need extra equipment."
+    },
+    {
+      "q": "Do dirty panels really lose 25% of output?",
+      "a": "That is an extreme case, not the typical loss. NREL research puts the median annual soiling loss at about 2 to 3% at sites with measurable soiling, so base your decision on visible buildup and your own output readings."
+    }
+  ]
 }

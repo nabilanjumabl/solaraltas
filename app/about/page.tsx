@@ -1,13 +1,15 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import Link from 'next/link'
 import { Sun, Database, Cpu, ShieldCheck } from 'lucide-react'
 import { allCities, allStates } from '@/lib/data'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'About SolarAtlas',
-  description: 'SolarAtlas is an independent solar potential database covering US cities and states — how it works, where the data comes from, and who built it.',
-  alternates: { canonical: '/about' },
-}
+  description: 'SolarAtlas is an independent solar potential database covering US cities and states. How it works, where the data comes from, and how the numbers are calculated.',
+  path: '/about',
+})
 
 export default function AboutPage() {
   const cityCount = allCities.length
@@ -15,6 +17,7 @@ export default function AboutPage() {
 
   return (
     <div className="min-h-screen bg-slate-900 text-white px-6 py-16">
+      <BreadcrumbSchema items={[{ name: 'SolarAtlas', path: '/' }, { name: 'About', path: '/about' }]} />
       <div className="max-w-3xl mx-auto">
         <div className="text-sm text-slate-400 mb-8">
           <Link href="/" className="hover:text-white transition">SolarAtlas</Link>
@@ -43,12 +46,12 @@ export default function AboutPage() {
             {
               icon: <Database size={22} />,
               title: 'Where the data comes from',
-              desc: 'Solar irradiance and peak sun hour figures are derived from publicly available NREL (National Renewable Energy Laboratory) datasets. Electricity rates are based on published state-level averages. Incentive figures reflect commonly available federal and state programs at time of writing and may not capture every local utility rebate.',
+              desc: 'Solar irradiance and peak sun hour figures are derived from publicly available NREL (National Renewable Energy Laboratory) datasets. Electricity rates are based on published state-level averages. State incentive figures are included only where verified against an official source, last checked on 20 December 2026: Arizona (25% of cost, capped at $1,000, Arizona Department of Revenue Form 310) and New Mexico (10% of cost, capped at $6,000, New Mexico Energy, Minerals and Natural Resources Department). States without a verified statewide residential credit are modelled at $0, and local utility rebates are not included.',
             },
             {
               icon: <Cpu size={22} />,
               title: 'How the numbers are calculated',
-              desc: 'Solar scores, payback periods, and savings estimates are calculated using a consistent formula across every city and state — combining sun hours, local electricity rates, system cost assumptions, and the federal 30% tax credit. The methodology is the same whether you\'re a top-ranked city or not, so comparisons between cities are apples-to-apples.',
+              desc: 'Solar scores, payback periods, and savings estimates are calculated using a consistent formula across every city and state — combining sun hours, published state-level average electricity rates, a national installed-cost assumption of $3,000 per kW, and verified state incentives only. The federal Residential Clean Energy Credit ended for property placed in service after 31 December 2025, so no federal credit is included in 2026 estimates. The methodology is the same whether you\'re a top-ranked city or not, so comparisons between cities are apples-to-apples.',
             },
             {
               icon: <Sun size={22} />,
@@ -81,10 +84,9 @@ export default function AboutPage() {
         <h2 className="text-xl font-bold mb-3">Questions or corrections</h2>
         <p className="text-slate-300 leading-relaxed mb-6">
           If you spot a data error, an outdated incentive figure, or anything that looks wrong for
-          your city, we want to know. Reach us at{' '}
-          <a href="mailto:hello@solaratlas.com" className="text-emerald-400 hover:text-emerald-300 transition">
-            hello@solaratlas.com
-          </a>.
+          your city, check the methodology above first: every figure on this site is an estimate
+          from the stated assumptions, and incentive figures are included only where verified
+          against an official source.
         </p>
 
         <p className="text-slate-300 leading-relaxed">

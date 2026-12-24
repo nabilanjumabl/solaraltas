@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Sun, DollarSign, Zap, MapPin, TrendingUp, Shield, ArrowRight, Star } from 'lucide-react'
+import fs from 'fs'
+import path from 'path'
 import Navbar from '@/components/Navbar'
 import SearchBox from '@/components/SearchBox'
-import { getTopCities, getTopStates, nationalStats, allCities } from '@/lib/data'
+import { getTopCities, getTopStates, nationalStats, allCities, getExploreCities } from '@/lib/data'
 
 // ─── Real city count, no more leftover placeholder "24,847" ────────────────
 
@@ -12,19 +14,30 @@ const REAL_CITY_COUNT = allCities.length
 // ─── Metadata ────────────────────────────────────────────────────────────────
 
 export const metadata: Metadata = {
-  title: `SolarAtlas — America's Solar Potential Database | ${REAL_CITY_COUNT} Cities`,
+  title: { absolute: `SolarAtlas | US Solar Potential Database (${REAL_CITY_COUNT} Cities)` },
   description:
-    `Free solar potential analysis for ${REAL_CITY_COUNT} US cities across all 50 states. Interactive savings calculator, NREL-powered data, installer comparison — no signup required.`,
+    `Free solar potential analysis for ${REAL_CITY_COUNT} US cities across all 50 states. Interactive savings calculator and NREL-powered data, no signup required.`,
   alternates: { canonical: '/' },
   openGraph: {
-    title: "SolarAtlas — America's Solar Potential Database",
+    type: 'website',
+    siteName: 'SolarAtlas',
+    title: 'SolarAtlas | US Solar Potential Database',
     description: `Solar analysis for ${REAL_CITY_COUNT} US cities. Free calculator, no signup.`,
+    url: '/',
+    images: [{ url: '/og-default.png', width: 1200, height: 630, alt: 'SolarAtlas' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'SolarAtlas | US Solar Potential Database',
+    description: `Solar analysis for ${REAL_CITY_COUNT} US cities. Free calculator, no signup.`,
+    images: ['/og-default.png'],
   },
 }
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
 const TOP_CITIES  = getTopCities(12)
+const EXPLORE_CITIES = getExploreCities()
 const TOP_STATES  = getTopStates(10)
 
 // Real popular cities — actual stateSlug + slug pairs, not guessed from display name
@@ -35,6 +48,21 @@ const POPULAR_CITIES = [
   { name: 'Miami',      stateSlug: 'florida',    slug: 'miami'      },
   { name: 'Denver',     stateSlug: 'colorado',   slug: 'denver'     },
 ]
+
+
+// Latest blog guides for the homepage guides section (real posts only)
+function getLatestGuides() {
+  try {
+    const dir = path.join(process.cwd(), 'data', 'blog')
+    const featured = ['solar-panel-recycling', 'solar-panel-cleaning-guide', 'solar-panel-cleaning-cost-and-frequency', 'solar-ppa-vs-buying-solar', 'solar-battery-guide', 'plug-in-solar-panels']
+    return fs.readdirSync(dir).filter(f => f.endsWith('.json'))
+      .map(f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')))
+      .filter((p: any) => p.published !== false && !featured.includes(p.slug))
+      .sort((a: any, b: any) => String(b.modified || b.date).localeCompare(String(a.modified || a.date)))
+      .slice(0, 2)
+  } catch { return [] }
+}
+const LATEST_GUIDES = getLatestGuides()
 
 const SCORE_COLOR = (s: number) =>
   s >= 90 ? 'text-emerald-400' : s >= 75 ? 'text-yellow-400' : 'text-orange-400'
@@ -83,8 +111,8 @@ export default function HomePage() {
           </h1>
 
           <p className="text-xl text-slate-300 max-w-2xl mx-auto mb-10">
-            Find out exactly how much solar can save you — free interactive calculator,
-            installer comparison, and NREL-backed data for every analyzed US city.
+            Estimate how much solar can save you with a free interactive calculator
+            and NREL-backed data for every analyzed US city.
             <span className="text-emerald-400 font-semibold"> No signup required.</span>
           </p>
 
@@ -114,7 +142,7 @@ export default function HomePage() {
             { label: 'Cities Analyzed',    value: REAL_CITY_COUNT.toString(), icon: <MapPin size={20} /> },
             { label: 'Avg Annual Savings', value: `$${nationalStats.avgNationalAnnualSavings.toLocaleString()}`, icon: <DollarSign size={20} /> },
             { label: 'Avg Solar Score',    value: `${nationalStats.avgNationalSolarScore}/100`, icon: <Sun size={20} /> },
-            { label: 'Federal Tax Credit', value: '30%',  icon: <Shield size={20} /> },
+            { label: 'Federal Credit (2026 installs)', value: '$0',  icon: <Shield size={20} /> },
           ].map(stat => (
             <div key={stat.label} className="flex flex-col items-center gap-2">
               <div className="text-emerald-400">{stat.icon}</div>
@@ -130,7 +158,7 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
             <h2 className="text-3xl font-black mb-3">How SolarAtlas Works</h2>
-            <p className="text-slate-400">NREL irradiance data + local incentives + live electricity rates = your exact ROI</p>
+            <p className="text-slate-400">NREL irradiance data, state incentives and published average electricity rates, combined into one estimate</p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {[
@@ -149,7 +177,7 @@ export default function HomePage() {
               {
                 step: '03',
                 icon: <DollarSign size={28} />,
-                title: 'Calculate Exact Savings',
+                title: 'Estimate Your Savings',
                 desc: 'Use the interactive calculator to dial in your system size and bill. See payback period, 25-year savings, and monthly output — instantly.',
               },
             ].map(card => (
@@ -205,6 +233,44 @@ export default function HomePage() {
           >
             View all {REAL_CITY_COUNT} cities <ArrowRight size={14} />
           </Link>
+        </div>
+      </section>
+
+      {/* ── MORE CITIES TO EXPLORE ───────────────────────────────────────── */}
+      <section className="px-6 py-16">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-end justify-between mb-8">
+            <div>
+              <h2 className="text-3xl font-black mb-2">More Cities to Explore</h2>
+              <p className="text-slate-400">City guides beyond the sunniest states, with cost, savings and payback for each.</p>
+            </div>
+            <Link href="/cities" className="text-sm text-emerald-400 hover:text-emerald-300 transition hidden md:flex items-center gap-1">
+              All {REAL_CITY_COUNT} cities <ArrowRight size={14} />
+            </Link>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {EXPLORE_CITIES.map(city => (
+              <Link
+                key={`${city.stateSlug}-${city.slug}`}
+                href={`/solar/${city.stateSlug}/${city.slug}`}
+                className="group bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-emerald-500 rounded-xl p-4 transition"
+              >
+                <div className="font-bold group-hover:text-emerald-400 transition">{city.name}, {city.abbr}</div>
+                <div className="text-xs text-slate-400 mt-1">{city.state} solar guide</div>
+                <div className="flex gap-4 mt-3 text-sm">
+                  <span><span className="font-black text-emerald-400">{city.solarScore}</span> <span className="text-slate-400">score</span></span>
+                  <span className="text-slate-300">${city.annualSavings.toLocaleString()}/yr</span>
+                  <span className="text-slate-300">{city.paybackYears} yr payback</span>
+                </div>
+              </Link>
+            ))}
+            <Link href="/states" className="group bg-slate-800 hover:bg-slate-700 border border-dashed border-slate-600 hover:border-emerald-500 rounded-xl p-4 transition flex items-center">
+              <div>
+                <div className="font-bold group-hover:text-emerald-400 transition">Browse by state</div>
+                <div className="text-xs text-slate-400 mt-1">State guides for all 50 states</div>
+              </div>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -323,6 +389,38 @@ export default function HomePage() {
         </div>
       </section>
 
+
+      {/* ── GUIDES ────────────────────────────────────────────────────────── */}
+      <section className="px-6 py-20">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-end justify-between mb-10">
+            <div>
+              <h2 className="text-3xl font-black mb-2">Solar Guides</h2>
+              <p className="text-slate-400">Cleaning, recycling, cost and incentives, explained with sources</p>
+            </div>
+            <Link href="/blog" className="text-sm text-emerald-400 hover:text-emerald-300 transition hidden md:flex items-center gap-1">
+              All guides <ArrowRight size={14} />
+            </Link>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              { slug: 'solar-panel-recycling', title: 'Solar Panel Recycling: Can Panels Be Recycled?', excerpt: 'The recycling process, what materials are recovered, and where to start near you.' },
+              { slug: 'solar-panel-cleaning-guide', title: 'Solar Panel Cleaning: How to Clean Solar Panels', excerpt: 'Safe cleaning steps, how often to clean, and how much output dirt really costs.' },
+              { slug: 'solar-panel-cleaning-cost-and-frequency', title: 'Solar Panel Cleaning Cost and Frequency', excerpt: 'What professional cleaning costs and when paying for it is worth it.' },
+              { slug: 'solar-ppa-vs-buying-solar', title: 'Solar Lease vs PPA: Which Is Better?', excerpt: 'Rent the system or buy its power per kWh? Ownership, payments, credit and contract risks compared.' },
+              { slug: 'solar-battery-guide', title: 'Solar Battery Guide: Backup, Types and Cost', excerpt: 'LFP vs NMC types, backup sizing math, lifespan and installed cost factors.' },
+              { slug: 'plug-in-solar-panels', title: 'Plug-In Solar Panels: Are They Legal in the US?', excerpt: 'Which states allow balcony solar kits, watt limits and UL safety rules.' },
+              ...LATEST_GUIDES.map((g: any) => ({ slug: g.slug, title: g.title, excerpt: g.excerpt })),
+            ].map(g => (
+              <Link key={g.slug} href={`/blog/${g.slug}`} className="group bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-emerald-500 rounded-xl p-5 transition">
+                <div className="font-bold mb-2 group-hover:text-emerald-400 transition">{g.title}</div>
+                <div className="text-sm text-slate-400">{g.excerpt}</div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── WHY TRUST US ──────────────────────────────────────────────────── */}
       <section className="px-6 py-20 bg-slate-800">
         <div className="max-w-6xl mx-auto">
@@ -340,7 +438,7 @@ export default function HomePage() {
               {
                 icon: '🔢',
                 title: 'Real Calculations',
-                desc: 'We model actual panel degradation (0.5%/yr), utility rate inflation (3.2%/yr), and regional cost-of-living in every payback estimate.',
+                desc: 'We model panel degradation (0.5%/yr) and utility rate inflation (3.2%/yr) in every 25-year estimate, using one national installed-cost assumption of $3,000 per kW.',
               },
               {
                 icon: '🚫',
@@ -369,8 +467,8 @@ export default function HomePage() {
                 a: 'The score (0–100) weighs: peak sun hours (40%), local electricity rate (25%), state incentives (15%), climate type (10%), and installer competition (10%). A score above 80 indicates excellent ROI; above 90 is exceptional.',
               },
               {
-                q: 'What does the federal 30% tax credit mean?',
-                a: 'The Inflation Reduction Act (IRA) allows you to deduct 30% of your total solar installation cost from your federal income taxes. On a $12,000 system, that\'s $3,600 back — claimed the year of installation.',
+                q: 'Is there a federal tax credit for solar in 2026?',
+                a: 'Not for a system you buy and install yourself. The federal Residential Clean Energy Credit, which used to cover 30% of the cost, ended for property placed in service after 31 December 2025, so our 2026 estimates include $0 of federal credit. Some state credits still apply and are shown on each city page where verified.',
               },
               {
                 q: 'Is solar still worth it in cloudy states?',
@@ -378,7 +476,7 @@ export default function HomePage() {
               },
               {
                 q: 'How accurate are the savings estimates?',
-                a: 'Our city averages are within ±15% of real-world outcomes for a standard 4 kW south-facing system with no major shading. Individual results vary based on roof angle, shading, local utility rates, and which installer you use.',
+                a: 'Estimates use a standard 4 kW system, published state-level average electricity rates and NREL sun-hour data, so treat them as a starting point rather than a quote. Individual results vary based on roof angle, shading, your actual utility rate, and which installer you use.',
               },
               {
                 q: 'What\'s the best system size for most homes?',
@@ -455,6 +553,11 @@ export default function HomePage() {
               <h3 className="font-bold text-white mb-3 text-sm">Learn</h3>
               <ul className="space-y-2">
                 <li><Link href="/blog" className="text-sm text-slate-400 hover:text-white transition">Blog</Link></li>
+                <li><Link href="/blog/solar-panel-recycling" className="text-sm text-slate-400 hover:text-white transition">Solar Panel Recycling</Link></li>
+                <li><Link href="/blog/solar-panel-cleaning-guide" className="text-sm text-slate-400 hover:text-white transition">Solar Panel Cleaning</Link></li>
+                <li><Link href="/blog/solar-ppa-vs-buying-solar" className="text-sm text-slate-400 hover:text-white transition">Solar Lease vs PPA</Link></li>
+                <li><Link href="/blog/solar-battery-guide" className="text-sm text-slate-400 hover:text-white transition">Solar Battery Guide</Link></li>
+                <li><Link href="/blog/plug-in-solar-panels" className="text-sm text-slate-400 hover:text-white transition">Plug-In Solar Panels</Link></li>
               </ul>
             </div>
 
@@ -470,11 +573,9 @@ export default function HomePage() {
 
             {/* Connect — Contact works, socials still pending real accounts */}
             <div>
-              <h3 className="font-bold text-white mb-3 text-sm">Connect</h3>
+              <h3 className="font-bold text-white mb-3 text-sm">Company</h3>
               <ul className="space-y-2">
-                <li><a href="mailto:hello@solaratlas.com" className="text-sm text-slate-400 hover:text-white transition">Contact</a></li>
-                <li><span className="text-sm text-slate-600 cursor-not-allowed" title="Coming soon">Twitter</span></li>
-                <li><span className="text-sm text-slate-600 cursor-not-allowed" title="Coming soon">LinkedIn</span></li>
+                <li><Link href="/about" className="text-sm text-slate-400 hover:text-white transition">About and methodology</Link></li>
               </ul>
             </div>
           </div>

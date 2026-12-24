@@ -6,6 +6,7 @@ import {
   ResponsiveContainer, RadialBarChart, RadialBar, PieChart, Pie, Cell
 } from 'recharts'
 import { Sun, DollarSign, Zap, MapPin, ChevronDown, TrendingUp, Award, Shield, Battery, Home } from 'lucide-react'
+import SiteFooter from '@/components/SiteFooter'
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -43,8 +44,6 @@ interface StateData {
     netMetering: string
   }
   topCities: TopCity[]
-  installerCount: number
-  rating: number
   pros: string[]
   cons: string[]
   monthlyData: MonthlyRow[]
@@ -67,15 +66,6 @@ function ScoreBadge({ score }: { score: number }) {
   )
 }
 
-function StarRating({ rating }: { rating: number }) {
-  return (
-    <div className="flex gap-1">
-      {[1, 2, 3, 4, 5].map(i => (
-        <span key={i} className={i <= rating ? 'text-yellow-400' : 'text-slate-600'}>★</span>
-      ))}
-    </div>
-  )
-}
 
 function FAQItem({ q, a, open, onToggle }: { q: string; a: string; open: boolean; onToggle: () => void }) {
   return (
@@ -101,9 +91,9 @@ export default function StatePageClient({ state, faqItems }: { state: StateData;
 
   const [openFaq, setOpenFaq] = useState<number | null>(null)
 
-  const FEDERAL_CREDIT = 0.30
+  // Federal Residential Clean Energy Credit ended 31 Dec 2025: $0 modelled.
   const SYSTEM_COST = 12000
-  const netCost = SYSTEM_COST - SYSTEM_COST * FEDERAL_CREDIT - state.stateIncentives.energyTaxCredit - state.stateIncentives.propertyTaxExemption
+  const netCost = SYSTEM_COST - state.stateIncentives.energyTaxCredit
   return (
     <div className="min-h-screen bg-slate-900 text-white">
 
@@ -122,8 +112,7 @@ export default function StatePageClient({ state, faqItems }: { state: StateData;
             <div className="flex-1">
               <div className="flex items-center gap-3 mb-3">
                 <span className="text-3xl">☀️</span>
-                <StarRating rating={state.rating} />
-                <span className="text-sm text-slate-400">State rating</span>
+                <span className="text-sm text-slate-400">{state.avgSolarScore}/100 average solar score</span>
               </div>
               <h1 className="text-5xl font-black mb-4">
                 {state.name} Solar<br />
@@ -131,7 +120,7 @@ export default function StatePageClient({ state, faqItems }: { state: StateData;
               </h1>
               <p className="text-xl text-slate-300 mb-6 max-w-xl">
                 {state.cityCount} cities analyzed · {state.climateType} climate ·
-                {' '}{state.installerCount} certified installers
+                {' '}${state.avgAnnualSavings.toLocaleString()}/yr average savings
               </p>
               <div className="flex flex-wrap gap-3">
                 <a
@@ -209,9 +198,8 @@ export default function StatePageClient({ state, faqItems }: { state: StateData;
                 <tbody>
                   {[
                     { label: 'Gross system cost', value: `$${SYSTEM_COST.toLocaleString()}`, accent: false },
-                    { label: 'Federal tax credit (30%)', value: `-$${(SYSTEM_COST * 0.3).toLocaleString()}`, accent: true },
-                    { label: `${state.name} energy credit`, value: `-$${state.stateIncentives.energyTaxCredit.toLocaleString()}`, accent: true },
-                    { label: 'Property tax exemption', value: `-$${state.stateIncentives.propertyTaxExemption.toLocaleString()}`, accent: true },
+                    { label: 'Federal credit (ended 31 Dec 2025)', value: '-$0', accent: true },
+                    { label: `${state.name} verified state incentive`, value: `-$${state.stateIncentives.energyTaxCredit.toLocaleString()}`, accent: true },
                     { label: 'Your net cost', value: `$${Math.max(0, Math.round(netCost)).toLocaleString()}`, accent: false },
                   ].map(row => (
                     <tr key={row.label} className="border-b border-slate-700 last:border-0 last:bg-slate-700/50">
@@ -231,7 +219,7 @@ export default function StatePageClient({ state, faqItems }: { state: StateData;
               <ResponsiveContainer width="100%" height={220}>
                 <LineChart data={[5, 10, 15, 20, 25].map(yr => ({
                   year: `Yr ${yr}`,
-                  savings: state.avgAnnualSavings * yr,
+                  savings: Math.round(state.avgAnnualSavings * yr * Math.pow(1.032, yr / 2) * Math.pow(0.995, yr / 2)),
                 }))}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                   <XAxis dataKey="year" stroke="#64748b" tick={{ fontSize: 12 }} />
@@ -246,7 +234,7 @@ export default function StatePageClient({ state, faqItems }: { state: StateData;
               <div className="mt-4 bg-emerald-900/40 border border-emerald-800 rounded-xl p-4 text-center">
                 <div className="text-xs text-slate-400 mb-1">Total 25-year savings</div>
                 <div className="text-3xl font-black text-emerald-400">
-                  ${(state.avgAnnualSavings * 25).toLocaleString()}
+                  ${Math.round(state.avgAnnualSavings * Array.from({ length: 25 }, (_, yr) => Math.pow(1.032, yr) * Math.pow(0.995, yr)).reduce((a, b) => a + b, 0)).toLocaleString()}
                 </div>
               </div>
             </div>
@@ -258,30 +246,30 @@ export default function StatePageClient({ state, faqItems }: { state: StateData;
       <section className="px-6 py-16 bg-slate-800">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-2xl font-bold mb-2">Incentives in {state.name}</h2>
-          <p className="text-slate-400 mb-8 text-sm">All incentives stack — you can claim federal + state + local in the same year.</p>
+          <p className="text-slate-400 mb-8 text-sm">Only verified incentives are included in our estimates. The federal residential credit ended on 31 December 2025.</p>
 
           <div className="grid md:grid-cols-3 gap-5">
             {[
               {
                 icon: <Shield size={28} />,
-                label: 'Federal ITC',
-                title: '30% Tax Credit',
-                desc: "Deduct 30% of total system cost from your federal income taxes. On a $12,000 system, that is $3,600 back.",
-                amount: `$${(SYSTEM_COST * 0.3).toLocaleString()}`,
+                label: 'Federal Residential Credit',
+                title: 'Ended 31 Dec 2025',
+                desc: 'The federal Residential Clean Energy Credit, which used to cover 30% of the cost, is not available for property placed in service after 31 December 2025, so $0 is included in 2026 estimates.',
+                amount: '$0',
               },
               {
                 icon: <Award size={28} />,
                 label: `${state.name} Energy Credit`,
                 title: `$${state.stateIncentives.energyTaxCredit.toLocaleString()} Credit`,
-                desc: `${state.name} provides a state-level income tax credit on qualifying solar installations. Reduces state tax liability.`,
+                desc: state.stateIncentives.energyTaxCredit > 0 ? `${state.name} provides a verified state incentive on qualifying solar installations, shown here for a $12,000 system.` : `No verified statewide residential solar credit or rebate is modelled for ${state.name}. Local utility programs may exist and are not included.`,
                 amount: `$${state.stateIncentives.energyTaxCredit.toLocaleString()}`,
               },
               {
                 icon: <Home size={28} />,
-                label: 'Property Tax Exemption',
-                title: `$${state.stateIncentives.propertyTaxExemption.toLocaleString()} Exemption`,
-                desc: 'Solar adds value to your home, but in ' + state.name + ' that added value is exempt from property tax assessment.',
-                amount: `$${state.stateIncentives.propertyTaxExemption.toLocaleString()}`,
+                label: 'Property Tax Treatment',
+                title: 'Check Local Rules',
+                desc: 'Property tax treatment of solar varies by state and county, so no flat dollar exemption is included in our estimates. Check with your local assessor.',
+                amount: 'Varies',
               },
             ].map(item => (
               <div key={item.label} className="bg-slate-700 rounded-2xl p-6">
@@ -411,7 +399,7 @@ export default function StatePageClient({ state, faqItems }: { state: StateData;
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-emerald-950 border border-emerald-800 rounded-2xl p-6">
               <h3 className="text-emerald-400 font-bold mb-4 flex items-center gap-2">
-                <span className="text-xl">✅</span> Why {state.name} is great for solar
+                <span className="text-xl">✅</span> {state.avgSolarScore >= 85 ? `Why ${state.name} is great for solar` : state.avgSolarScore >= 75 ? `What works in ${state.name}'s favor` : state.avgSolarScore >= 60 ? `What helps solar in ${state.name}` : `What can still work in ${state.name}`}
               </h3>
               <ul className="space-y-3">
                 {state.pros.map(pro => (
@@ -449,7 +437,7 @@ export default function StatePageClient({ state, faqItems }: { state: StateData;
           <div className="grid md:grid-cols-3 gap-5 text-sm">
             {[
               { title: 'Best use case', desc: 'Evening demand offset — solar charges battery during peak sun, discharges during peak utility rates (4–9 PM).' },
-              { title: 'Popular models', desc: 'Tesla Powerwall 3 (13.5 kWh), Enphase IQ Battery 10, SunPower SunVault. All compatible with ' + state.name + ' net metering.' },
+              { title: 'Before you buy a battery', desc: 'Confirm the battery and inverter are approved by your utility for interconnection in ' + state.name + ', and get the installed price in writing. Battery economics depend on your rate plan and outage needs.' },
               { title: 'Typical ROI', desc: `In ${state.name}, battery payback is 8–12 years standalone, or 5–7 years when bundled with solar installation (saves on labor).` },
             ].map(card => (
               <div key={card.title} className="bg-slate-700 rounded-xl p-5">
@@ -483,41 +471,19 @@ export default function StatePageClient({ state, faqItems }: { state: StateData;
       <section className="px-6 py-16 bg-slate-800">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-2xl font-bold mb-3">Ready to go solar in {state.name}?</h2>
-          <p className="text-slate-400 mb-8">Pick your city for a personalized analysis — or get quotes from local installers now.</p>
+          <p className="text-slate-400 mb-8">Pick your city for a personalized analysis, then compare written installer quotes.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="#cities" className="px-8 py-4 bg-emerald-600 hover:bg-emerald-500 rounded-xl font-bold transition">
               Browse {state.name} Cities
             </a>
-            <button className="px-8 py-4 border border-emerald-600 text-emerald-400 hover:bg-emerald-950 rounded-xl font-bold transition">
-              Get Free Installer Quotes
-            </button>
+            <a href="/compare" className="px-8 py-4 border border-emerald-600 text-emerald-400 hover:bg-emerald-950 rounded-xl font-bold transition">
+              Compare Cities
+            </a>
           </div>
         </div>
       </section>
 
-      {/* ── FOOTER ───────────────────────────────────────────────────────────── */}
-      <footer className="bg-slate-950 px-6 py-12 border-t border-slate-800">
-        <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-sm text-slate-400 mb-10">
-          {[
-            { title: 'Product', links: ['Solar Calculator', 'Solar Data', 'Compare Cities'] },
-            { title: 'Learn', links: ['Blog', 'Guides', 'FAQ'] },
-            { title: 'Company', links: ['About Us', 'Privacy', 'Terms'] },
-            { title: 'Social', links: ['Twitter', 'Facebook', 'LinkedIn'] },
-          ].map(col => (
-            <div key={col.title}>
-              <h3 className="font-bold text-white mb-3">{col.title}</h3>
-              <ul className="space-y-2">
-                {col.links.map(l => (
-                  <li key={l}><a href="#" className="hover:text-white transition">{l}</a></li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <div className="max-w-6xl mx-auto pt-8 border-t border-slate-800 text-center text-slate-500 text-sm">
-          © 2026 SolarAtlas · Data sourced from NREL · No signup required
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }

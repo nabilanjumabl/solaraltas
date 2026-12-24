@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import Link from 'next/link'
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy | SolarAtlas',
-  description: 'How SolarAtlas handles data — what we collect, what we don\'t, and how to contact us about privacy.',
-  alternates: { canonical: '/privacy' },
-}
+export const metadata: Metadata = pageMetadata({
+  title: 'Privacy Policy',
+  description: "How SolarAtlas handles data: what we collect, what we don't, and how to contact us about privacy.",
+  path: '/privacy',
+})
 
 const LAST_UPDATED = 'June 21, 2026'
 
@@ -21,6 +23,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export default function PrivacyPage() {
   return (
     <div className="min-h-screen bg-slate-900 text-white px-6 py-16">
+      <BreadcrumbSchema items={[{ name: 'SolarAtlas', path: '/' }, { name: 'Privacy Policy', path: '/privacy' }]} />
       <div className="max-w-3xl mx-auto">
         <div className="text-sm text-slate-400 mb-8">
           <Link href="/" className="hover:text-white transition">SolarAtlas</Link>

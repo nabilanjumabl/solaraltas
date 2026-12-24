@@ -12,18 +12,19 @@ const CITY_COUNT = allCities.length
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'SolarAtlas — America\'s Solar Potential Database',
+    default: 'SolarAtlas | US Solar Potential Database',
     template: '%s | SolarAtlas',
   },
-  description: `Free solar potential analysis for ${CITY_COUNT} US cities across all 50 states. Savings calculator, installer comparison, and NREL-powered data — no signup required.`,
-  keywords: ['solar potential', 'solar savings calculator', 'solar panels', 'solar energy', 'solar ROI'],
+  description: `Free solar potential analysis for ${CITY_COUNT} US cities across all 50 states. Savings calculator and NREL-powered data, no signup required.`,
   openGraph: {
     type: 'website',
     siteName: 'SolarAtlas',
-    url: SITE_URL,
+    url: '/',
+    images: [{ url: '/og-default.png', width: 1200, height: 630, alt: 'SolarAtlas' }],
   },
   twitter: {
     card: 'summary_large_image',
+    images: ['/og-default.png'],
   },
   verification: {                                          
     google: 'c9Dh8r8VheKsub58O2tIGx04Mw-0IUgs7pkSkbhUglU',

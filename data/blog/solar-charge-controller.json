@@ -1,0 +1,84 @@
+{
+  "slug": "solar-charge-controller",
+  "title": "Solar Charge Controller: PWM vs MPPT Guide",
+  "excerpt": "Solar charge controller guide: PWM vs MPPT harvest differences, amp sizing formula with worked examples, voltage limits, and when you do not need one.",
+  "content": "\n<p><strong>A solar charge controller regulates power from solar panels into a battery, preventing overcharging and managing charge stages. You need one in battery based and off-grid systems. A standard grid tied rooftop system does not use a separate charge controller, because its inverter handles power conversion and grid connection for the home.</strong></p>\n<h2>What a Solar Charge Controller Does</h2>\n<p>Panels produce varying voltage and current as sunlight changes. A battery needs controlled charging: bulk charging when empty, absorption as it fills, then float to maintain charge without damage. The charge controller sits between panels and battery and manages that process. Without it, panels can overcharge and shorten battery life, or undercharge and leave capacity unused.</p>\n<p>Charge controllers appear in off-grid homes, cabins, RVs, boats, sheds and some hybrid systems where a battery charges directly from panels. Many modern hybrid inverters include MPPT charging built in, so a separate controller may not be needed even with a battery. Check what your inverter already does before buying parts.</p>\n<h2>PWM vs MPPT Charge Controllers</h2>\n<p>PWM, or pulse width modulation, is a fast switch that connects the panel to the battery and pulses the connection to regulate charge. When connected, the panel is pulled down toward battery voltage. If the panel best operating voltage is well above battery voltage, the difference is wasted. PWM is simple and cheap, and works acceptably when panel and battery voltages are closely matched in small systems.</p>\n<p>MPPT, or maximum power point tracking, is a DC to DC converter. It runs the panel at the voltage where it makes the most power, then converts that power down to battery voltage while raising current. Typical conversion efficiency is around 90 to 98 percent, and real world harvest is commonly about 10 to 30 percent more than PWM from the same panels, with the biggest gains in cold weather and when panel voltage is much higher than battery voltage.</p>\n<table><thead><tr><th>Question</th><th>PWM controller</th><th>MPPT controller</th></tr></thead><tbody><tr><td>How it works</td><td>Switches panel directly to battery</td><td>DC to DC converter tracking best panel voltage</td></tr><tr><td>Harvest</td><td>Loses voltage difference as waste</td><td>Commonly 10 to 30 percent more energy</td></tr><tr><td>Panel voltage</td><td>Best when closely matched to battery</td><td>Handles high voltage panels on lower voltage banks</td></tr><tr><td>Price</td><td>Cheaper</td><td>More expensive</td></tr><tr><td>Best for</td><td>Small matched systems, tight budgets</td><td>Most battery systems, larger or expandable arrays</td></tr></tbody></table>\n<p>The classic beginner trap is a modern high voltage residential panel, such as a <a href=\"/blog/400-watt-solar-panel\">400 watt panel</a>, wired through a cheap PWM controller into a 12 volt battery. The panel is dragged down to battery voltage and can lose a large share of its rating. An MPPT controller converts that voltage into extra charging current instead.</p>\n<h2>How to Size a Solar Charge Controller</h2>\n<p>Controllers are rated by output current in amps, and by maximum input voltage. Both limits must be respected. For an MPPT controller, the working formula is: controller amps = total panel watts / battery bank voltage x 1.25. The 1.25 factor is a design margin for bright, cold conditions when panels can exceed lab ratings, mirroring the 125 percent factor used in US electrical code circuit sizing.</p>\n<p>Example: 800 watts of panels charging a 24 volt battery bank needs 800 / 24 x 1.25 = about 42 amps, so choose a 50 amp controller, the next standard size up. The same 800 watts on a 12 volt bank needs about 83 amps, which is why larger systems move to 24 or 48 volt banks. For PWM, size from panel short circuit current instead: controller amps must be at least array short circuit current times 1.25, because PWM passes panel current through.</p>\n<p>Then check voltage. Add the open circuit voltage of panels wired in series, allow for higher voltage on cold mornings, and keep the total below the controller maximum input voltage. Exceeding the current rating usually wastes power or triggers limiting; exceeding input voltage can destroy the controller.</p>\n<table><thead><tr><th>Array size</th><th>12 V bank</th><th>24 V bank</th><th>48 V bank</th></tr></thead><tbody><tr><td>200 W</td><td>About 21 A, choose 30 A</td><td>About 11 A, choose 20 A</td><td>About 6 A, choose 10 A</td></tr><tr><td>400 W</td><td>About 42 A, choose 50 A</td><td>About 21 A, choose 30 A</td><td>About 11 A, choose 20 A</td></tr><tr><td>800 W</td><td>About 83 A, split or upgrade bank</td><td>About 42 A, choose 50 A</td><td>About 21 A, choose 30 A</td></tr><tr><td>1,600 W</td><td>Not practical at 12 V</td><td>About 83 A, choose 100 A</td><td>About 42 A, choose 50 A</td></tr></tbody></table>\n<p>Figures use the MPPT formula with the 1.25 margin, rounded up to common controller sizes. Always confirm against the controller manual, battery charge current limits and cable and fuse sizing.</p>\n<h2>When You Do Not Need a Charge Controller</h2>\n<p>A grid tied rooftop system without batteries has no battery to charge, so no charge controller is involved; the inverter converts panel DC to household AC and synchronizes with the grid. A <a href=\"/blog/plug-in-solar-panels\">plug-in solar kit</a> likewise uses a microinverter, not a charge controller. Adding a home battery later may use AC coupling or a hybrid inverter with built in MPPT, rather than a separate controller. Our <a href=\"/blog/solar-battery-guide\">solar battery guide</a> covers those choices.</p>\n<h2>Print-Friendly Charge Controller Checklist</h2>\n<p>Print this table before buying a controller.</p>\n<table><thead><tr><th>Check</th><th>What to confirm</th><th>Why it matters</th></tr></thead><tbody><tr><td>System type</td><td>Battery based or off-grid, not plain grid tied?</td><td>Grid tied systems do not use one</td></tr><tr><td>Controller type</td><td>MPPT unless small and voltage matched?</td><td>Harvest difference is commonly 10 to 30 percent</td></tr><tr><td>Amp rating</td><td>Panel watts / bank volts x 1.25, rounded up?</td><td>Prevents limiting and overheating</td></tr><tr><td>Input voltage</td><td>Series panel voltage, cold corrected, under limit?</td><td>Overvoltage can destroy the controller</td></tr><tr><td>Battery settings</td><td>Charge profile matches battery chemistry?</td><td>LFP and lead-acid need different settings</td></tr><tr><td>Expansion</td><td>Room for planned extra panels?</td><td>Avoids buying twice</td></tr><tr><td>Cables and fuses</td><td>Sized for current and code?</td><td>Safety and voltage drop</td></tr></tbody></table>\n<p>Related reading: <a href=\"/blog/off-grid-solar-system\">off-grid solar system sizing</a>, <a href=\"/blog/how-solar-inverters-work\">how solar inverters work</a>, and <a href=\"/blog/solar-energy-for-mobile-homes\">solar for mobile homes</a>.</p>\n<h2>Sources</h2>\n<p>PWM and MPPT behavior, harvest ranges and sizing formulas summarized from charge controller sizing guides checked December 2026 (<a href=\"https://suncalcu.com/guides/charge-controller-sizing\">PWM vs MPPT sizing guide</a>). The 1.25 margin mirrors NEC 690.8 circuit sizing practice. Worked examples are arithmetic from the stated formula. Always follow the controller and battery manuals.</p>\n",
+  "tags": [
+    "battery",
+    "off-grid",
+    "mppt",
+    "pwm"
+  ],
+  "keyword": "solar charge controller",
+  "date": "2026-12-20",
+  "published": true,
+  "modified": "2026-12-20",
+  "author": "SolarAtlas",
+  "source": "Charge controller sizing guides; NEC 690.8 margin practice",
+  "faqs": [
+    {
+      "q": "What does a solar charge controller do?",
+      "a": "It regulates power from panels into a battery, managing bulk, absorption and float charging stages so the battery charges fully without overcharging damage."
+    },
+    {
+      "q": "Do I need a charge controller for rooftop solar?",
+      "a": "Not for a standard grid tied system without batteries. The inverter handles conversion. Controllers are for battery based and off-grid systems, and some hybrid inverters include MPPT charging built in."
+    },
+    {
+      "q": "What is the difference between PWM and MPPT?",
+      "a": "PWM switches the panel directly to the battery and wastes voltage difference. MPPT converts power at the panel best voltage, commonly harvesting 10 to 30 percent more energy from the same panels."
+    },
+    {
+      "q": "How do I size an MPPT charge controller?",
+      "a": "Controller amps = total panel watts divided by battery bank voltage, times 1.25, rounded up. Example: 800 watts on 24 volts needs about 42 amps, so choose a 50 amp controller."
+    },
+    {
+      "q": "How do I size a PWM charge controller?",
+      "a": "From current, not watts. The controller amp rating should be at least the array short circuit current times 1.25, because PWM passes panel current straight through to the battery."
+    },
+    {
+      "q": "Can I use a 400 watt panel with a PWM controller?",
+      "a": "It will work poorly on a low voltage bank, because the high voltage panel is dragged down to battery voltage and loses much of its rating. Use an MPPT controller for that pairing."
+    },
+    {
+      "q": "What happens if my controller is too small?",
+      "a": "An undersized MPPT controller limits charging current and wastes panel output, and may run hot. Oversizing input voltage is worse: it can destroy the controller. Respect both ratings."
+    },
+    {
+      "q": "What battery voltage should I choose?",
+      "a": "Small systems can use 12 volts. As array size grows, 24 or 48 volt banks keep currents and cable sizes manageable. The sizing table in this guide shows why."
+    },
+    {
+      "q": "Does a charge controller work with lithium batteries?",
+      "a": "Yes, if it has a lithium or LFP charge profile and correct voltage settings. Confirm settings against the battery manual; lead-acid settings are not automatically right for LFP."
+    },
+    {
+      "q": "Can one controller handle panels facing different directions?",
+      "a": "Often poorly, because mixed orientations share one tracking point. Separate controllers or separate MPPT inputs per orientation usually harvest more."
+    },
+    {
+      "q": "Do plug-in solar kits use a charge controller?",
+      "a": "No. Plug-in kits use a microinverter to feed household AC wiring. A charge controller is only for charging a battery from panels."
+    },
+    {
+      "q": "How much more power does MPPT really give?",
+      "a": "Commonly about 10 to 30 percent more harvest than PWM, with larger gains in cold weather and when panel voltage is much higher than battery voltage."
+    },
+    {
+      "q": "What is maximum input voltage on a controller?",
+      "a": "The highest panel array voltage it can safely accept. Add series panel open circuit voltages, allow for cold mornings, and stay below the limit in the manual."
+    },
+    {
+      "q": "Can I expand my array later on the same controller?",
+      "a": "Only within its amp and voltage ratings. Buying one size up, or a model with multiple MPPT inputs, can avoid replacing the controller when you add panels."
+    },
+    {
+      "q": "Do I need fuses with a charge controller?",
+      "a": "Yes. Battery and panel circuits need correctly sized fuses or breakers and cable. Follow the controller manual and local electrical code, or use a qualified installer."
+    },
+    {
+      "q": "Is MPPT worth it for a tiny system?",
+      "a": "For very small matched systems, PWM can be fine and cheaper. Once panels are 100 watts or more, or voltage is mismatched, MPPT usually pays for itself in extra harvest."
+    }
+  ]
+}

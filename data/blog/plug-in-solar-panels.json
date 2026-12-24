@@ -1,0 +1,84 @@
+{
+  "slug": "plug-in-solar-panels",
+  "title": "Plug-In Solar Panels: Are They Legal in the US?",
+  "excerpt": "Plug-in solar panels explained: how balcony kits work, which US states allow them, watt limits, UL safety rules, and how they compare with rooftop solar.",
+  "content": "\n<p><strong>Plug-in solar panels are small kits, usually one or two panels with a microinverter, that plug into a standard household outlet to offset part of your own electricity use. They are not legal everywhere in the US. A growing list of states now allows small certified kits, but elsewhere your utility interconnection rules still apply.</strong></p>\n<h2>What Plug-In Solar Panels Are</h2>\n<p>A plug-in solar kit, often called balcony solar, combines one or two solar panels with a small grid tied microinverter and a normal plug. The panels sit on a balcony railing, patio, yard frame or flat roof section. Power flows into your home wiring and is used by whatever is running at that moment, so the kit mainly reduces the electricity you buy rather than exporting for payment.</p>\n<p>Typical kits are a few hundred watts up to about 1,200 watts. That is far smaller than a rooftop system, which is the point: no roof work, no large installation crew, and renters can sometimes use one where a landlord agrees. Output still depends on sun and shading, so a shaded north facing balcony will disappoint no matter what the box promises.</p>\n<h2>Are Plug-In Solar Panels Legal in the US?</h2>\n<p>There is no single national yes. Anything that feeds power into home wiring is connected to the utility grid, and utilities have interconnection rules written mainly for rooftop systems. Until recently, plug-in kits sat in a gray zone in most states: sold online, but not clearly permitted to connect.</p>\n<p>That is changing state by state. Utah went first: its HB 340 took effect on 7 May 2025 and allows a certified portable solar generation device of up to 1,200 watts on a standard 120 volt outlet, with no interconnection agreement, utility approval or fee for covered utilities. During 2026, several more states passed similar laws. Based on state law summaries checked in late 2026, plug-in solar laws were in effect in Utah, Maine, Maryland, Vermont, Colorado and Connecticut, while Virginia, New Hampshire and California laws were set to take effect on 1 January 2027 and New Jersey on 1 March 2027.</p>\n<p>Details differ. Most laws cap output at 1,200 watts, require certification by UL or another recognized testing laboratory, and require the device to stop energizing your wiring during an outage. Maine limits self installed kits to 420 watts, with up to 1,200 watts allowed when an electrician installs. Colorado uses a higher grid limit. Some states require notifying the utility even when approval is not needed. Municipal utilities may not be covered by a state law written for investor owned utilities, as in Utah.</p>\n<p>If your state is not on that list, assume your utility interconnection process applies and ask the utility before connecting anything. Laws are moving quickly, so check your state and utility rules again before you buy, and do not rely on a seller claiming a kit is legal everywhere.</p>\n<h2>Safety Rules That Matter</h2>\n<p>Two risks drive the rules. First, backfeeding: during an outage, a generator that keeps pushing power into home wiring can energize lines that crews believe are dead. Certified kits include anti-islanding protection that shuts output off when grid power disappears. Second, circuit overload: power from the grid plus power from the kit can exceed what a branch circuit wire should carry without tripping the breaker, and poorly designed plugs can have live blades in sunlight. UL began certifying plug-in systems in January 2026 under its UL 3700 outline, which addresses these hazards.</p>\n<p>Practical safety steps: buy only a kit certified by a recognized laboratory, plug into a sound outlet on a circuit that is not already heavily loaded, never use a damaged cord or a chain of adapters, secure panels so wind cannot move them, and keep cables away from walkways and water. Renters still need landlord permission for anything attached to a railing or building, and HOA rules can apply.</p>\n<h2>Plug-In Solar vs Rooftop Solar</h2>\n<table><thead><tr><th>Question</th><th>Plug-in solar kit</th><th>Rooftop solar system</th></tr></thead><tbody><tr><td>Size</td><td>A few hundred watts to about 1,200 W</td><td>Several kilowatts, sized to the home</td></tr><tr><td>Installation</td><td>DIY mounting, plugs into an outlet</td><td>Permitted install, roof work, inspection</td></tr><tr><td>Permission</td><td>State law or utility rules; landlord if renting</td><td>Permit, interconnection agreement, net metering or export rules</td></tr><tr><td>Best for</td><td>Renters, small offsets, trying solar</td><td>Homeowners wanting large bill savings</td></tr><tr><td>Backup in outage</td><td>No, certified kits shut off with the grid</td><td>Only with a battery backup system</td></tr><tr><td>Export payment</td><td>Usually none; value is self use</td><td>Depends on state and utility export rules</td></tr></tbody></table>\n<p>The honest comparison is scale. A 1,200 watt kit in good sun might offset a meaningful share of daytime use for a small apartment, but it will not run a whole home or replace a rooftop system. Its value is low cost of entry and reversibility: you can unplug it and take it when you move, where the law allows.</p>\n<h2>What Output to Expect</h2>\n<p>Use the same math as any panel: daily energy is roughly watts times peak sun hours, divided by 1,000. An 800 watt kit in a place with 4 peak sun hours makes about 3.2 kWh on a good day before losses (0.8 kW x 4 hours). Vertical balcony mounting, shading and winter sun reduce that. Check your city sun hours in our <a href=\"/cities\">city solar data</a> before estimating savings, and value each kWh at the retail price you actually avoid paying, only for power you use at the time it is generated.</p>\n<h2>Print-Friendly Plug-In Solar Checklist</h2>\n<p>Print this table before you buy a kit.</p>\n<table><thead><tr><th>Check</th><th>What to confirm</th><th>Why it matters</th></tr></thead><tbody><tr><td>State law</td><td>Is plug-in solar allowed in your state yet, and from what date?</td><td>Several laws start in 2027, not immediately</td></tr><tr><td>Utility</td><td>Does your utility need notice, or is it a municipal utility?</td><td>Coverage differs by utility type</td></tr><tr><td>Watt limit</td><td>Kit output at or under your state cap, often 1,200 W?</td><td>Oversized kits fall back under full interconnection rules</td></tr><tr><td>Certification</td><td>UL or equivalent laboratory certification, ideally UL 3700?</td><td>Covers anti-islanding and plug safety</td></tr><tr><td>Outlet and circuit</td><td>Sound outlet, circuit not heavily loaded?</td><td>Reduces overload risk</td></tr><tr><td>Mounting</td><td>Landlord or HOA permission, secure fixing, no shading?</td><td>Prevents disputes and wind damage</td></tr><tr><td>Expectations</td><td>Savings valued on self use only, no export payment assumed?</td><td>Keeps the payback math honest</td></tr></tbody></table>\n<p>Related reading: <a href=\"/blog/solar-panels-for-renters-options-2026\">solar options for renters</a>, our <a href=\"/blog/solar-battery-guide\">solar battery guide</a> if backup power is your real goal, and <a href=\"/blog/400-watt-solar-panel\">400 watt solar panels</a> for panel size and output basics.</p>\n<h2>Sources</h2>\n<p>State law status summarized from Utah HB 340 (Utah Code 54-15-601, in effect 7 May 2025) and 2026 state law roundups checked October to November 2026 (<a href=\"https://pareenergy.com/blog/is-plug-in-solar-legal-in-my-state/\">state by state plug-in solar guide</a>; <a href=\"https://solutionenergy.com/solar/balcony/legal-states/\">balcony solar legal states</a>). UL 3700 certification start reported January 2026. This page is general information, not legal advice. Checked 20 December 2026.</p>\n",
+  "tags": [
+    "plug-in",
+    "balcony solar",
+    "renters",
+    "legality"
+  ],
+  "keyword": "plug in solar panels",
+  "date": "2026-12-20",
+  "published": true,
+  "modified": "2026-12-20",
+  "author": "SolarAtlas",
+  "source": "Utah HB 340; 2026 state plug-in solar law summaries; UL 3700",
+  "faqs": [
+    {
+      "q": "Are plug-in solar panels legal in the United States?",
+      "a": "Not everywhere. Utah legalized small certified kits in May 2025, several states followed during 2026, and some laws only take effect in 2027. Elsewhere, utility interconnection rules apply, so ask your utility first."
+    },
+    {
+      "q": "What is balcony solar?",
+      "a": "Balcony solar is another name for a small plug-in kit, usually one or two panels with a microinverter, mounted on a balcony, patio or yard frame and plugged into a standard outlet."
+    },
+    {
+      "q": "How many watts can a plug-in solar kit have?",
+      "a": "Most state laws cap output at 1,200 watts. Maine allows 420 watts self installed and up to 1,200 watts with an electrician, and Colorado uses a higher grid limit. Check your state cap."
+    },
+    {
+      "q": "Do I need utility approval for plug-in solar?",
+      "a": "In states with a plug-in law, covered utilities generally cannot require approval or fees, though some states require notification. Without a state law, assume an interconnection agreement is required."
+    },
+    {
+      "q": "Can renters use plug-in solar panels?",
+      "a": "Sometimes, where state law allows and the landlord agrees to the mounting. The kit is removable, which suits renting, but railing attachments and HOA rules still need permission."
+    },
+    {
+      "q": "Do plug-in solar panels work in a power outage?",
+      "a": "No. Certified kits shut off when grid power disappears, for line worker safety. If backup power is your goal, you need a battery system designed for islanding."
+    },
+    {
+      "q": "Is plug-in solar safe for home wiring?",
+      "a": "Certified kits address the main risks: anti-islanding shutoff, circuit overload and live plug blades. UL began certifying plug-in systems in January 2026 under UL 3700. Avoid uncertified kits and adapter chains."
+    },
+    {
+      "q": "How much electricity does a plug-in kit make?",
+      "a": "Roughly watts times peak sun hours divided by 1,000. An 800 watt kit at 4 peak sun hours makes about 3.2 kWh on a good day before losses. Shade and vertical mounting reduce output."
+    },
+    {
+      "q": "Will I get paid for power a plug-in kit exports?",
+      "a": "Usually no. These kits are designed to offset your own use, and state laws generally keep them outside net metering. Value the kit on electricity you avoid buying."
+    },
+    {
+      "q": "What is the difference between plug-in and rooftop solar?",
+      "a": "Scale and process. Plug-in kits are up to about 1,200 watts and removable. Rooftop systems are several kilowatts, permitted and inspected, with export rules and much larger bill savings."
+    },
+    {
+      "q": "Which states allow plug-in solar?",
+      "a": "Based on late 2026 summaries: Utah, Maine, Maryland, Vermont, Colorado and Connecticut in effect, with Virginia, New Hampshire and California from January 2027 and New Jersey from March 2027. Verify current status."
+    },
+    {
+      "q": "Can I plug solar panels into any outlet?",
+      "a": "Use a sound outlet on a circuit that is not heavily loaded, with the certified cord supplied. Never use damaged cords, multi-plug adapters or a generator style inlet unless the kit is designed for it."
+    },
+    {
+      "q": "Do plug-in kits need a battery?",
+      "a": "No. They feed power into your home wiring for immediate use. A battery is a separate purchase and changes the wiring and rules, so treat it as a different system."
+    },
+    {
+      "q": "What happens if my state has no plug-in law?",
+      "a": "Your utility interconnection rules apply to anything feeding power into home wiring. Ask the utility what process covers a small kit before connecting, and keep the answer in writing."
+    },
+    {
+      "q": "How long do plug-in solar panels last?",
+      "a": "The panels themselves are standard solar modules with long service lives, while the microinverter and cables are the parts more likely to need replacement first. Check warranty terms for each part."
+    },
+    {
+      "q": "Is plug-in solar worth it?",
+      "a": "It can be for renters and small homes in states where it is legal, if the mounting gets good sun and you use power during the day. It will not replace a rooftop system for whole home savings."
+    }
+  ]
+}

@@ -9,6 +9,7 @@ import {
   Sun, DollarSign, Zap, MapPin, ChevronDown, TrendingUp, Award,
   Shield, Battery, Home, Cloud, Thermometer, Droplets, CheckCircle2, XCircle,
 } from 'lucide-react'
+import SiteFooter from '@/components/SiteFooter'
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -42,25 +43,34 @@ interface CityData {
   monthlySunHours: number[]
   cloudyDaysPerYear: number
   rainyDaysPerYear: number
-  installerCount: number
   climateType: string
   avgTemperature: number
   humidity: number
   nearByCities: NearbyCity[]
-  topInstallers: string[]
   metaTitle: string
   metaDescription: string
   localInsight?: string
+  intro: string
+  standingLabel: string
+  exploreCity: (NearbyCity & { abbr: string }) | null
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 // ─── Score verdict helper ─────────────────────────────────────────────────────
 
-function getVerdict(score: number) {
-  if (score >= 90) return { label: 'Excellent', color: 'emerald', emoji: '🌟', desc: 'Among the best solar cities in the US. Go solar now.' }
-  if (score >= 75) return { label: 'Good', color: 'yellow', emoji: '☀️', desc: 'Above average solar potential. ROI is solid.' }
-  return { label: 'Moderate', color: 'orange', emoji: '⛅', desc: 'Solar can still pay off, but shop carefully.' }
+function getVerdict(score: number, paybackYears: number) {
+  if (score >= 90) return { label: 'Excellent', color: 'emerald', emoji: '🌟', desc: 'Among the strongest solar cities we track. Compare quotes and check your roof.' }
+  if (score >= 75) return { label: 'Good', color: 'yellow', emoji: '☀️', desc: paybackYears >= 19.3 ? 'Good sun, but payback is long at current prices, so the quote price decides it.' : 'Above average solar potential with a workable payback at current prices.' }
+  if (score >= 60) return { label: 'Moderate', color: 'orange', emoji: '⛅', desc: 'Solar can still pay off, but shop carefully and check your electricity rate.' }
+  return { label: 'Lower sun, price sensitive', color: 'orange', emoji: '⛅', desc: 'Sun hours are limited here. Solar only works if your electricity price and quote are right.' }
+}
+
+function prosHeading(score: number, name: string) {
+  if (score >= 85) return `✅ Why ${name} is great for solar`
+  if (score >= 75) return `✅ What works in ${name}'s favor`
+  if (score >= 60) return `✅ What helps solar in ${name}`
+  return `✅ What can still work in ${name}`
 }
 
 // ─── FAQ helper ──────────────────────────────────────────────────────────────
@@ -83,7 +93,7 @@ function FAQItem({ q, a, open, onToggle }: { q: string; a: string; open: boolean
 // ─── Main component ───────────────────────────────────────────────────────────
 
 export default function CityPageClient({ city, faqItems }: { city: CityData; faqItems: { q: string; a: string }[] }) {
-  const verdict = getVerdict(city.solarScore)
+  const verdict = getVerdict(city.solarScore, city.paybackYears)
 
   // Calculator state
   const [systemKw, setSystemKw] = useState(4)
@@ -94,7 +104,10 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
   const calcAnnualOutput = Math.round(systemKw * city.annualKwhPerKw)
   const calcAnnualSavings = Math.round(calcAnnualOutput * city.avgElectricRate)
   const calcSystemCost = Math.round(systemKw * 3000)
-  const calcAfterCredit = Math.round(calcSystemCost * 0.7 - city.stateIncentives)
+  // Federal residential credit ended 31 Dec 2025: net cost is gross minus
+  // the verified state incentive only (scaled with system size where the
+  // state credit is a percentage of cost, capped in the data at 4 kW).
+  const calcAfterCredit = Math.round(calcSystemCost - city.stateIncentives)
   const calcPayback = calcAnnualSavings > 0 ? (calcAfterCredit / calcAnnualSavings).toFixed(1) : '—'
   const calcMonthlyPayment = Math.round(calcAfterCredit / 120)
 
@@ -115,8 +128,8 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
 
   const costBreakdown = [
     { label: 'Gross system cost', value: calcSystemCost, type: 'cost' },
-    { label: 'Federal tax credit (30%)', value: -Math.round(calcSystemCost * 0.3), type: 'credit' },
-    { label: `${city.state} state incentives`, value: -city.stateIncentives, type: 'credit' },
+    { label: 'Federal credit (ended 31 Dec 2025)', value: 0, type: 'credit' },
+    { label: `${city.state} verified state incentive`, value: -city.stateIncentives, type: 'credit' },
     { label: 'Your net investment', value: calcAfterCredit, type: 'total' },
   ]
 
@@ -139,12 +152,15 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-10">
             <div className="flex-1">
               <h1 className="text-5xl font-black mb-3">
-                Solar Potential in<br />
+                Solar Panels in<br />
                 <span className="text-emerald-400">{city.name}, {city.stateAbbr}</span>
               </h1>
               <p className="text-lg text-slate-300 mb-6">
-                {city.climateType} climate · {city.peakSunHours} peak sun hours/day ·
-                {' '}{city.installerCount} certified installers nearby
+                Cost, savings and payback · {city.peakSunHours} peak sun hours/day ·
+                {' '}${city.annualSavings.toLocaleString()}/yr estimated savings · {city.paybackYears}-year payback
+              </p>
+              <p className="text-slate-300 text-base mb-6 max-w-2xl leading-relaxed">
+                {city.intro}
               </p>
               {city.localInsight && (
                 <p className="text-slate-400 text-sm mb-6 max-w-2xl leading-relaxed border-l-2 border-emerald-700 pl-4">
@@ -156,7 +172,7 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
                   Calculate My Savings
                 </a>
                 <a href="#installers" className="px-6 py-3 border border-slate-600 hover:border-emerald-400 rounded-lg transition">
-                  Get Installer Quotes
+                  How to Choose an Installer
                 </a>
               </div>
             </div>
@@ -203,7 +219,7 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
                 verdict.color === 'emerald' ? 'text-emerald-400' :
                 verdict.color === 'yellow' ? 'text-yellow-400' : 'text-orange-400'
               }`}>{verdict.label} Solar City</span>
-              <p className="text-slate-300 text-sm mt-0.5">{verdict.desc} Score: {city.solarScore}/100 · Ranked in top {city.solarScore >= 90 ? '5%' : '20%'} of US cities.</p>
+              <p className="text-slate-300 text-sm mt-0.5">{verdict.desc} Score: {city.solarScore}/100, {city.standingLabel}.</p>
             </div>
           </div>
         </div>
@@ -249,7 +265,7 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
                   { label: 'Annual savings', value: `$${calcAnnualSavings.toLocaleString()}` },
                   { label: 'Payback period', value: `${calcPayback} yrs` },
                   { label: 'Monthly payment', value: `$${calcMonthlyPayment}/mo` },
-                  { label: '25-yr savings', value: `$${(calcAnnualSavings * 25).toLocaleString()}` },
+                  { label: '25-yr savings', value: `$${Math.round(calcAnnualSavings * Array.from({ length: 25 }, (_, yr) => Math.pow(1.032, yr) * Math.pow(0.995, yr)).reduce((a, b) => a + b, 0)).toLocaleString()}` },
                 ].map(r => (
                   <div key={r.label} className="bg-slate-700 rounded-xl p-4">
                     <div className="text-xs text-slate-400 mb-1">{r.label}</div>
@@ -462,34 +478,28 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
         </div>
       </section>
 
-      {/* ── TOP INSTALLERS ───────────────────────────────────────────────────── */}
+      {/* ── CHOOSING AN INSTALLER ─────────────────────────────────────────── */}
       <section id="installers" className="px-6 py-16 bg-slate-800">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-2xl font-bold mb-2">Top Solar Installers in {city.name}</h2>
-          <p className="text-slate-400 text-sm mb-8">{city.installerCount} licensed installers active in {city.name}, {city.stateAbbr}. Always compare at least 3 quotes.</p>
-
-          <div className="space-y-3">
-            {city.topInstallers.map((name, i) => (
-              <div key={name} className="flex items-center gap-5 bg-slate-700 rounded-xl p-5">
-                <div className="text-xl font-black text-slate-500 w-7 shrink-0">#{i + 1}</div>
-                <div className="flex-1">
-                  <div className="font-bold">{name}</div>
-                  <div className="text-xs text-slate-400 mt-0.5">
-                    {i === 0 ? 'Largest US installer · 25-yr warranty' :
-                     i === 1 ? 'Premium panels · Highest efficiency' :
-                     i === 2 ? 'Tesla Powerwall bundles available' :
-                     'Local pricing · Fast installation'}
-                  </div>
-                </div>
-                <div className="text-right">
-                  <div className="text-sm font-bold text-emerald-400">
-                    {['⭐⭐⭐⭐⭐', '⭐⭐⭐⭐⭐', '⭐⭐⭐⭐½', '⭐⭐⭐⭐', '⭐⭐⭐⭐'][i]}
-                  </div>
-                  <div className="text-xs text-slate-400">customer rating</div>
-                </div>
-                <button className="px-4 py-2 bg-emerald-700 hover:bg-emerald-600 rounded-lg text-sm font-semibold transition">
-                  Get Quote
-                </button>
+          <h2 className="text-2xl font-bold mb-2">Choosing a Solar Installer in {city.name}</h2>
+          <p className="text-slate-400 text-sm mb-8 max-w-3xl leading-relaxed">
+            SolarAtlas does not rank, recommend or take referral fees from installers, so this page
+            lists no companies and no ratings. Use the checks below with any installer you contact
+            in {city.name}, {city.stateAbbr}, and compare at least three written quotes for the
+            same system size before you sign.
+          </p>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              { title: 'Confirm the company is operating', desc: 'Solar companies have shut down or entered bankruptcy in recent years. Confirm the business is still operating, and ask who honours the warranty if it closes.' },
+              { title: 'Check licence and insurance', desc: `Ask for the ${city.state} contractor licence number and proof of insurance, and verify both before paying a deposit.` },
+              { title: 'Compare like for like', desc: 'Same system size in kW, same panel and inverter models, total price, and what is excluded. A cheaper quote with smaller equipment is not a saving.' },
+              { title: 'Read the warranty terms', desc: 'Panel product and performance warranties differ from the installer workmanship warranty. Get all three in writing, with lengths and exclusions.' },
+              { title: 'Permits and interconnection', desc: 'Confirm who files the building permit and the utility interconnection application, and what happens if approval is delayed.' },
+              { title: 'Check the numbers yourself', desc: `Our estimate for ${city.name} is $${city.netCost.toLocaleString()} net for a 4 kW system with a ${city.paybackYears}-year payback. If a quote assumes a federal residential credit for a 2026 install, ask why: that credit ended on 31 December 2025.` },
+            ].map(card => (
+              <div key={card.title} className="bg-slate-700 rounded-xl p-5">
+                <div className="font-bold mb-2">{card.title}</div>
+                <p className="text-sm text-slate-300 leading-relaxed">{card.desc}</p>
               </div>
             ))}
           </div>
@@ -551,21 +561,29 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
         </div>
       </section>
 
+      <section className="px-6 pb-14 -mt-6">
+        <div className="max-w-6xl mx-auto text-sm text-slate-400">
+          Choosing between renting the system and buying its power? Read our{' '}
+          <a href="/blog/solar-ppa-vs-buying-solar" className="text-emerald-400 hover:text-emerald-300 font-semibold">solar lease vs PPA guide</a>{' '}
+          before you sign a long contract.
+        </div>
+      </section>
+
       {/* ── PROS & CONS ──────────────────────────────────────────────────────── */}
       <section className="px-6 py-16 bg-slate-800">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-2xl font-bold mb-8">Solar in {city.name}: Pros & Cons</h2>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-emerald-950 border border-emerald-800 rounded-2xl p-6">
-              <h3 className="text-emerald-400 font-bold mb-4">✅ Why {city.name} is great for solar</h3>
+              <h3 className="text-emerald-400 font-bold mb-4">{prosHeading(city.solarScore, city.name)}</h3>
               <ul className="space-y-3 text-sm">
                 {[
-                  `${city.solarScore}/100 solar score — top ${city.solarScore >= 90 ? '5%' : '20%'} in the US`,
+                  `${city.solarScore}/100 solar score, ${city.standingLabel}`,
                   `${city.peakSunHours} peak sun hours/day — ${city.peakSunHours >= 6 ? 'exceptional' : 'good'} energy production`,
                   `$${city.annualSavings.toLocaleString()} average annual savings`,
-                  `${city.installerCount} certified installers = competitive pricing`,
-                  `Federal 30% tax credit saves $${city.federalTaxCredit.toLocaleString()} on a $12k system`,
-                  `$${city.stateIncentives.toLocaleString()} in ${city.state} state incentives available`,
+                  'Compare at least three written quotes before signing',
+                  'No federal credit is included: the residential credit ended on 31 December 2025',
+                  city.stateIncentives > 0 ? `$${city.stateIncentives.toLocaleString()} in verified ${city.state} state incentives on a $12k system` : `No verified statewide ${city.state} solar credit is modelled`,
                 ].map(pro => (
                   <li key={pro} className="flex items-start gap-2 text-emerald-100">
                     <span className="text-emerald-400 shrink-0">•</span>{pro}
@@ -595,6 +613,7 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
       </section>
 
       {/* ── NEARBY CITIES ────────────────────────────────────────────────────── */}
+      {city.nearByCities.length > 0 && (
       <section className="px-6 py-16">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-2xl font-bold mb-6">Compare with Nearby Cities</h2>
@@ -613,6 +632,26 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
           </div>
         </div>
       </section>
+      )}
+
+      {city.exploreCity && (
+        <section className="px-6 py-10">
+          <div className="max-w-6xl mx-auto bg-slate-800 border border-slate-700 rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-4 justify-between">
+            <div>
+              <h2 className="text-xl font-bold mb-1">More solar guides near you</h2>
+              <p className="text-sm text-slate-400">Compare {city.name} with another {city.state} city guide, or read how a lease differs from a PPA before you sign anything.</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <a href={`/solar/${city.exploreCity.stateSlug}/${city.exploreCity.slug}`} className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 rounded-lg font-bold transition text-sm">
+                Solar in {city.exploreCity.name}, {city.exploreCity.abbr} ({city.exploreCity.solarScore}/100)
+              </a>
+              <a href="/blog/solar-ppa-vs-buying-solar" className="px-5 py-2.5 border border-slate-600 hover:border-emerald-400 rounded-lg transition text-sm">
+                Solar Lease vs PPA
+              </a>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── FAQ ──────────────────────────────────────────────────────────────── */}
       <section className="px-6 py-16 bg-slate-800">
@@ -656,10 +695,10 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
           <h2 className="text-2xl font-bold mb-8">Your Next Steps</h2>
           <div className="space-y-4">
             {[
-              { step: '1', title: 'Get 3+ installer quotes', desc: `Compare prices from ${city.installerCount} installers in ${city.name}. Quotes are free and no-obligation.` },
+              { step: '1', title: 'Get 3+ installer quotes', desc: `Ask at least three installers serving ${city.name} for written quotes on the same system size, then compare total price, equipment and warranty terms.` },
               { step: '2', title: 'Review your utility bill', desc: 'Gather 12 months of bills. Installers need your kWh usage to size the system correctly.' },
               { step: '3', title: 'Check your roof condition', desc: 'If your roof is >15 years old, get a roofing inspection before signing a solar contract.' },
-              { step: '4', title: 'Apply for incentives', desc: `Federal 30% credit + $${city.stateIncentives.toLocaleString()} ${city.state} incentives. File with your tax return the year of installation.` },
+              { step: '4', title: 'Apply for incentives', desc: city.stateIncentives > 0 ? `Claim the $${city.stateIncentives.toLocaleString()} ${city.state} state incentive with your state tax return. There is no federal residential credit for 2026 installs.` : `There is no federal residential credit for 2026 installs and no verified statewide ${city.state} credit in our estimate, so check local utility programs before you sign.` },
             ].map(s => (
               <div key={s.step} className="flex items-start gap-5 bg-slate-700 rounded-xl p-5">
                 <div className="w-9 h-9 rounded-full bg-emerald-600 text-white font-black flex items-center justify-center shrink-0">
@@ -679,34 +718,14 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
       <section className="px-6 py-16 bg-emerald-600 text-center">
         <div className="max-w-3xl mx-auto">
           <h2 className="text-3xl font-black mb-3">Ready to go solar in {city.name}?</h2>
-          <p className="text-emerald-100 mb-8">Get your personalized quote — free, no commitment, takes 2 minutes.</p>
-          <button className="bg-white text-emerald-700 font-bold px-10 py-4 rounded-xl hover:bg-emerald-50 transition text-lg">
-            Get Free Solar Quotes
-          </button>
+          <p className="text-emerald-100 mb-8">Run the numbers for your roof first, then compare written installer quotes.</p>
+          <a href="#calculator" className="inline-block bg-white text-emerald-700 font-bold px-10 py-4 rounded-xl hover:bg-emerald-50 transition text-lg">
+            Estimate My Savings
+          </a>
         </div>
       </section>
 
-      {/* ── FOOTER ───────────────────────────────────────────────────────────── */}
-      <footer className="bg-slate-950 px-6 py-12 border-t border-slate-800">
-        <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-sm text-slate-400 mb-10">
-          {[
-            { title: 'Product', links: ['Solar Calculator', 'Solar Data', 'Compare Cities'] },
-            { title: 'Learn', links: ['Blog', 'Guides', 'FAQ'] },
-            { title: 'Company', links: ['About Us', 'Privacy', 'Terms'] },
-            { title: 'Social', links: ['Twitter', 'Facebook', 'LinkedIn'] },
-          ].map(col => (
-            <div key={col.title}>
-              <h3 className="font-bold text-white mb-3">{col.title}</h3>
-              <ul className="space-y-2">
-                {col.links.map(l => <li key={l}><a href="#" className="hover:text-white transition">{l}</a></li>)}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <div className="max-w-6xl mx-auto pt-8 border-t border-slate-800 text-center text-slate-500 text-sm">
-          © 2026 SolarAtlas · Data sourced from NREL · No signup required
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }
