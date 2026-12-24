@@ -287,7 +287,7 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
                     contentStyle={{ backgroundColor: '#1e293b', border: 'none', borderRadius: '8px' }}
                     formatter={(v: any, n: any) => [n === 'kWh' ? `${v} kWh` : `$${v}`, n]}
                   />
-                  <Bar dataKey="kWh" fill="#10b981" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="kWh" fill="#10b981" radius={[3, 3, 0, 0]} isAnimationActive={false} />
                 </BarChart>
               </ResponsiveContainer>
 
@@ -344,8 +344,8 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
                     contentStyle={{ backgroundColor: '#1e293b', border: 'none', borderRadius: '8px' }}
                     formatter={(v: any, n: any) => [`$${v.toLocaleString()}`, n === 'cumSavings' ? 'With solar' : 'Without solar']}
                   />
-                  <Area type="monotone" dataKey="withoutSolar" stroke="#ef4444" fill="#ef444420" strokeWidth={2} />
-                  <Area type="monotone" dataKey="cumSavings" stroke="#10b981" fill="#10b98120" strokeWidth={2} />
+                  <Area type="monotone" dataKey="withoutSolar" stroke="#ef4444" fill="#ef444420" strokeWidth={2} isAnimationActive={false} />
+                  <Area type="monotone" dataKey="cumSavings" stroke="#10b981" fill="#10b98120" strokeWidth={2} isAnimationActive={false} />
                 </AreaChart>
               </ResponsiveContainer>
               <div className="mt-3 text-xs text-slate-400 text-center">
@@ -372,7 +372,7 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
                     contentStyle={{ backgroundColor: '#1e293b', border: 'none', borderRadius: '8px' }}
                     formatter={(v: any) => [`${v} hrs`, 'Sun hours']}
                   />
-                  <Bar dataKey="sunHours" fill="#fbbf24" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="sunHours" fill="#fbbf24" radius={[3, 3, 0, 0]} isAnimationActive={false} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -387,7 +387,7 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
                     contentStyle={{ backgroundColor: '#1e293b', border: 'none', borderRadius: '8px' }}
                     formatter={(v: any) => [`$${v}`, 'Savings']}
                   />
-                  <Line type="monotone" dataKey="savings" stroke="#10b981" strokeWidth={2} dot={{ r: 3, fill: '#10b981' }} />
+                  <Line type="monotone" dataKey="savings" stroke="#10b981" strokeWidth={2} dot={{ r: 3, fill: '#10b981' }} isAnimationActive={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -521,7 +521,7 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
               },
               {
                 type: 'Solar Loan',
-                pro: '$0 down, own the system & credits',
+                pro: '$0 down, own the system',
                 con: 'Pay interest (~6–8% APR)',
                 ideal: 'Most homeowners — ~$' + Math.round(city.netCost / 120) + '/mo',
                 badge: '📈 Most Popular',
@@ -529,7 +529,7 @@ export default function CityPageClient({ city, faqItems }: { city: CityData; faq
               {
                 type: 'Solar Lease',
                 pro: '$0 down, no maintenance responsibility',
-                con: 'Don\'t own system or tax credits',
+                con: 'Don\'t own the system',
                 ideal: 'Low-risk option for fixed savings',
                 badge: '✅ Low Risk',
               },
